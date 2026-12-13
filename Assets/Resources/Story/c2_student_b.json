@@ -1,0 +1,60 @@
+{
+  "id": "c2_student_b",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_sb_1",
+      "type": "dialogue",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "My grandfather lived through the war, Teacher. It's weird having a Japanese classmate right during the anniversary.",
+      "effects": [
+        { "flag": "investigated_student_b", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_sb_2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Remembering what your grandfather endured is important. Treating a classmate born here unfairly isn't the same thing.",
+      "choices": [
+        {
+          "text": "Acknowledge his family's history while holding the boundary.",
+          "effects": [
+            { "stat": "peerUnderstanding", "delta": 1 },
+            { "stat": "teacherCredibility", "delta": 1 }
+          ],
+          "nextStepId": "c2_sb_resp1"
+        },
+        {
+          "text": "Keep it brief: \"Just focus on your own work.\"",
+          "effects": [
+            { "stat": "classroomSafety", "delta": -1 }
+          ],
+          "nextStepId": "c2_sb_resp2"
+        }
+      ]
+    },
+    {
+      "id": "c2_sb_resp1",
+      "type": "dialogue",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "...I guess. I didn't think he'd actually hear it."
+    },
+    {
+      "id": "c2_sb_resp1_end",
+      "type": "free_roam"
+    },
+    {
+      "id": "c2_sb_resp2",
+      "type": "thought",
+      "text": "He shrugs and turns back to his desk."
+    },
+    {
+      "id": "c2_sb_resp2_end",
+      "type": "free_roam"
+    }
+  ]
+}

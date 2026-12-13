@@ -1,0 +1,100 @@
+{
+  "id": "c2_parent_decision",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_pd_intro",
+      "type": "thought",
+      "text": "Before leaving school, I open the parent contact register. Yūma's family is new to the district—how should I handle this?",
+      "stopAmbience": true
+    },
+    {
+      "id": "c2_pd_choice",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "What should I do about contacting Yūma's parents?",
+      "choices": [
+        {
+          "text": "Contact his parents immediately to report the incident.",
+          "effects": [
+            { "flag": "parentsContacted", "flagValue": true },
+            { "flag": "parentsContactedWithoutYuma", "flagValue": true },
+            { "stat": "teacherCredibility", "delta": 1 },
+            { "stat": "yumaTrust", "delta": -1 }
+          ],
+          "queueEvents": [
+            {
+              "id": "evt_c3_parents_called_early",
+              "triggerScene": "chapter_3",
+              "condition": "parentsContactedWithoutYuma",
+              "sequenceId": "c3_yuma_guarded"
+            }
+          ],
+          "nextStepId": "c2_pd_res_immediate"
+        },
+        {
+          "text": "Speak to Yūma first and ask if he's comfortable with me calling.",
+          "condition": "!yumaAbsent",
+          "effects": [
+            { "flag": "parentsContacted", "flagValue": true },
+            { "flag": "parentsConsultedWithYuma", "flagValue": true },
+            { "stat": "yumaTrust", "delta": 2 }
+          ],
+          "queueEvents": [
+            {
+              "id": "evt_c3_parents_consulted",
+              "triggerScene": "chapter_3",
+              "condition": "parentsConsultedWithYuma",
+              "sequenceId": "c3_yuma_open"
+            }
+          ],
+          "nextStepId": "c2_pd_res_consult"
+        },
+        {
+          "text": "Wait until I've gathered more information first.",
+          "effects": [
+            { "flag": "parentsContactDelayed", "flagValue": true },
+            { "stat": "yumaTrust", "delta": -1 },
+            { "stat": "classroomSafety", "delta": -1 }
+          ],
+          "queueEvents": [
+            {
+              "id": "evt_c3_parents_delayed",
+              "triggerScene": "chapter_3",
+              "condition": "parentsContactDelayed",
+              "sequenceId": "c3_parents_worried"
+            }
+          ],
+          "nextStepId": "c2_pd_res_wait"
+        }
+      ]
+    },
+    {
+      "id": "c2_pd_res_immediate",
+      "type": "thought",
+      "text": "I call his mother that evening. She's grateful for the transparency—though I wonder how Yūma will feel finding out I called without asking him.",
+      "nextStepId": "c2_end_card"
+    },
+    {
+      "id": "c2_pd_res_consult",
+      "type": "thought",
+      "text": "I talk it through with Yūma before picking up the phone. He's quiet, but nods—relieved to have a say in what happens next.",
+      "nextStepId": "c2_end_card"
+    },
+    {
+      "id": "c2_pd_res_wait",
+      "type": "thought",
+      "text": "I close the register without calling. Giving the situation time might help me understand more—or leave Yūma feeling unprotected.",
+      "nextStepId": "c2_end_card"
+    },
+    {
+      "id": "c2_end_card",
+      "type": "title_card",
+      "text": "Chapter 3 — Remembering History",
+      "subtitle": "Exhibition Research Begins",
+      "chapter": "Puzzle 1 — The Historical Photograph",
+      "nextSequence": "chapter_3_start"
+    }
+  ]
+}

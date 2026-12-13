@@ -1,0 +1,79 @@
+{
+  "id": "chapter_3_start",
+  "sceneId": "chapter_3",
+  "steps": [
+    {
+      "id": "c3_intro_intertitle",
+      "type": "intertitle",
+      "text": "Chapter 3 — Remembering History\nOne Week Later",
+      "sfx": "bell",
+      "ambience": "classroom_ambience"
+    },
+    {
+      "id": "c3_parent_consulted",
+      "type": "dialogue",
+      "condition": "parentsConsultedWithYuma",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Teacher... thank you for asking me before calling my parents. My dad helped me find some old family books for the exhibition."
+    },
+    {
+      "id": "c3_parent_unconsulted",
+      "type": "dialogue",
+      "condition": "parentsContactedWithoutYuma",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "My mom told me you called the house. I wish you had told me first, Teacher."
+    },
+    {
+      "id": "c3_parent_delayed",
+      "type": "thought",
+      "condition": "parentsContactDelayed",
+      "text": "I still haven't called Yūma's parents. He sits quietly at the edge of his group, watching the others set up."
+    },
+    {
+      "id": "c3_lesson_intro",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Today, Group 3 is starting with a primary-source photograph from 1940. Examine the clues carefully and answer the questions together."
+    },
+    {
+      "id": "c3_puzzle_photo",
+      "type": "puzzle",
+      "puzzleId": "photo_nie_rongzhen"
+    },
+    {
+      "id": "c3_post_a",
+      "type": "dialogue",
+      "speaker": "Student A",
+      "portraitId": "student_a",
+      "text": "Wait—General Nie Rongzhen actually saved a Japanese child during the war, and she came back to visit years later?"
+    },
+    {
+      "id": "c3_post_b",
+      "type": "dialogue",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "I didn't know that happened. History isn't just one simple story."
+    },
+    {
+      "id": "c3_post_yuma",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Can we include her story in our exhibition?",
+      "effects": [
+        { "stat": "peerUnderstanding", "delta": 1 },
+        { "stat": "yumaTrust", "delta": 1 }
+      ]
+    },
+    {
+      "id": "c3_end_card",
+      "type": "title_card",
+      "text": "Chapter 3 Complete",
+      "subtitle": "Research Accuracy & Exhibition Progress Updated",
+      "chapter": "Next: Chapter 4 — Different Perspectives"
+    }
+  ]
+}

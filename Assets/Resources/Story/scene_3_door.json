@@ -1,0 +1,15 @@
+{
+  "id": "scene_3_door",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "dr1",
+      "type": "thought",
+      "text": "Students drift down the corridor outside. Yūma is still packing his bag."
+    },
+    {
+      "id": "dr2",
+      "type": "free_roam"
+    }
+  ]
+}

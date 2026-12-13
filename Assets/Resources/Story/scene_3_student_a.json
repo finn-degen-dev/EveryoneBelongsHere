@@ -1,0 +1,17 @@
+{
+  "id": "scene_3_student_a",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "sa1",
+      "type": "dialogue",
+      "speaker": "Student A",
+      "portraitId": "student_a",
+      "text": "Teacher, are we picking exhibition groups next week? I already have some old photos at home."
+    },
+    {
+      "id": "sa2",
+      "type": "free_roam"
+    }
+  ]
+}

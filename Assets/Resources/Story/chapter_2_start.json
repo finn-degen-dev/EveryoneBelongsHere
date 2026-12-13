@@ -1,0 +1,45 @@
+{
+  "id": "chapter_2_start",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_title",
+      "type": "intertitle",
+      "text": "Chapter 2 — Unspoken Words\nThe Next Day",
+      "sfx": "bell",
+      "ambience": "classroom_ambience"
+    },
+    {
+      "id": "c2_absent_note",
+      "type": "thought",
+      "condition": "firstIncidentIgnored",
+      "text": "Morning roll call. Yūma's seat is empty. Nobody mentions it, though a few students glance over at the vacant desk.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_defensive_note",
+      "type": "dialogue",
+      "condition": "firstIncidentAddressed && classroomSafety < 0",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "Why is everyone acting like we're in trouble? We were just talking about history."
+    },
+    {
+      "id": "c2_quiet_note",
+      "type": "thought",
+      "condition": "firstIncidentAddressed && classroomSafety >= 0",
+      "text": "The class settles down, but the atmosphere feels fragile. Yūma keeps his eyes fixed on his notebook."
+    },
+    {
+      "id": "c2_roam_prompt",
+      "type": "thought",
+      "text": "Morning class wraps up and the lunch bell rings. I should check in on the students before the afternoon—then check the door when I'm ready to end the day."
+    },
+    {
+      "id": "c2_roam",
+      "type": "free_roam"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "scene_3_student_c",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "sc1",
+      "type": "dialogue",
+      "speaker": "Student C",
+      "portraitId": "student_c",
+      "text": "Sorry, Teacher... I have to catch the bus."
+    },
+    {
+      "id": "sc2",
+      "type": "free_roam"
+    }
+  ]
+}

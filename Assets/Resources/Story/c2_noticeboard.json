@@ -1,0 +1,15 @@
+{
+  "id": "c2_noticeboard",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_nb_1",
+      "type": "thought",
+      "text": "The exhibition group list is posted: Yūma is assigned to Group 3 alongside Student A, Student B, and Student C."
+    },
+    {
+      "id": "c2_nb_end",
+      "type": "free_roam"
+    }
+  ]
+}

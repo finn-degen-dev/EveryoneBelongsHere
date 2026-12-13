@@ -1,0 +1,49 @@
+{
+  "id": "smoke_runner",
+  "sceneId": "scene_smoke",
+  "steps": [
+    {
+      "id": "s1_intertitle",
+      "type": "intertitle",
+      "text": "September 2015. Smoke test narration.",
+      "sfx": "bell",
+      "ambience": "classroom_ambience"
+    },
+    {
+      "id": "s2_dialogue",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Welcome to Class 7-2.",
+      "choices": [
+        {
+          "text": "Warm welcome",
+          "effects": [
+            { "stat": "yumaTrust", "delta": 1, "flag": "smoke_warm", "flagValue": true }
+          ],
+          "nextStepId": "s3_thought"
+        },
+        {
+          "text": "Locked option",
+          "condition": "neverSetFlag",
+          "nextStepId": "s3_thought"
+        }
+      ]
+    },
+    {
+      "id": "s3_thought",
+      "type": "thought",
+      "condition": "smoke_warm",
+      "text": "The room feels tense, but hopeful.",
+      "sfx": "knock"
+    },
+    {
+      "id": "s4_title",
+      "type": "title_card",
+      "text": "EVERYONE BELONGS HERE",
+      "subtitle": "同一间教室",
+      "speaker": "Some histories are remembered. Some voices are never heard.",
+      "chapter": "Chapter 1 — A New Beginning"
+    }
+  ]
+}

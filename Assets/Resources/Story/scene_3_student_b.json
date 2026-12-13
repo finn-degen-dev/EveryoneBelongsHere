@@ -1,0 +1,17 @@
+{
+  "id": "scene_3_student_b",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "sb1",
+      "type": "dialogue",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "I didn't mean anything by it, Teacher. Everyone talks about the anniversary at home."
+    },
+    {
+      "id": "sb2",
+      "type": "free_roam"
+    }
+  ]
+}

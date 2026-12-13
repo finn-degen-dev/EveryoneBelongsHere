@@ -1,0 +1,17 @@
+{
+  "id": "scene_3_after_class",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "s3_intro",
+      "type": "thought",
+      "text": "The bell rings. Students pack their bags. Yūma is still at his desk—I can speak with him or check in on the others first.",
+      "sfx": "bell"
+    },
+    {
+      "id": "s3_roam",
+      "type": "free_roam",
+      "text": "Click on Yūma, a classmate, or a classroom object to interact."
+    }
+  ]
+}

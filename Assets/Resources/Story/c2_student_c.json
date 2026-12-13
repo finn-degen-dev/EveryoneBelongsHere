@@ -1,0 +1,33 @@
+{
+  "id": "c2_student_c",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_sc_safe",
+      "type": "dialogue",
+      "condition": "classroomSafety >= 0",
+      "speaker": "Student C",
+      "portraitId": "student_c",
+      "text": "Teacher... it wasn't just our class. Someone wrote something on a scrap of paper near the bike racks too.",
+      "effects": [
+        { "flag": "bullyingInvestigated", "flagValue": true },
+        { "stat": "peerUnderstanding", "delta": 1 }
+      ]
+    },
+    {
+      "id": "c2_sc_unsafe",
+      "type": "dialogue",
+      "condition": "classroomSafety < 0",
+      "speaker": "Student C",
+      "portraitId": "student_c",
+      "text": "I don't know anything, Teacher. Please don't ask me.",
+      "effects": [
+        { "flag": "investigated_student_c", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_sc_end",
+      "type": "free_roam"
+    }
+  ]
+}

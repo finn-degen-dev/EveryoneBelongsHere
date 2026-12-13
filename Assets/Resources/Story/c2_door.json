@@ -1,0 +1,27 @@
+{
+  "id": "c2_door",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_door_prompt",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "It's 16:00. Should I wrap up the day and decide how to handle contacting Yūma's parents?",
+      "choices": [
+        {
+          "text": "End the day and make the parent-contact decision.",
+          "nextSequence": "c2_parent_decision"
+        },
+        {
+          "text": "Keep investigating the classroom first.",
+          "nextStepId": "c2_door_stay"
+        }
+      ]
+    },
+    {
+      "id": "c2_door_stay",
+      "type": "free_roam"
+    }
+  ]
+}

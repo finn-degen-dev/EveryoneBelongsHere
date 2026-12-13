@@ -1,0 +1,15 @@
+{
+  "id": "scene_3_desks",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "dk1",
+      "type": "thought",
+      "text": "A few crumpled history notes sit inside the desks. Nothing unusual—just ordinary schoolwork."
+    },
+    {
+      "id": "dk2",
+      "type": "free_roam"
+    }
+  ]
+}

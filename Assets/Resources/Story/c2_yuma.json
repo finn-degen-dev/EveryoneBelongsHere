@@ -1,0 +1,32 @@
+{
+  "id": "c2_yuma",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_y_high",
+      "type": "dialogue",
+      "condition": "yumaTrust >= 2",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "My parents asked how my first week went. I told them... it was okay. I didn't want them to worry.",
+      "effects": [
+        { "flag": "yumaSharedExperience", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_y_low",
+      "type": "dialogue",
+      "condition": "yumaTrust < 2",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "I'm fine, Teacher. Really. I just want to finish my notes.",
+      "effects": [
+        { "flag": "investigated_yuma", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_y_end",
+      "type": "free_roam"
+    }
+  ]
+}

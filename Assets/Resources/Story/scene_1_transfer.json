@@ -1,0 +1,76 @@
+{
+  "id": "scene_1_transfer",
+  "sceneId": "scene_1_transfer",
+  "steps": [
+    {
+      "id": "s1_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Everyone, we have a new classmate joining us today. Please introduce yourself."
+    },
+    {
+      "id": "s1_2",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Hello. My name is Yūma. I hope we can get along."
+    },
+    {
+      "id": "s1_3",
+      "type": "thought",
+      "text": "He speaks fluent Mandarin, yet avoids eye contact. After hearing his name, a few students exchange glances.",
+      "choices": []
+    },
+    {
+      "id": "s1_4",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "How should I welcome him to the class?",
+      "choices": [
+        {
+          "text": "Friendly: \"Let's make him feel welcome. Ask me after class if you have questions.\"",
+          "effects": [
+            { "stat": "yumaTrust", "delta": 1, "flag": "intro_friendly", "flagValue": true },
+            { "stat": "classroomSafety", "delta": 1 }
+          ],
+          "nextStepId": "s1_after_friendly"
+        },
+        {
+          "text": "Formal: \"Please treat him like any other classmate. We have a lot of work this semester.\"",
+          "effects": [
+            { "stat": "teacherCredibility", "delta": 1, "flag": "intro_formal", "flagValue": true }
+          ],
+          "nextStepId": "s1_after_formal"
+        },
+        {
+          "text": "Class round-robin: \"Why don't we go around and introduce ourselves?\"",
+          "effects": [
+            { "stat": "peerUnderstanding", "delta": 1, "flag": "intro_roundrobin", "flagValue": true },
+            { "stat": "yumaTrust", "delta": -1 }
+          ],
+          "nextStepId": "s1_after_roundrobin"
+        }
+      ]
+    },
+    {
+      "id": "s1_after_friendly",
+      "type": "thought",
+      "text": "Yūma gives a small nod and takes the empty seat near the window.",
+      "nextSequence": "scene_2_incident"
+    },
+    {
+      "id": "s1_after_formal",
+      "type": "thought",
+      "text": "The class settles quickly. Yūma quietly takes his seat without looking up.",
+      "nextSequence": "scene_2_incident"
+    },
+    {
+      "id": "s1_after_roundrobin",
+      "type": "thought",
+      "text": "A few students introduce themselves with curiosity, though the extra attention seems to make Yūma tense.",
+      "nextSequence": "scene_2_incident"
+    }
+  ]
+}

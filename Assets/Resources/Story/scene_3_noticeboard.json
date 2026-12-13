@@ -1,0 +1,15 @@
+{
+  "id": "scene_3_noticeboard",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "nb1",
+      "type": "thought",
+      "text": "The noticeboard lists the 70th Anniversary Exhibition schedule: group assignments next Monday, final display at end of term."
+    },
+    {
+      "id": "nb2",
+      "type": "free_roam"
+    }
+  ]
+}

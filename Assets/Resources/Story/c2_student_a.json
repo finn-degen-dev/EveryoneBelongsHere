@@ -1,0 +1,36 @@
+{
+  "id": "c2_student_a",
+  "sceneId": "chapter_2",
+  "steps": [
+    {
+      "id": "c2_sa_1",
+      "type": "dialogue",
+      "speaker": "Student A",
+      "portraitId": "student_a",
+      "text": "Teacher, during break some kids from Class 7-3 came by asking about our new transfer student.",
+      "effects": [
+        { "flag": "investigated_student_a", "flagValue": true }
+      ]
+    },
+    {
+      "id": "c2_sa_absent",
+      "type": "dialogue",
+      "condition": "yumaAbsent",
+      "speaker": "Student A",
+      "portraitId": "student_a",
+      "text": "Is Yūma sick today? He didn't even reply in the class chat last night."
+    },
+    {
+      "id": "c2_sa_safe",
+      "type": "dialogue",
+      "condition": "!yumaAbsent && classroomSafety > 0",
+      "speaker": "Student A",
+      "portraitId": "student_a",
+      "text": "I asked if he wanted to join our exhibition group, so he wouldn't have to sit alone."
+    },
+    {
+      "id": "c2_sa_end",
+      "type": "free_roam"
+    }
+  ]
+}

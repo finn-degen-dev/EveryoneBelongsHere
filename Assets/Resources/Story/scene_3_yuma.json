@@ -1,0 +1,53 @@
+{
+  "id": "scene_3_yuma",
+  "sceneId": "scene_3_after_class",
+  "steps": [
+    {
+      "id": "y1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "How are you settling in?"
+    },
+    {
+      "id": "y2",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "It's fine."
+    },
+    {
+      "id": "y3",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Is there anything you need?"
+    },
+    {
+      "id": "y4",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "No, thank you.",
+      "effects": [
+        { "stat": "yumaTrust", "delta": 1, "flag": "spokeToYumaAfterClass", "flagValue": true }
+      ]
+    },
+    {
+      "id": "y5",
+      "type": "thought",
+      "text": "He shoulders his bag and leaves. The exchange felt distant—but at least the door to a future conversation is open.",
+      "sfx": "footsteps",
+      "stopAmbience": true
+    },
+    {
+      "id": "y6_title",
+      "type": "title_card",
+      "text": "EVERYONE BELONGS HERE",
+      "subtitle": "同一间教室",
+      "speaker": "Some histories are remembered. Some voices are never heard.",
+      "chapter": "Chapter 1 — A New Beginning",
+      "nextSequence": "chapter_2_start"
+    }
+  ]
+}
