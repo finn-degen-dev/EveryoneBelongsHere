@@ -8,7 +8,10 @@
       "text": "September 2015.",
       "bgImage": "intro_1",
       "sfx": "bell",
-      "ambience": "corridor_ambience"
+      "ambience": "corridor_ambience",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": true }
+      ]
     },
     {
       "id": "p0_2",

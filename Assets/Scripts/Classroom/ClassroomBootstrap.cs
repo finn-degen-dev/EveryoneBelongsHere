@@ -28,9 +28,7 @@ namespace EveryoneBelongsHere.Classroom
         private static void OnAfterSceneLoad()
         {
             EnsureBuilt();
-            var runner = StorySequenceRunner.Instance;
-            if (!runner.IsPlaying && Resources.Load<TextAsset>("Story/scene_0_prologue") != null)
-                runner.PlaySequence("scene_0_prologue");
+            StoryMenuUI.EnsureInstance().OpenMenu(isStartScreen: true);
         }
 
         public void Wire()

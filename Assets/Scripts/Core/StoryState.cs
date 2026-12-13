@@ -41,6 +41,8 @@ namespace EveryoneBelongsHere.Core
         public int researchAccuracy;
         public int groupCooperation;
         public string currentScene;
+        public string currentSequenceId = "scene_0_prologue";
+        public string currentStepId = "";
         public List<FlagEntry> flags = new List<FlagEntry>();
         public List<DelayedEvent> delayedEvents = new List<DelayedEvent>();
     }
@@ -54,6 +56,8 @@ namespace EveryoneBelongsHere.Core
         private static StoryState _instance;
         public static StoryState Instance => _instance ??= new StoryState();
 
+        private const string PrefsSaveKey = "EBH_SaveJson";
+
         public int yumaTrust;
         public int classroomSafety;
         public int peerUnderstanding;
@@ -62,6 +66,10 @@ namespace EveryoneBelongsHere.Core
         public int researchAccuracy;
         public int groupCooperation;
         public string currentScene = "scene_0_prologue";
+        public string currentSequenceId = "scene_0_prologue";
+        public string currentStepId = "";
+
+        public static string DefaultSavePath => Path.Combine(Application.persistentDataPath, "save.json");
 
         private readonly Dictionary<string, bool> _flags = new Dictionary<string, bool>(StringComparer.Ordinal);
         private readonly List<DelayedEvent> _delayedEvents = new List<DelayedEvent>();
@@ -79,6 +87,8 @@ namespace EveryoneBelongsHere.Core
             researchAccuracy = 0;
             groupCooperation = 0;
             currentScene = "scene_0_prologue";
+            currentSequenceId = "scene_0_prologue";
+            currentStepId = "";
             _flags.Clear();
             _delayedEvents.Clear();
         }
@@ -223,7 +233,9 @@ namespace EveryoneBelongsHere.Core
                 exhibitionProgress = exhibitionProgress,
                 researchAccuracy = researchAccuracy,
                 groupCooperation = groupCooperation,
-                currentScene = currentScene
+                currentScene = currentScene,
+                currentSequenceId = currentSequenceId,
+                currentStepId = currentStepId
             };
 
             foreach (var kv in _flags)
@@ -250,6 +262,8 @@ namespace EveryoneBelongsHere.Core
             researchAccuracy = data.researchAccuracy;
             groupCooperation = data.groupCooperation;
             currentScene = string.IsNullOrEmpty(data.currentScene) ? "scene_0_prologue" : data.currentScene;
+            currentSequenceId = string.IsNullOrEmpty(data.currentSequenceId) ? "scene_0_prologue" : data.currentSequenceId;
+            currentStepId = data.currentStepId ?? "";
 
             _flags.Clear();
             if (data.flags != null)
@@ -278,6 +292,40 @@ namespace EveryoneBelongsHere.Core
         {
             if (!File.Exists(path)) return false;
             FromJson(File.ReadAllText(path));
+            return true;
+        }
+
+        public bool HasSave()
+        {
+            if (PlayerPrefs.HasKey(PrefsSaveKey)) return true;
+#if !UNITY_WEBGL
+            if (File.Exists(DefaultSavePath)) return true;
+#endif
+            return false;
+        }
+
+        public void SaveDefault()
+        {
+            string json = ToJson(prettyPrint: true);
+            PlayerPrefs.SetString(PrefsSaveKey, json);
+            PlayerPrefs.Save();
+#if !UNITY_WEBGL
+            SaveToFile(DefaultSavePath);
+#endif
+        }
+
+        public bool LoadDefault()
+        {
+#if !UNITY_WEBGL
+            if (LoadFromFile(DefaultSavePath))
+                return true;
+#endif
+            if (!PlayerPrefs.HasKey(PrefsSaveKey))
+                return false;
+            string json = PlayerPrefs.GetString(PrefsSaveKey);
+            if (string.IsNullOrWhiteSpace(json))
+                return false;
+            FromJson(json);
             return true;
         }
     }

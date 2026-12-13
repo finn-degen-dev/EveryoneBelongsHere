@@ -33,6 +33,7 @@ namespace EveryoneBelongsHere.Classroom
         [SerializeField] private List<StudentSeatRule> students = new List<StudentSeatRule>();
 
         private readonly Dictionary<string, string> _overrides = new Dictionary<string, string>(StringComparer.Ordinal);
+        private bool _lastYumaAbsent;
 
         private void OnEnable()
         {
@@ -41,13 +42,24 @@ namespace EveryoneBelongsHere.Classroom
 
         private void OnDisable()
         {
-            if (StorySequenceRunner.Instance != null)
+            if (StorySequenceRunner.HasInstance)
                 StorySequenceRunner.Instance.OnFreeRoamEntered -= HandleFreeRoam;
         }
 
         private void Start()
         {
+            _lastYumaAbsent = StoryState.Instance.GetFlag("yumaAbsent");
             ApplySeating();
+        }
+
+        private void Update()
+        {
+            bool absent = StoryState.Instance.GetFlag("yumaAbsent");
+            if (absent != _lastYumaAbsent)
+            {
+                _lastYumaAbsent = absent;
+                ApplySeating();
+            }
         }
 
         private void HandleFreeRoam(StoryStep _) => ApplySeating();

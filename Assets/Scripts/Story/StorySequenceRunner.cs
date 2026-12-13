@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using EveryoneBelongsHere.Audio;
+using EveryoneBelongsHere.Classroom;
 using EveryoneBelongsHere.Core;
 using EveryoneBelongsHere.Puzzles;
 using UnityEngine;
@@ -19,7 +20,9 @@ namespace EveryoneBelongsHere.Story
 
         private static StorySequenceRunner _instance;
         public static StorySequenceRunner Instance => EnsureInstance();
+        public static bool HasInstance => _instance != null;
 
+        public event Action<string> OnSequenceStarted;
         public event Action<string> OnSequenceCompleted;
         public event Action<StoryStep> OnFreeRoamEntered;
 
@@ -77,7 +80,7 @@ namespace EveryoneBelongsHere.Story
                 Advance();
         }
 
-        public void PlaySequence(string sequenceId)
+        public void PlaySequence(string sequenceId, string startStepId = null)
         {
             TextAsset asset = Resources.Load<TextAsset>($"Story/{sequenceId}");
             if (asset == null)
@@ -87,10 +90,15 @@ namespace EveryoneBelongsHere.Story
             if (data == null)
                 throw new InvalidOperationException($"Failed to parse StorySequenceData from '{sequenceId}'.");
 
-            PlaySequenceData(data);
+            StoryState.Instance.currentSequenceId = sequenceId;
+            StoryState.Instance.currentStepId = startStepId ?? "";
+            if (Application.isPlaying && sequenceId != "smoke_runner")
+                StoryState.Instance.SaveDefault();
+
+            PlaySequenceData(data, startStepId);
         }
 
-        public void PlaySequenceData(StorySequenceData data)
+        public void PlaySequenceData(StorySequenceData data, string startStepId = null)
         {
             if (data == null || data.steps == null || data.steps.Count == 0)
                 throw new ArgumentException("StorySequenceData has no steps.", nameof(data));
@@ -103,7 +111,31 @@ namespace EveryoneBelongsHere.Story
             if (!string.IsNullOrEmpty(data.sceneId))
                 StoryState.Instance.currentScene = data.sceneId;
 
-            AdvanceToIndex(0);
+            OnSequenceStarted?.Invoke(data.id);
+
+            int startIndex = 0;
+            if (!string.IsNullOrEmpty(startStepId))
+            {
+                int found = FindStepIndex(startStepId);
+                if (found >= 0) startIndex = found;
+            }
+            AdvanceToIndex(startIndex);
+        }
+
+        public bool ResumeFromSave()
+        {
+            if (!StoryState.Instance.LoadDefault())
+                return false;
+
+            var seating = FindAnyObjectByType<ClassroomSeatingManager>();
+            if (seating != null)
+                seating.ApplySeating();
+
+            string seq = string.IsNullOrEmpty(StoryState.Instance.currentSequenceId)
+                ? "scene_0_prologue"
+                : StoryState.Instance.currentSequenceId;
+            PlaySequence(seq, StoryState.Instance.currentStepId);
+            return true;
         }
 
         public void StopSequence()
@@ -215,6 +247,9 @@ namespace EveryoneBelongsHere.Story
             _currentStep = _currentSequence.steps[index];
             _waitingForChoice = false;
             _visibleChoices.Clear();
+
+            if (_currentSequence.id != "smoke_runner")
+                StoryState.Instance.currentStepId = _currentStep.id ?? "";
 
             StoryState.Instance.ApplyEffects(_currentStep.effects);
             QueueEvents(_currentStep.queueEvents);

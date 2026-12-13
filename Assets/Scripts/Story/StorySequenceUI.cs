@@ -37,6 +37,7 @@ namespace EveryoneBelongsHere.Story
         // Sliced sprites from Resources/Art/UI/boxes.png
         private Sprite _dialogueBoxSprite;
         private Sprite[] _choiceSprites;
+        private readonly Dictionary<string, Sprite> _portraitSprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
 
         // Intertitle / Title card
         private GameObject _intertitlePanel;
@@ -292,6 +293,13 @@ namespace EveryoneBelongsHere.Story
                 }
             }
             _choiceSprites = new[] { red, green, blue };
+
+            _portraitSprites.Clear();
+            foreach (var p in Resources.LoadAll<Sprite>("Art/People/portraits"))
+            {
+                if (p != null && !string.IsNullOrEmpty(p.name))
+                    _portraitSprites[p.name] = p;
+            }
         }
 
         private void SetupBackgroundBlurVolume()
@@ -336,8 +344,10 @@ namespace EveryoneBelongsHere.Story
             _portraitImage.gameObject.SetActive(hasPortrait);
             if (!hasPortrait) return;
 
-            Sprite custom = Resources.Load<Sprite>($"Art/People/{portraitId}")
-                         ?? Resources.Load<Sprite>($"Art/Portraits/{portraitId}");
+            Sprite custom = _portraitSprites.TryGetValue(portraitId, out Sprite sheetSprite)
+                ? sheetSprite
+                : Resources.Load<Sprite>($"Art/People/{portraitId}")
+                  ?? Resources.Load<Sprite>($"Art/Portraits/{portraitId}");
             if (custom != null)
             {
                 _portraitImage.sprite = custom;
@@ -430,7 +440,7 @@ namespace EveryoneBelongsHere.Story
             pRect.pivot = new Vector2(0.5f, 0f);
             pRect.offsetMin = Vector2.zero;
             pRect.offsetMax = Vector2.zero;
-            pRect.anchoredPosition = new Vector2(0f, -26f);
+            pRect.anchoredPosition = new Vector2(0f, -10f);
             _portraitFitter = portraitGo.AddComponent<AspectRatioFitter>();
             _portraitFitter.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
             _portraitFitter.aspectRatio = 0.8f;

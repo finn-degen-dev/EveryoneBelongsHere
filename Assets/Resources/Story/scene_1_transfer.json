@@ -58,18 +58,27 @@
       "id": "s1_after_friendly",
       "type": "thought",
       "text": "Yūma gives a small nod and takes the empty seat near the window.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ],
       "nextSequence": "scene_2_incident"
     },
     {
       "id": "s1_after_formal",
       "type": "thought",
       "text": "The class settles quickly. Yūma quietly takes his seat without looking up.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ],
       "nextSequence": "scene_2_incident"
     },
     {
       "id": "s1_after_roundrobin",
       "type": "thought",
       "text": "A few students introduce themselves with curiosity, though the extra attention seems to make Yūma tense.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ],
       "nextSequence": "scene_2_incident"
     }
   ]

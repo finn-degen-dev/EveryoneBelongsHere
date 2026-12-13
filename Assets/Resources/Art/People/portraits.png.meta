@@ -1,0 +1,412 @@
+fileFormatVersion: 2
+guid: bed614f03989c423da10fb697cb9b25e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2258755098361695858
+    second: portraits_0
+  - first:
+      213: -36922474833775500
+    second: portraits_1
+  - first:
+      213: 2697042648937513654
+    second: portraits_2
+  - first:
+      213: -4997933481127096468
+    second: portraits_3
+  - first:
+      213: -1256737262489365552
+    second: portraits_4
+  - first:
+      213: -8022940852688207594
+    second: portraits_5
+  - first:
+      213: -5535681596233949192
+    second: portraits_6
+  - first:
+      213: -5616416754464951993
+    second: portraits_7
+  - first:
+      213: 7938715660975778540
+    second: portraits_8
+  - first:
+      213: -733585662374380855
+    second: portraits_9
+  - first:
+      213: 8112662176794907180
+    second: portraits_10
+  - first:
+      213: 5763052753210160467
+    second: portraits_11
+  - first:
+      213: 2275135552940543965
+    second: portraits_12
+  - first:
+      213: -7565814957635796269
+    second: portraits_13
+  - first:
+      213: -2679724813154982195
+    second: portraits_14
+  - first:
+      213: 3164215696750189757
+    second: portraits_15
+  - first:
+      213: -5384734414801784388
+    second: portraits_16
+  - first:
+      213: -4393859362170001284
+    second: portraits_17
+  - first:
+      213: -6425178107123413427
+    second: portraits_18
+  - first:
+      213: 5515249276673426227
+    second: portraits_19
+  - first:
+      213: 5389387911156544634
+    second: portraits_20
+  - first:
+      213: 8195449606482353104
+    second: portraits_21
+  - first:
+      213: -5337640469064001449
+    second: portraits_22
+  - first:
+      213: -4471736460162687068
+    second: portraits_23
+  - first:
+      213: 1221343190704587579
+    second: portraits_24
+  - first:
+      213: 8968173812089621062
+    second: portraits_25
+  - first:
+      213: 8269818184070275906
+    second: portraits_26
+  - first:
+      213: 4130465778522551119
+    second: portraits_27
+  - first:
+      213: -3876092721067737683
+    second: portraits_28
+  - first:
+      213: -2459489388418736707
+    second: portraits_29
+  - first:
+      213: 1922803035671038364
+    second: portraits_30
+  - first:
+      213: -2109178776654893123
+    second: portraits_31
+  - first:
+      213: -8964165183484864365
+    second: portraits_32
+  - first:
+      213: -5364506860339724596
+    second: portraits_33
+  - first:
+      213: 7329041269358536505
+    second: portraits_34
+  - first:
+      213: -5133906732631645811
+    second: portraits_35
+  - first:
+      213: 9073545545985362375
+    second: portraits_36
+  - first:
+      213: -7966466437913388653
+    second: portraits_37
+  - first:
+      213: -8309793525670635083
+    second: portraits_38
+  - first:
+      213: 6057427419966746410
+    second: portraits_39
+  - first:
+      213: -7541731642007884987
+    second: portraits_40
+  - first:
+      213: -4148344938957897262
+    second: portraits_41
+  - first:
+      213: -2725464641383679120
+    second: portraits_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yuma
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 540
+        width: 349
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e817c87943a47a0e0800000000000000
+      internalID: -2258755098361695858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teacher
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 0
+        width: 404
+        height: 594
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f4366aaf5c3aab0800000000000000
+      internalID: -4997933481127096468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: student_a
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 0
+        width: 320
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741709708ba7e02b0800000000000000
+      internalID: -5616416754464951993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: student_c
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 0
+        width: 320
+        height: 493
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceaaa4125dbfb2e60800000000000000
+      internalID: 7938715660975778540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: student_b
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 0
+        width: 382
+        height: 507
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cafadd0ab7c1d5f0800000000000000
+      internalID: -733585662374380855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      portraits_1: -36922474833775500
+      portraits_10: 8112662176794907180
+      portraits_11: 5763052753210160467
+      portraits_12: 2275135552940543965
+      portraits_13: -7565814957635796269
+      portraits_14: -2679724813154982195
+      portraits_15: 3164215696750189757
+      portraits_16: -5384734414801784388
+      portraits_17: -4393859362170001284
+      portraits_18: -6425178107123413427
+      portraits_19: 5515249276673426227
+      portraits_2: 2697042648937513654
+      portraits_20: 5389387911156544634
+      portraits_21: 8195449606482353104
+      portraits_22: -5337640469064001449
+      portraits_23: -4471736460162687068
+      portraits_24: 1221343190704587579
+      portraits_25: 8968173812089621062
+      portraits_26: 8269818184070275906
+      portraits_27: 4130465778522551119
+      portraits_28: -3876092721067737683
+      portraits_29: -2459489388418736707
+      portraits_30: 1922803035671038364
+      portraits_31: -2109178776654893123
+      portraits_32: -8964165183484864365
+      portraits_33: -5364506860339724596
+      portraits_34: 7329041269358536505
+      portraits_35: -5133906732631645811
+      portraits_36: 9073545545985362375
+      portraits_37: -7966466437913388653
+      portraits_38: -8309793525670635083
+      portraits_39: 6057427419966746410
+      portraits_4: -1256737262489365552
+      portraits_40: -7541731642007884987
+      portraits_41: -4148344938957897262
+      portraits_42: -2725464641383679120
+      portraits_5: -8022940852688207594
+      portraits_6: -5535681596233949192
+      student_a: -5616416754464951993
+      student_b: -733585662374380855
+      student_c: 7938715660975778540
+      teacher: -4997933481127096468
+      yuma: -2258755098361695858
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

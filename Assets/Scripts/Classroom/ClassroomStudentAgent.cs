@@ -5,33 +5,50 @@ using UnityEngine;
 namespace EveryoneBelongsHere.Classroom
 {
     /// <summary>
-    /// Drives procedural micro-motion (breathing, glance squash-pop, social lean,
-    /// teacher-proximity reactions, desk repulsion/wiggle when trust or safety drops)
+    /// Drives procedural micro-motion (varied breathing, overshoot-curve lean,
+    /// squash-pop reactions, teacher-proximity hunch, desk repulsion/wiggle)
     /// and StoryState-reactive world-space doodle bubbles.
     /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class ClassroomStudentAgent : MonoBehaviour
     {
-        [SerializeField] private string studentId = "yuma";
+        [SerializeField] private string studentId = "bg_student";
         [SerializeField] private Transform socialTarget;
         [SerializeField] private Transform yumaTransform;
         [SerializeField] private Transform teacherTransform;
         [SerializeField] private Transform deskTransform;
-        [SerializeField] private float breatheSpeed = 1.8f;
-        [SerializeField] private float breatheAmount = 0.02f;
-        [SerializeField] private float deskShiftDistance = 0.16f;
+
+        [Header("Motion Tuning")]
+        [SerializeField] private float breatheSpeed = 1.4f;
+        [SerializeField] private float breatheAmount = 0.006f;
+        [SerializeField] private float deskShiftDistance = 0.34f;
+        [SerializeField] private AnimationCurve leanPopCurve = new AnimationCurve(
+            new Keyframe(0f, 0f, 0f, 4f),
+            new Keyframe(0.55f, 1.25f, 0f, 0f),
+            new Keyframe(0.82f, 0.94f, 0f, 0f),
+            new Keyframe(1f, 1f, 0f, 0f)
+        );
 
         private SpriteRenderer _sr;
+        private Vector3 _baseLocalPos;
         private Vector3 _baseScale;
         private Vector3 _baseDeskPos;
+        private Quaternion _baseDeskRot;
         private bool _hasDeskBase;
         private float _phaseOffset;
         private float _glancePopTimer;
-        private bool _lastFlipX;
+        private bool _wasAlerted;
         private float _currentDeskShift;
         private float _whisperCooldown;
         private float _scrapeCooldown;
         private bool _wasShowingBubble;
+
+        // Overshoot lean state
+        private float _leanStart;
+        private float _leanTarget;
+        private float _leanCurrent;
+        private float _leanElapsed = 1f;
+        private const float LeanDuration = 0.24f;
 
         private GameObject _bubbleGo;
         private TextMesh _bubbleText;
@@ -39,12 +56,17 @@ namespace EveryoneBelongsHere.Classroom
         private void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            _baseLocalPos = transform.localPosition;
             _baseScale = transform.localScale;
-            _phaseOffset = (studentId ?? string.Empty).GetHashCode() * 0.37f;
-            _lastFlipX = _sr.flipX;
+
+            int hash = Mathf.Abs((gameObject.name + studentId).GetHashCode());
+            _phaseOffset = (hash % 360) * 0.05f;
+            breatheSpeed = 1.1f + (hash % 100) / 100f * 0.7f;
+
             if (deskTransform != null)
             {
                 _baseDeskPos = deskTransform.position;
+                _baseDeskRot = deskTransform.rotation;
                 _hasDeskBase = true;
             }
             CreateDoodleBubble();
@@ -60,45 +82,46 @@ namespace EveryoneBelongsHere.Classroom
             float teacherDist = teacherTransform != null
                 ? Vector2.Distance(transform.position, teacherTransform.position)
                 : 99f;
-            bool teacherNear = teacherDist < 2.0f;
+            bool teacherNear = teacherDist < 2.1f;
 
-            // 1. Subtle breathing + hunch when Yuma has low trust and teacher approaches
+            // 1. Varied breathing (subtle squash & stretch)
             float wave = Mathf.Sin(Time.time * breatheSpeed + _phaseOffset);
-            float scaleY = 1f + wave * breatheAmount;
-            float hunch = (studentId == "yuma" && lowTrust && teacherNear) ? 0.94f : 1f;
+            float breathY = 1f + wave * breatheAmount;
+            float breathX = 1f - wave * (breatheAmount * 0.3f);
 
-            // 2. Social lean, glance direction, and world-space doodle bubbles
-            float targetTilt = 0f;
-            bool desiredFlipX = _lastFlipX;
+            // 2. Hunch + micro-lean + doodle bubbles
+            float desiredLeanX = 0f;
+            float hunchY = 1f;
+            float hunchX = 1f;
+            float dipY = 0f;
+            bool alerted = false;
             string bubbleGlyph = string.Empty;
 
             if (studentId == "yuma")
             {
                 if (lowTrust)
                 {
-                    targetTilt = teacherNear ? -5.0f : -3.0f;
-                    desiredFlipX = teacherTransform != null && teacherTransform.position.x > transform.position.x;
+                    desiredLeanX = teacherNear ? -0.07f : -0.04f;
+                    hunchY = teacherNear ? 0.72f : 0.84f;
+                    hunchX = teacherNear ? 1.12f : 1.06f;
+                    dipY = teacherNear ? -0.055f : -0.025f;
+                    alerted = teacherNear;
                     bubbleGlyph = "...";
-                }
-                else if (state.yumaTrust > 0)
-                {
-                    targetTilt = 1.0f;
                 }
             }
             else if (studentId == "student_b" || studentId == "student_c")
             {
                 if (teacherNear && lowSafety)
                 {
-                    // Snap upright and look away when teacher approaches
-                    targetTilt = 0f;
-                    desiredFlipX = teacherTransform.position.x > transform.position.x;
+                    desiredLeanX = 0f;
+                    alerted = true;
                     bubbleGlyph = string.Empty;
                 }
                 else if (socialTarget != null && (state.classroomSafety <= 0 || state.GetFlag("firstIncidentIgnored")))
                 {
                     float dir = Mathf.Sign(socialTarget.position.x - transform.position.x);
-                    targetTilt = -dir * 3.5f;
-                    desiredFlipX = dir < 0f;
+                    desiredLeanX = dir * 0.055f;
+                    dipY = -0.01f;
                     bubbleGlyph = "...";
                 }
             }
@@ -110,27 +133,51 @@ namespace EveryoneBelongsHere.Classroom
                     bubbleGlyph = "?";
             }
 
-            if (desiredFlipX != _lastFlipX)
+            if (alerted != _wasAlerted)
             {
-                _lastFlipX = desiredFlipX;
-                _sr.flipX = desiredFlipX;
-                _glancePopTimer = 0.09f;
-                AudioManager.Instance.PlaySfx("glance_pop", 0.25f);
+                _wasAlerted = alerted;
+                if (alerted)
+                {
+                    _glancePopTimer = 0.22f;
+                    AudioManager.Instance.PlaySfx("glance_pop", 0.15f);
+                }
             }
 
-            // 3. Squash-and-stretch pop on glance
+            // Animate lean via overshoot curve whenever target changes
+            if (!Mathf.Approximately(desiredLeanX, _leanTarget))
+            {
+                _leanStart = _leanCurrent;
+                _leanTarget = desiredLeanX;
+                _leanElapsed = 0f;
+            }
+            if (_leanElapsed < LeanDuration)
+            {
+                _leanElapsed += Time.deltaTime;
+                float u = Mathf.Clamp01(_leanElapsed / LeanDuration);
+                float eval = leanPopCurve.Evaluate(u);
+                _leanCurrent = Mathf.LerpUnclamped(_leanStart, _leanTarget, eval);
+            }
+            else
+            {
+                _leanCurrent = _leanTarget;
+            }
+
+            // 3. Squash-and-stretch pop on reaction
             float popX = 1f;
             float popY = 1f;
             if (_glancePopTimer > 0f)
             {
                 _glancePopTimer = Mathf.Max(0f, _glancePopTimer - Time.deltaTime);
-                float p = _glancePopTimer / 0.09f;
-                popX = Mathf.Lerp(1f, 0.86f, p);
-                popY = Mathf.Lerp(1f, 1.08f, p);
+                float p = _glancePopTimer / 0.22f;
+                popX = Mathf.Lerp(1f, 0.78f, p);
+                popY = Mathf.Lerp(1f, 1.18f, p);
             }
 
-            transform.localScale = new Vector3(_baseScale.x * popX * hunch, _baseScale.y * scaleY * popY * hunch, _baseScale.z);
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(0f, 0f, targetTilt), Time.deltaTime * 6f);
+            transform.localScale = new Vector3(
+                _baseScale.x * breathX * popX * hunchX,
+                _baseScale.y * breathY * popY * hunchY,
+                _baseScale.z);
+            transform.localPosition = _baseLocalPos + new Vector3(_leanCurrent, dipY, 0f);
 
             UpdateDeskRepulsion(lowSafety);
             UpdateWhisperAudio(bubbleGlyph, teacherDist);
@@ -157,9 +204,9 @@ namespace EveryoneBelongsHere.Classroom
 
             float targetShift = lowSafety ? deskShiftDistance : 0f;
             float prevShift = _currentDeskShift;
-            _currentDeskShift = Mathf.MoveTowards(_currentDeskShift, targetShift, Time.deltaTime * 0.25f);
+            _currentDeskShift = Mathf.MoveTowards(_currentDeskShift, targetShift, Time.deltaTime * 0.42f);
 
-            Vector3 awayDir = (deskTransform.position - yumaTransform.position);
+            Vector3 awayDir = deskTransform.position - yumaTransform.position;
             awayDir.z = 0f;
             if (awayDir.sqrMagnitude < 1e-4f) awayDir = Vector3.right;
             awayDir.Normalize();
@@ -167,17 +214,19 @@ namespace EveryoneBelongsHere.Classroom
             if (_scrapeCooldown > 0f)
                 _scrapeCooldown -= Time.deltaTime;
 
-            // Subtle nervous wiggle while actively shifting apart
             bool isMoving = Mathf.Abs(_currentDeskShift - prevShift) > 0.0001f;
             if (isMoving && _scrapeCooldown <= 0f)
             {
-                _scrapeCooldown = 0.8f;
+                _scrapeCooldown = 0.7f;
                 AudioManager.Instance.PlaySfx("desk_scrape", 0.30f);
             }
-            float wiggle = isMoving ? Mathf.Sin(Time.time * 22f + _phaseOffset) * 0.015f : 0f;
+
+            float wiggle = isMoving ? Mathf.Sin(Time.time * 26f + _phaseOffset) * 0.038f : 0f;
+            float rockAngle = isMoving ? Mathf.Sin(Time.time * 26f + _phaseOffset) * 1.4f : 0f;
             Vector3 perp = new Vector3(-awayDir.y, awayDir.x, 0f);
 
             deskTransform.position = _baseDeskPos + awayDir * _currentDeskShift + perp * wiggle;
+            deskTransform.rotation = _baseDeskRot * Quaternion.Euler(0f, 0f, rockAngle);
         }
 
         private void CreateDoodleBubble()
@@ -208,7 +257,7 @@ namespace EveryoneBelongsHere.Classroom
         {
             bool show = !string.IsNullOrEmpty(glyph);
             if (show && !_wasShowingBubble)
-                AudioManager.Instance.PlaySfx("glance_pop", 0.20f);
+                AudioManager.Instance.PlaySfx("glance_pop", 0.18f);
             _wasShowingBubble = show;
 
             float target = show ? 1f : 0f;
