@@ -5,41 +5,45 @@
     {
       "id": "s2_1",
       "type": "thought",
-      "text": "The first history lesson begins. I introduce the 70th anniversary and explain that each group will prepare a historical exhibition.",
-      "sfx": "bell"
+      "text": "The first history lesson begins. As I write the 70th anniversary exhibition prompt on the board, hushed voices ripple from the desks.",
+      "sfx": "bell",
+      "effects": [
+        { "flag": "yumaWalkingToSeat", "flagValue": false },
+        { "flag": "yumaAbsent", "flagValue": false }
+      ]
     },
     {
       "id": "s2_2",
       "type": "dialogue",
-      "speaker": "Student B",
-      "portraitId": "student_b",
-      "text": "Wait, isn't his family Japanese?"
+      "speaker": "Li Zixin (Student A)",
+      "portraitId": "student_a",
+      "text": "Wait, isn't he Japanese?"
     },
     {
       "id": "s2_3",
       "type": "dialogue",
-      "speaker": "Student C",
-      "portraitId": "student_c",
+      "speaker": "Student B",
+      "portraitId": "student_b",
       "text": "Seriously?"
     },
     {
       "id": "s2_4",
       "type": "dialogue",
-      "speaker": "Student B",
-      "portraitId": "student_b",
-      "text": "Then why is he studying here?"
+      "speaker": "Student C",
+      "portraitId": "student_c",
+      "text": "His name has 4 characters, that's a Japanese name."
     },
     {
       "id": "s2_5",
       "type": "dialogue",
-      "speaker": "Whisper",
+      "speaker": "Student D (Whisper)",
       "portraitId": "student_c",
       "text": "日本鬼子."
     },
     {
       "id": "s2_6",
       "type": "thought",
-      "text": "Yūma hears it. He looks down at his desk. The room goes quiet enough that I know something just happened."
+      "text": "Yūma freezes over his notebook. The room goes quiet enough that I know exactly what just happened."
     },
     {
       "id": "s2_7",
@@ -49,24 +53,16 @@
       "text": "How should I respond?",
       "choices": [
         {
-          "text": "Immediate intervention: \"Who said that? Stand up.\"",
+          "text": "\"Who said that? Stand up!\"",
           "effects": [
             { "stat": "teacherCredibility", "delta": 1, "flag": "firstIncidentAddressed", "flagValue": true },
             { "stat": "yumaTrust", "delta": 1 },
             { "stat": "classroomSafety", "delta": -1 }
           ],
-          "queueEvents": [
-            {
-              "id": "evt_defensive_student",
-              "triggerScene": "chapter_2",
-              "condition": "firstIncidentAddressed",
-              "sequenceId": "c2_student_defensive"
-            }
-          ],
           "nextStepId": "s2_resp_immediate"
         },
         {
-          "text": "Address the entire class: \"Historical events are not an excuse to discriminate against people today.\"",
+          "text": "\"Before we continue, I want everyone to understand something. Historical events are not an excuse to discriminate against people today.\"",
           "effects": [
             { "stat": "classroomSafety", "delta": 1, "flag": "firstIncidentAddressed", "flagValue": true },
             { "stat": "peerUnderstanding", "delta": 1 }
@@ -80,14 +76,6 @@
             { "stat": "classroomSafety", "delta": -2 },
             { "stat": "teacherCredibility", "delta": -1 }
           ],
-          "queueEvents": [
-            {
-              "id": "evt_yuma_withdraws",
-              "triggerScene": "chapter_2",
-              "condition": "firstIncidentIgnored",
-              "sequenceId": "c2_yuma_absent"
-            }
-          ],
           "nextStepId": "s2_resp_ignore"
         }
       ]
@@ -95,19 +83,19 @@
     {
       "id": "s2_resp_immediate",
       "type": "thought",
-      "text": "No one stands, but the message is unmistakable. Yūma glances up briefly before returning his eyes to his notebook.",
+      "text": "No one stands, though the silence is sharp. Yūma glances up briefly before looking back down at his desk.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_class",
       "type": "thought",
-      "text": "Several students look uncomfortable, others thoughtful. Yūma isn't singled out, though the tension lingers.",
+      "text": "Several students look down, thinking it over. Yūma isn't singled out, though the tension in the room lingers.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_ignore",
       "type": "thought",
-      "text": "I continue the lesson. A couple of students smirk; Yūma keeps his head down for the rest of the hour.",
+      "text": "I continue the lesson. A couple of students exchange smirks; Yūma keeps his head down for the rest of the hour.",
       "nextSequence": "scene_3_after_class"
     }
   ]

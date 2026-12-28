@@ -1,0 +1,19 @@
+{
+  "id": "office_enter_free_roam",
+  "sceneId": "chapter_2",
+  "roomId": "office",
+  "steps": [
+    {
+      "id": "ofr_1",
+      "type": "thought",
+      "text": "The teachers' office is quiet between periods. My laptop sits on the front desk in the left row—I can use the keyboard to look up Yūma's parents' number, or click the door to head back to Class 7-2.",
+      "effects": [
+        { "flag": "teacherSittingInOffice", "flagValue": false }
+      ]
+    },
+    {
+      "id": "ofr_roam",
+      "type": "free_roam"
+    }
+  ]
+}

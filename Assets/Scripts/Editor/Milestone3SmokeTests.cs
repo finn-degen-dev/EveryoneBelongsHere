@@ -21,29 +21,24 @@ namespace EveryoneBelongsHere.Editor
                 throw new Exception("Camera is not configured as 2D orthographic with Y-axis transparency sort.");
 
             var hotspots = UnityEngine.Object.FindObjectsByType<ClassroomHotspot>(FindObjectsSortMode.None);
-            if (hotspots.Length < 7)
-                throw new Exception($"Expected at least 7 ClassroomHotspots, found {hotspots.Length}.");
+            if (hotspots.Length < 5)
+                throw new Exception($"Expected at least 5 ClassroomHotspots, found {hotspots.Length}.");
 
             StoryState.Instance.Reset();
             var runner = StorySequenceRunner.Instance;
             runner.StopSequence();
             runner.PlaySequence("scene_0_prologue");
 
-            // Scene 0: 4 intertitles -> 3 dialogues -> 2 thoughts -> scene_1_transfer
+            // Scene 0: 4 intertitles -> 2 dialogues -> 2 thoughts -> scene_1_transfer
             for (int i = 0; i < 4; i++) runner.Advance(); // intertitles -> p0_5
-            AdvanceDialogueOrThought(runner, 3); // p0_5, p0_6, p0_7 -> p0_8
-            AdvanceDialogueOrThought(runner, 2); // p0_8, p0_9 -> scene_1_transfer
+            AdvanceDialogueOrThought(runner, 2); // p0_5, p0_6 -> p0_7
+            AdvanceDialogueOrThought(runner, 2); // p0_7, p0_8 -> scene_1_transfer
 
             if (runner.CurrentStep?.id != "s1_1")
                 throw new Exception($"Expected s1_1, got {runner.CurrentStep?.id}");
 
-            // Scene 1: s1_1, s1_2, s1_3, s1_4 (choice 0: Friendly) -> s1_after_friendly -> scene_2_incident
-            AdvanceDialogueOrThought(runner, 3); // s1_1, s1_2, s1_3 -> s1_4
-            runner.Advance(); // finish typing s1_4 to show choices
-            runner.SelectChoice(0); // Friendly
-            if (!StoryState.Instance.GetFlag("intro_friendly"))
-                throw new Exception("Expected intro_friendly flag after Scene 1 choice 0.");
-            AdvanceDialogueOrThought(runner, 1); // s1_after_friendly -> scene_2_incident
+            // Scene 1: s1_1, s1_2, s1_3 -> scene_2_incident
+            AdvanceDialogueOrThought(runner, 3);
 
             if (runner.CurrentStep?.id != "s2_1")
                 throw new Exception($"Expected s2_1, got {runner.CurrentStep?.id}");
@@ -76,7 +71,7 @@ namespace EveryoneBelongsHere.Editor
             yuma.Interact();
             AdvanceDialogueOrThought(runner, 5); // y1..y5 -> y6_title
 
-            if (runner.CurrentStep?.id != "y6_title" || runner.CurrentStep?.text != "EVERYONE BELONGS HERE")
+            if (runner.CurrentStep?.id != "y6_title" || runner.CurrentStep?.text != "THAT SAME CLASSROOM")
                 throw new Exception($"Expected title card y6_title, got {runner.CurrentStep?.id}");
 
             Debug.Log("[SmokeTest] story.smoke_slice PASSED");

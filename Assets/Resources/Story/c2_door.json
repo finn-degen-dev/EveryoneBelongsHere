@@ -7,14 +7,14 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "It's 16:00. Should I wrap up the day and decide how to handle contacting Yūma's parents?",
+      "text": "Yūma has missed too many history classes. Should I head down to the Teachers' Office now?",
       "choices": [
         {
-          "text": "End the day and make the parent-contact decision.",
-          "nextSequence": "c2_parent_decision"
+          "text": "Walk to the Teachers' Office",
+          "nextSequence": "office_enter_free_roam"
         },
         {
-          "text": "Keep investigating the classroom first.",
+          "text": "Keep checking with the class first",
           "nextStepId": "c2_door_stay"
         }
       ]

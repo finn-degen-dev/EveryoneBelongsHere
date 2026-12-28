@@ -1,0 +1,38 @@
+{
+  "id": "office_door",
+  "sceneId": "chapter_2",
+  "roomId": "office",
+  "steps": [
+    {
+      "id": "od_choice",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Head back down the hall to Class 7-2?",
+      "choices": [
+        {
+          "text": "Leave the office (return to Class 7-2)",
+          "nextStepId": "od_back"
+        },
+        {
+          "text": "Stay in the office",
+          "nextStepId": "od_stay"
+        }
+      ]
+    },
+    {
+      "id": "od_back",
+      "type": "thought",
+      "room": "classroom",
+      "text": "I step out of the Teachers' Office and back into Class 7-2."
+    },
+    {
+      "id": "od_back_roam",
+      "type": "free_roam"
+    },
+    {
+      "id": "od_stay",
+      "type": "free_roam"
+    }
+  ]
+}

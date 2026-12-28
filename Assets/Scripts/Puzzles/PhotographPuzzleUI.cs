@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using EveryoneBelongsHere.Audio;
 using EveryoneBelongsHere.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -43,13 +44,11 @@ namespace EveryoneBelongsHere.Puzzles
 
         private Canvas _canvas;
         private GameObject _root;
-        private Font _handFont;
-        private Font _cjkFont;
 
-        private Text _clueLogText;
-        private Text _progressText;
-        private Text _questionPromptText;
-        private Text _feedbackText;
+        private TextMeshProUGUI _clueLogText;
+        private TextMeshProUGUI _progressText;
+        private TextMeshProUGUI _questionPromptText;
+        private TextMeshProUGUI _feedbackText;
         private readonly List<Button> _optionButtons = new List<Button>();
         private readonly List<Image> _cluePinImages = new List<Image>();
 
@@ -82,12 +81,6 @@ namespace EveryoneBelongsHere.Puzzles
             }
             _instance = this;
             if (Application.isPlaying) DontDestroyOnLoad(gameObject);
-
-            _handFont = Resources.Load<Font>("Fonts/PatrickHand-Regular")
-                     ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _cjkFont = Resources.Load<Font>("Fonts/LXGWWenKai-Regular")
-                    ?? Resources.Load<Font>("Fonts/NotoSansSC-Regular")
-                    ?? _handFont;
 
             InitData();
             BuildUI();
@@ -182,7 +175,7 @@ namespace EveryoneBelongsHere.Puzzles
                 _optionButtons[i].gameObject.SetActive(active);
                 if (active)
                 {
-                    var txt = _optionButtons[i].GetComponentInChildren<Text>();
+                    var txt = _optionButtons[i].GetComponentInChildren<TextMeshProUGUI>();
                     SetSmartText(txt, q.options[i]);
                 }
             }
@@ -369,17 +362,10 @@ namespace EveryoneBelongsHere.Puzzles
             SetAnchored(_feedbackText.rectTransform, new Vector2(0.51f, 0.08f), new Vector2(0.96f, 0.22f));
         }
 
-        private void SetSmartText(Text target, string content)
+        private void SetSmartText(TextMeshProUGUI target, string content)
         {
             if (target == null) return;
-            string safe = content ?? string.Empty;
-            bool hasCjk = false;
-            for (int i = 0; i < safe.Length; i++)
-            {
-                if (safe[i] >= 0x3040) { hasCjk = true; break; }
-            }
-            target.font = hasCjk ? _cjkFont : _handFont;
-            target.text = safe;
+            target.text = content ?? string.Empty;
         }
 
         private static GameObject CreatePanel(string name, Transform parent, Color color)
@@ -390,19 +376,9 @@ namespace EveryoneBelongsHere.Puzzles
             return go;
         }
 
-        private Text CreateText(string name, Transform parent, int size, FontStyle style, TextAnchor align, Color color)
+        private TextMeshProUGUI CreateText(string name, Transform parent, int size, FontStyle style, TextAnchor align, Color color)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var txt = go.AddComponent<Text>();
-            txt.font = _handFont;
-            txt.fontSize = size;
-            txt.fontStyle = style;
-            txt.alignment = align;
-            txt.color = color;
-            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
-            return txt;
+            return TmpUiHelper.CreateText(name, parent, size, style, align, color);
         }
 
         private static void StretchFull(RectTransform rect)

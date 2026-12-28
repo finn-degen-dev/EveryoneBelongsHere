@@ -1,79 +1,99 @@
 {
   "id": "chapter_3_start",
   "sceneId": "chapter_3",
+  "roomId": "office",
   "steps": [
     {
       "id": "c3_intro_intertitle",
       "type": "intertitle",
-      "text": "Chapter 3 — Remembering History\nOne Week Later",
+      "text": "Week 3 — The Office Table\nBridging the Language",
       "sfx": "bell",
-      "ambience": "classroom_ambience"
+      "ambience": "classroom_ambience",
+      "effects": [
+        { "flag": "teacherSittingInOffice", "flagValue": true },
+        { "flag": "officeYumaPresent", "flagValue": true },
+        { "flag": "officeYumaWalkIn", "flagValue": false }
+      ]
     },
     {
-      "id": "c3_parent_consulted",
+      "id": "c3_yuma_brings",
       "type": "dialogue",
-      "condition": "parentsConsultedWithYuma",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Teacher... thank you for asking me before calling my parents. My dad helped me find some old family books for the exhibition."
-    },
-    {
-      "id": "c3_parent_unconsulted",
-      "type": "dialogue",
-      "condition": "parentsContactedWithoutYuma",
-      "speaker": "Yūma",
-      "portraitId": "yuma",
-      "text": "My mom told me you called the house. I wish you had told me first, Teacher."
-    },
-    {
-      "id": "c3_parent_delayed",
-      "type": "thought",
-      "condition": "parentsContactDelayed",
-      "text": "I still haven't called Yūma's parents. He sits quietly at the edge of his group, watching the others set up."
+      "text": "I brought the 1980 People's Daily clipping and the reunion photo my mom kept—beside the Chinese print, she wrote small notes in Japanese."
     },
     {
       "id": "c3_lesson_intro",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Today, Group 3 is starting with a primary-source photograph from 1940. Examine the clues carefully and answer the questions together."
+      "text": "Let's read through them side by side until you feel ready to bring them into Group 3."
     },
     {
-      "id": "c3_puzzle_photo",
+      "id": "c3_puzzle_office",
       "type": "puzzle",
-      "puzzleId": "photo_nie_rongzhen"
+      "puzzleId": "board_week3_office"
     },
     {
-      "id": "c3_post_a",
-      "type": "dialogue",
-      "speaker": "Student A",
-      "portraitId": "student_a",
-      "text": "Wait—General Nie Rongzhen actually saved a Japanese child during the war, and she came back to visit years later?"
-    },
-    {
-      "id": "c3_post_b",
-      "type": "dialogue",
-      "speaker": "Student B",
-      "portraitId": "student_b",
-      "text": "I didn't know that happened. History isn't just one simple story."
-    },
-    {
-      "id": "c3_post_yuma",
-      "type": "dialogue",
-      "speaker": "Yūma",
-      "portraitId": "yuma",
-      "text": "Can we include her story in our exhibition?",
+      "id": "c4_intertitle",
+      "type": "intertitle",
+      "text": "Week 4 — Making Room Together\nClass 7-2, Group 3",
+      "room": "classroom",
+      "sfx": "bell",
+      "ambience": "classroom_ambience",
       "effects": [
-        { "stat": "peerUnderstanding", "delta": 1 },
-        { "stat": "yumaTrust", "delta": 1 }
+        { "flag": "yumaAbsent", "flagValue": false },
+        { "flag": "officeYumaPresent", "flagValue": false },
+        { "flag": "teacherSittingInOffice", "flagValue": false }
       ]
     },
     {
-      "id": "c3_end_card",
-      "type": "title_card",
-      "text": "Chapter 3 Complete",
-      "subtitle": "Research Accuracy & Exhibition Progress Updated",
-      "chapter": "Next: Chapter 4 — Different Perspectives"
+      "id": "c4_return_thought",
+      "type": "thought",
+      "text": "Yūma walks back into Class 7-2 with the clippings tucked under his arm. At Group 3's desk, Student B's grandfather's 1940 Shanxi diary already lies across the poster paper."
+    },
+    {
+      "id": "c4_student_b_line",
+      "type": "dialogue",
+      "speaker": "Student B",
+      "portraitId": "student_b",
+      "text": "My grandfather was twelve in August 1940. I just don't want anyone covering up what happened to our village."
+    },
+    {
+      "id": "c4_yuma_line",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "I don't want to cover it up. I just want to place what my mom saved right beside it."
+    },
+    {
+      "id": "c3_puzzle_poster",
+      "type": "puzzle",
+      "puzzleId": "board_week4_shared"
+    },
+    {
+      "id": "c3_react_shared_1",
+      "type": "thought",
+      "condition": "posterSharedBelonging",
+      "text": "Yūma's pencil name darkens into steady ink beside Student B, Li Zixin, and Student C. Three red threads stretch across the poster—connecting August 1940 and July 1980."
+    },
+    {
+      "id": "c3_react_shield_1",
+      "type": "thought",
+      "condition": "posterTeacherCarried",
+      "text": "The exhibition board is accurate and respected. Yet when Group 3 steps forward to sign, I hold the marker myself—and Yūma stays quietly beside my podium."
+    },
+    {
+      "id": "c3_react_imbalanced_1",
+      "type": "thought",
+      "condition": "posterImbalanced",
+      "text": "The board goes up before everyone's story finds room beside one another. Quiet tension still lingers around Group 3's desk."
+    },
+    {
+      "id": "c3_to_exhibition",
+      "type": "intertitle",
+      "text": "September 3, 2015\nExhibition Day",
+      "nextSequence": "chapter_5_exhibition"
     }
   ]
 }

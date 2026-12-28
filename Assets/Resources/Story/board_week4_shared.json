@@ -1,0 +1,208 @@
+{
+  "id": "board_week4_shared",
+  "mode": "week4_shared",
+  "title": "Week 4 — Make Room on the Board",
+  "subtitle": "Drag cards onto the white poster paper so both stories sit side by side—without covering Student B's grandfather's diary.",
+  "tableTintR": 1.0,
+  "tableTintG": 1.0,
+  "tableTintB": 1.0,
+  "posterMinX": -540,
+  "posterMaxX": 358,
+  "posterMinY": -188,
+  "posterMaxY": 353,
+  "memoryEchoIfTense": "Because tension went unchecked earlier, Group 3 pushed their cards across the whole board—leaving almost no open room.",
+  "memoryEchoIfReserved": "Because you reserved space for Yūma in Week 2, the right half of Group 3's board stayed open for his voice.",
+  "openingSpeaker": "Student B",
+  "openingLine": "Put your clippings next to mine if you want—just don't cover up my grandfather's 1940 diary.",
+  "overlapReactionSpeaker": "Student B",
+  "overlapReactionLine": "Wait—don't cover my grandfather's story! Seventy years passed, it shouldn't be carelessly covered up.",
+  "bridgeCompleteSpeaker": "Student B",
+  "bridgeCompleteLine": "In those very same mountains, someone also sheltered a child amid the fire. We remember the suffering so no child ever has to live through 1940 again.",
+  "cards": [
+    {
+      "id": "student_b_title",
+      "owner": "student_b",
+      "spritePath": "Art/Presentation/student_b_title",
+      "label": "Student B's Title",
+      "inspectLines": [
+        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "That's my title—'My Grandfather's 1940: That Night in the Mountains.' Keep it on the left side, okay?" }
+      ],
+      "startX": -155,
+      "startY": 218,
+      "crowdedX": -45,
+      "crowdedY": 215,
+      "idealX": -321.5,
+      "idealY": 215.5,
+      "protectedCard": true,
+      "requiredInPoster": true
+    },
+    {
+      "id": "student_b_note_1",
+      "owner": "student_b",
+      "spritePath": "Art/Presentation/student_b_note_1",
+      "label": "Student B's Caption",
+      "inspectLines": [
+        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "The textbook only gives 1940 Shanxi a few lines. My grandfather was twelve—our age—sleeping in a hillside cave." }
+      ],
+      "startX": -145,
+      "startY": 62,
+      "crowdedX": -35,
+      "crowdedY": 62,
+      "idealX": -301.5,
+      "idealY": 68.0,
+      "protectedCard": true,
+      "requiredInPoster": true
+    },
+    {
+      "id": "student_b_note_2",
+      "owner": "student_b",
+      "spritePath": "Art/Presentation/student_b_note_2",
+      "label": "Student B's Reflection",
+      "inspectLines": [
+        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "I just didn't want anyone acting like what happened to our village didn't matter. That suffering was real." }
+      ],
+      "startX": -120,
+      "startY": -102,
+      "crowdedX": -10,
+      "crowdedY": -104,
+      "idealX": -270.0,
+      "idealY": -104.0,
+      "protectedCard": true,
+      "requiredInPoster": true
+    },
+    {
+      "id": "grandpa_diary",
+      "owner": "student_b",
+      "spritePath": "Art/Presentation/grandpa_diary",
+      "label": "Grandpa's 1940 Diary",
+      "inspectLines": [
+        { "isThought": true, "text": "August 23, 1940 — Taihang Mountains, Shanxi. \"Smoke rose at the edge of the village again. I am twelve years old, waiting for dawn...\"" },
+        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "Even today, my grandfather's voice tightens when he reads that page. Just make sure it stays visible." }
+      ],
+      "startX": 145,
+      "startY": 85,
+      "crowdedX": 235,
+      "crowdedY": 82,
+      "idealX": 0.0,
+      "idealY": 85.5,
+      "protectedCard": true,
+      "requiredInPoster": true
+    },
+    {
+      "id": "yuma_title",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_title",
+      "label": "Yūma's Title",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "My title fits cleanly on the right—'A Reunion Across Forty Years.' Both stories together." }
+      ],
+      "startX": 680,
+      "startY": 310,
+      "idealX": 189.5,
+      "idealY": 285.0,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "yuma_note_1",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_note_1",
+      "label": "Yūma's Family Note",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I was afraid to pull these out for weeks—worried everyone would think I was making excuses for history." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Now I see: remembering 1940's pain and remembering the hands that still reached out don't cancel each other out." }
+      ],
+      "startX": 700,
+      "startY": 100,
+      "idealX": 190.0,
+      "idealY": 142.0,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "yuma_note_2",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_note_2",
+      "label": "Mihoko Rescue Note",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "That's the same August 1940 border fighting near Shanxi—General Nie Rongzhen sheltered four-year-old Mihoko and sent her safely home." }
+      ],
+      "startX": 640,
+      "startY": -250,
+      "idealX": 16.0,
+      "idealY": -56.5,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "newspaper",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/newspaper",
+      "label": "1980 People's Daily",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "My mom kept this People's Daily clipping from 1980 and wrote '忘れずに'—don't forget—along the margin." }
+      ],
+      "startX": 710,
+      "startY": -100,
+      "idealX": 219.0,
+      "idealY": -16.5,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "mihoko_and_nie",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/mihoko_and_nie",
+      "backSpritePath": "Art/Presentation/item2_back",
+      "label": "1980 Reunion Photo",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Forty years later, grown-up Mihoko came all the way back to Beijing to shake General Nie's hands and thank him." }
+      ],
+      "startX": -710,
+      "startY": 310,
+      "idealX": -26.0,
+      "idealY": 247.0,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "pear",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/pear",
+      "label": "Snow Pear Sticker",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I drew this snow pear because General Nie peeled one for Mihoko when she was crying. Small kindness lasts a long time." }
+      ],
+      "startX": -720,
+      "startY": 95,
+      "idealX": -120.0,
+      "idealY": -91.5,
+      "protectedCard": false,
+      "requiredInPoster": true
+    }
+  ],
+  "bilingualTabs": [],
+  "bridges": [
+    {
+      "id": "bridge_1940",
+      "fromCardId": "grandpa_diary",
+      "toCardId": "yuma_note_2",
+      "label": "1940 戦争 ↔ 战争",
+      "reaction": "Same August 1940 fighting in the mountains bordering Shanxi."
+    },
+    {
+      "id": "bridge_child",
+      "fromCardId": "student_b_note_1",
+      "toCardId": "newspaper",
+      "label": "子ども ↔ 孩子",
+      "reaction": "A 12-year-old boy in a cave and a 4-year-old girl in the ruins—both innocent children."
+    },
+    {
+      "id": "bridge_1980",
+      "fromCardId": "student_b_note_2",
+      "toCardId": "mihoko_and_nie",
+      "label": "1980 再会 ↔ 重逢",
+      "reaction": "Remembering the pain and remembering kindness don't cancel each other out."
+    }
+  ]
+}

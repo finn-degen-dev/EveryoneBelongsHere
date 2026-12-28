@@ -1,6 +1,7 @@
 using System;
 using EveryoneBelongsHere.Audio;
 using EveryoneBelongsHere.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -22,14 +23,12 @@ namespace EveryoneBelongsHere.Story
         public static StoryMenuUI Instance => EnsureInstance();
 
         private Canvas _canvas;
-        private Font _handFont;
-        private Font _cjkFont;
         private Sprite _paperBoxSprite;
         private Sprite _btnSprite;
 
         private GameObject _menuOverlay;
         private GameObject _topMenuButtonGo;
-        private Text _statusText;
+        private TextMeshProUGUI _statusText;
 
         private GameObject _continueBtnGo;
         private GameObject _saveBtnGo;
@@ -60,14 +59,6 @@ namespace EveryoneBelongsHere.Story
             _instance = this;
             if (Application.isPlaying)
                 DontDestroyOnLoad(gameObject);
-
-            _handFont = Resources.Load<Font>("Fonts/PatrickHand-Regular")
-                     ?? Resources.Load<Font>("Fonts/NotoSansSC-Regular")
-                     ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-            _cjkFont = Resources.Load<Font>("Fonts/LXGWWenKai-Regular")
-                    ?? Resources.Load<Font>("Fonts/NotoSansSC-Regular")
-                    ?? _handFont;
 
             LoadSprites();
             EnsureEventSystem();
@@ -200,11 +191,11 @@ namespace EveryoneBelongsHere.Story
                 cardImg.type = Image.Type.Sliced;
             SetAnchored(card.GetComponent<RectTransform>(), new Vector2(0.30f, 0.10f), new Vector2(0.70f, 0.90f));
 
-            var title = CreateText("Title", card.transform, 34, FontStyle.Bold, TextAnchor.MiddleCenter, InkDark, _handFont);
-            title.text = "Everyone Belongs Here";
+            var title = TmpUiHelper.CreateText("Title", card.transform, 34, FontStyle.Bold, TextAnchor.MiddleCenter, InkDark);
+            title.text = "That Same Classroom";
             SetAnchored(title.rectTransform, new Vector2(0.08f, 0.80f), new Vector2(0.92f, 0.93f));
 
-            var sub = CreateText("Subtitle", card.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter, InkMuted, _cjkFont);
+            var sub = TmpUiHelper.CreateText("Subtitle", card.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter, InkMuted);
             sub.text = "同一间教室";
             SetAnchored(sub.rectTransform, new Vector2(0.10f, 0.72f), new Vector2(0.90f, 0.80f));
 
@@ -234,7 +225,7 @@ namespace EveryoneBelongsHere.Story
             });
 #endif
 
-            _statusText = CreateText("Status", card.transform, 18, FontStyle.Italic, TextAnchor.MiddleCenter, InkMuted, _handFont);
+            _statusText = TmpUiHelper.CreateText("Status", card.transform, 18, FontStyle.Italic, TextAnchor.MiddleCenter, InkMuted);
             SetAnchored(_statusText.rectTransform, new Vector2(0.10f, 0.03f), new Vector2(0.90f, 0.11f));
         }
 
@@ -267,7 +258,7 @@ namespace EveryoneBelongsHere.Story
             btn.colors = colors;
             btn.onClick.AddListener(() => onClick?.Invoke());
 
-            var txt = CreateText("Label", go.transform, 20, FontStyle.Bold, TextAnchor.MiddleCenter, InkDark, _handFont);
+            var txt = TmpUiHelper.CreateText("Label", go.transform, 20, FontStyle.Bold, TextAnchor.MiddleCenter, InkDark);
             txt.text = label;
             StretchFull(txt.rectTransform);
             return go;
@@ -279,21 +270,6 @@ namespace EveryoneBelongsHere.Story
             go.transform.SetParent(parent, false);
             go.AddComponent<Image>().color = color;
             return go;
-        }
-
-        private static Text CreateText(string name, Transform parent, int size, FontStyle style, TextAnchor align, Color color, Font font)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var txt = go.AddComponent<Text>();
-            txt.font = font;
-            txt.fontSize = size;
-            txt.fontStyle = style;
-            txt.alignment = align;
-            txt.color = color;
-            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
-            return txt;
         }
 
         private static void StretchFull(RectTransform rect)

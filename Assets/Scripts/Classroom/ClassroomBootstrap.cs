@@ -42,6 +42,7 @@ namespace EveryoneBelongsHere.Classroom
             }
 
             _freeRoam = gameObject.AddComponent<ClassroomFreeRoamController>();
+            RoomManager.EnsureInstance();
             StorySequenceRunner.Instance.OnFreeRoamEntered += _ => _freeRoam.SetFreeRoamActive(true);
         }
     }

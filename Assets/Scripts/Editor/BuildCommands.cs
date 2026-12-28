@@ -28,19 +28,19 @@ namespace EveryoneBelongsHere.Editor
                     buildTarget = BuildTarget.StandaloneLinux64;
                     targetGroup = BuildTargetGroup.Standalone;
                     outDir = Path.Combine("Builds", "linux");
-                    locationPathName = Path.Combine(outDir, "EveryoneBelongsHere.x86_64");
+                    locationPathName = Path.Combine(outDir, "ThatSameClassroom.x86_64");
                     break;
                 case "windows":
                     buildTarget = BuildTarget.StandaloneWindows64;
                     targetGroup = BuildTargetGroup.Standalone;
                     outDir = Path.Combine("Builds", "windows");
-                    locationPathName = Path.Combine(outDir, "EveryoneBelongsHere.exe");
+                    locationPathName = Path.Combine(outDir, "ThatSameClassroom.exe");
                     break;
                 case "macos":
                     buildTarget = BuildTarget.StandaloneOSX;
                     targetGroup = BuildTargetGroup.Standalone;
                     outDir = Path.Combine("Builds", "macos");
-                    locationPathName = Path.Combine(outDir, "EveryoneBelongsHere.app");
+                    locationPathName = Path.Combine(outDir, "ThatSameClassroom.app");
                     break;
                 case "webgl":
                     buildTarget = BuildTarget.WebGL;

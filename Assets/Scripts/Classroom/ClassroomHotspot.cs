@@ -129,6 +129,12 @@ namespace EveryoneBelongsHere.Classroom
                 if (Resources.Load<TextAsset>($"Story/{c2Key}") != null)
                     return c2Key;
             }
+            else if (scene == "chapter_5" && !string.IsNullOrEmpty(hotspotId))
+            {
+                string c5Key = $"c5_{hotspotId}";
+                if (Resources.Load<TextAsset>($"Story/{c5Key}") != null)
+                    return c5Key;
+            }
             return sequenceId;
         }
     }

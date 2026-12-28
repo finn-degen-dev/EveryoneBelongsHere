@@ -1,0 +1,43 @@
+{
+  "id": "chapter_5_exhibition",
+  "sceneId": "chapter_5",
+  "roomId": "classroom",
+  "steps": [
+    {
+      "id": "c5_intro_shared",
+      "type": "thought",
+      "condition": "posterSharedBelonging",
+      "text": "Golden afternoon light fills Class 7-2. The desks around Yūma are pulled back into place, whisper bubbles are gone, and visitors gather around Group 3's shared poster.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ]
+    },
+    {
+      "id": "c5_intro_shield",
+      "type": "thought",
+      "condition": "posterTeacherCarried",
+      "text": "Afternoon light fills Class 7-2. Visitors nod respectfully at Group 3's accurate poster—though Yūma lingers near my desk rather than beside his classmates.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ]
+    },
+    {
+      "id": "c5_intro_imbalanced",
+      "type": "thought",
+      "condition": "posterImbalanced",
+      "text": "Exhibition Day arrives quietly in Class 7-2. Visitors pause briefly at Group 3's crowded draft before moving on.",
+      "effects": [
+        { "flag": "yumaAbsent", "flagValue": false }
+      ]
+    },
+    {
+      "id": "c5_roam_prompt",
+      "type": "thought",
+      "text": "Walk around Class 7-2 to speak with Yūma, Student B, Li Zixin, and Student C—check the noticeboard for my Teacher's Notebook, or head to the door to close the day."
+    },
+    {
+      "id": "c5_roam",
+      "type": "free_roam"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "office_yuma_talk",
+  "sceneId": "chapter_2",
+  "roomId": "office",
+  "steps": [
+    {
+      "id": "oyt_1",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "I brought my mom's 1980 clipping and the reunion photo. Whenever you're ready, we can look through them at your desk."
+    },
+    {
+      "id": "oyt_end",
+      "type": "free_roam"
+    }
+  ]
+}

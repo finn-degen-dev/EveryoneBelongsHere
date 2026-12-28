@@ -3,12 +3,24 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
-      "id": "dr1",
-      "type": "thought",
-      "text": "Students drift down the corridor outside. Yūma is still packing his bag."
+      "id": "sd_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "The afternoon bell is about to ring. Move on to next week's history class?",
+      "choices": [
+        {
+          "text": "Continue to Stage 3",
+          "nextSequence": "chapter_2_start"
+        },
+        {
+          "text": "Stay in the classroom a moment longer",
+          "nextStepId": "sd_stay"
+        }
+      ]
     },
     {
-      "id": "dr2",
+      "id": "sd_stay",
       "type": "free_roam"
     }
   ]

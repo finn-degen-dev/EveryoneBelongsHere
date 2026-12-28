@@ -1,0 +1,27 @@
+{
+  "id": "office_desk",
+  "sceneId": "chapter_2",
+  "roomId": "office",
+  "steps": [
+    {
+      "id": "odk_call",
+      "type": "thought",
+      "condition": "!parentsContacted",
+      "text": "I tap a few keys to pull up the class contact sheet and dial Yūma's home number.",
+      "effects": [
+        { "flag": "teacherSittingInOffice", "flagValue": true }
+      ],
+      "nextSequence": "c2_parent_decision"
+    },
+    {
+      "id": "odk_after",
+      "type": "thought",
+      "condition": "parentsContacted",
+      "text": "My tea has gone lukewarm beside the laptop, the red-ink gradebook, and the 70th-anniversary exhibition schedule."
+    },
+    {
+      "id": "odk_end",
+      "type": "free_roam"
+    }
+  ]
+}

@@ -7,28 +7,28 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "How are you settling in?"
+      "text": "How are you settling in, Yūma?"
     },
     {
       "id": "y2",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "It's fine."
+      "text": "I'm fine, Teacher. I've lived in China my whole life, so the lessons aren't a problem."
     },
     {
       "id": "y3",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Is there anything you need?"
+      "text": "And your group for the exhibition—let me know if anything feels uncomfortable."
     },
     {
       "id": "y4",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "No, thank you.",
+      "text": "...Okay. Thank you, Teacher.",
       "effects": [
         { "stat": "yumaTrust", "delta": 1, "flag": "spokeToYumaAfterClass", "flagValue": true }
       ]
@@ -36,17 +36,17 @@
     {
       "id": "y5",
       "type": "thought",
-      "text": "He shoulders his bag and leaves. The exchange felt distant—but at least the door to a future conversation is open.",
+      "text": "He shoulders his bag and leaves. I hope his group includes him—but the whispers haven't stopped.",
       "sfx": "footsteps",
       "stopAmbience": true
     },
     {
       "id": "y6_title",
       "type": "title_card",
-      "text": "EVERYONE BELONGS HERE",
+      "text": "THAT SAME CLASSROOM",
       "subtitle": "同一间教室",
       "speaker": "Some histories are remembered. Some voices are never heard.",
-      "chapter": "Chapter 1 — A New Beginning",
+      "chapter": "Stage 3 — Empty Seat",
       "nextSequence": "chapter_2_start"
     }
   ]

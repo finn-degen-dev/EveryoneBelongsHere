@@ -185,6 +185,7 @@ namespace EveryoneBelongsHere.Audio
                 "desk_scrape" => CreateDeskScrapeClip(),
                 "whisper" => CreateWhisperClip(),
                 "glance_pop" => CreateGlancePopClip(),
+                "chalk_write" => CreateChalkWriteClip(),
                 "voice_teacher" => CreateVoiceSyllableClip("voice_teacher", baseFreq: 320f, warmth: 0.30f, bend: 1.04f),
                 "voice_yuma" => CreateVoiceSyllableClip("voice_yuma", baseFreq: 395f, warmth: 0.10f, bend: 0.94f),
                 "voice_student_a" => CreateVoiceSyllableClip("voice_student_a", baseFreq: 485f, warmth: 0.22f, bend: 1.08f),
@@ -241,6 +242,39 @@ namespace EveryoneBelongsHere.Audio
                 }
             }
             return BuildClip("proc_knock", data);
+        }
+
+        private static AudioClip CreateChalkWriteClip()
+        {
+            float duration = 0.36f;
+            int samples = Mathf.CeilToInt(SampleRate * duration);
+            float[] data = new float[samples];
+            float[] strokeStarts = { 0.01f, 0.13f, 0.25f };
+            float strokeLen = 0.085f;
+            uint rng = 0x51A7E221u;
+            float prevRaw = 0f;
+            float smooth = 0f;
+
+            foreach (float st in strokeStarts)
+            {
+                int start = Mathf.RoundToInt(st * SampleRate);
+                int len = Mathf.RoundToInt(strokeLen * SampleRate);
+                for (int j = 0; j < len && start + j < samples; j++)
+                {
+                    rng = rng * 1664525u + 1013904223u;
+                    float raw = ((rng >> 8) / 8388608f) - 1f;
+                    // Differentiate once for subtle chalk scrape, then smooth to keep it warm and cozy
+                    float hp = raw - prevRaw * 0.72f;
+                    prevRaw = raw;
+                    smooth = Mathf.Lerp(smooth, hp, 0.42f);
+
+                    float u = j / (float)len;
+                    float env = Mathf.Sin(u * Mathf.PI);
+                    env *= env;
+                    data[start + j] += smooth * env * 0.18f;
+                }
+            }
+            return BuildClip("proc_chalk_write", data);
         }
 
         private static AudioClip CreateBlipClip()

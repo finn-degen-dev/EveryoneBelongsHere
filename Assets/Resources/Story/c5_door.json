@@ -1,0 +1,48 @@
+{
+  "id": "c5_door",
+  "sceneId": "chapter_5",
+  "steps": [
+    {
+      "id": "c5_door_choice",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "The exhibition bell is about to ring. Would you like to read my Teacher's Notebook reflection or close the day?",
+      "choices": [
+        {
+          "text": "Open Teacher's Notebook (How We Got Here)",
+          "nextStepId": "c5_door_nb"
+        },
+        {
+          "text": "Close Exhibition Day",
+          "nextStepId": "c5_end_card"
+        },
+        {
+          "text": "Keep walking around Class 7-2",
+          "nextStepId": "c5_door_stay"
+        }
+      ]
+    },
+    {
+      "id": "c5_door_nb",
+      "type": "puzzle",
+      "puzzleId": "teacher_notebook"
+    },
+    {
+      "id": "c5_door_after_nb",
+      "type": "free_roam"
+    },
+    {
+      "id": "c5_door_stay",
+      "type": "free_roam"
+    },
+    {
+      "id": "c5_end_card",
+      "type": "title_card",
+      "text": "That Same Classroom",
+      "subtitle": "同一间教室",
+      "speaker": "History remembered honestly. A classroom where every student belongs.",
+      "chapter": "Exhibition Day Complete"
+    }
+  ]
+}

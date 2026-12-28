@@ -9,6 +9,7 @@ namespace EveryoneBelongsHere.Story
     {
         public string id;
         public string sceneId;
+        public string roomId;
         public List<StoryStep> steps = new List<StoryStep>();
     }
 
@@ -42,6 +43,8 @@ namespace EveryoneBelongsHere.Story
 
         // State & flow
         public string condition;
+        public string room;
+        public string memoryEcho;
         public List<StateEffect> effects = new List<StateEffect>();
         public List<DelayedEvent> queueEvents = new List<DelayedEvent>();
         public List<StoryChoice> choices = new List<StoryChoice>();

@@ -1,0 +1,15 @@
+{
+  "id": "c5_noticeboard",
+  "sceneId": "chapter_5",
+  "steps": [
+    {
+      "id": "c5_nb_open",
+      "type": "puzzle",
+      "puzzleId": "teacher_notebook"
+    },
+    {
+      "id": "c5_nb_end",
+      "type": "free_roam"
+    }
+  ]
+}

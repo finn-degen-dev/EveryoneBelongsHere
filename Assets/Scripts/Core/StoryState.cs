@@ -41,10 +41,12 @@ namespace EveryoneBelongsHere.Core
         public int researchAccuracy;
         public int groupCooperation;
         public string currentScene;
+        public string currentRoom = "classroom";
         public string currentSequenceId = "scene_0_prologue";
         public string currentStepId = "";
         public List<FlagEntry> flags = new List<FlagEntry>();
         public List<DelayedEvent> delayedEvents = new List<DelayedEvent>();
+        public List<string> memoryEchoes = new List<string>();
     }
 
     /// <summary>
@@ -66,6 +68,7 @@ namespace EveryoneBelongsHere.Core
         public int researchAccuracy;
         public int groupCooperation;
         public string currentScene = "scene_0_prologue";
+        public string currentRoom = "classroom";
         public string currentSequenceId = "scene_0_prologue";
         public string currentStepId = "";
 
@@ -73,9 +76,18 @@ namespace EveryoneBelongsHere.Core
 
         private readonly Dictionary<string, bool> _flags = new Dictionary<string, bool>(StringComparer.Ordinal);
         private readonly List<DelayedEvent> _delayedEvents = new List<DelayedEvent>();
+        private readonly List<string> _memoryEchoes = new List<string>();
 
         public IReadOnlyDictionary<string, bool> Flags => _flags;
         public IReadOnlyList<DelayedEvent> DelayedEvents => _delayedEvents;
+        public IReadOnlyList<string> MemoryEchoes => _memoryEchoes;
+
+        public void RecordMemoryEcho(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return;
+            if (!_memoryEchoes.Contains(text))
+                _memoryEchoes.Add(text);
+        }
 
         public void Reset()
         {
@@ -87,10 +99,12 @@ namespace EveryoneBelongsHere.Core
             researchAccuracy = 0;
             groupCooperation = 0;
             currentScene = "scene_0_prologue";
+            currentRoom = "classroom";
             currentSequenceId = "scene_0_prologue";
             currentStepId = "";
             _flags.Clear();
             _delayedEvents.Clear();
+            _memoryEchoes.Clear();
         }
 
         public bool GetFlag(string key) =>
@@ -234,6 +248,7 @@ namespace EveryoneBelongsHere.Core
                 researchAccuracy = researchAccuracy,
                 groupCooperation = groupCooperation,
                 currentScene = currentScene,
+                currentRoom = currentRoom,
                 currentSequenceId = currentSequenceId,
                 currentStepId = currentStepId
             };
@@ -242,6 +257,7 @@ namespace EveryoneBelongsHere.Core
                 data.flags.Add(new FlagEntry { key = kv.Key, value = kv.Value });
 
             data.delayedEvents.AddRange(_delayedEvents);
+            data.memoryEchoes.AddRange(_memoryEchoes);
             return JsonUtility.ToJson(data, prettyPrint);
         }
 
@@ -262,6 +278,7 @@ namespace EveryoneBelongsHere.Core
             researchAccuracy = data.researchAccuracy;
             groupCooperation = data.groupCooperation;
             currentScene = string.IsNullOrEmpty(data.currentScene) ? "scene_0_prologue" : data.currentScene;
+            currentRoom = string.IsNullOrEmpty(data.currentRoom) ? "classroom" : data.currentRoom;
             currentSequenceId = string.IsNullOrEmpty(data.currentSequenceId) ? "scene_0_prologue" : data.currentSequenceId;
             currentStepId = data.currentStepId ?? "";
 
@@ -278,6 +295,10 @@ namespace EveryoneBelongsHere.Core
             _delayedEvents.Clear();
             if (data.delayedEvents != null)
                 _delayedEvents.AddRange(data.delayedEvents);
+
+            _memoryEchoes.Clear();
+            if (data.memoryEchoes != null)
+                _memoryEchoes.AddRange(data.memoryEchoes);
         }
 
         public void SaveToFile(string path)

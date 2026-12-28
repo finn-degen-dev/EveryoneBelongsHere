@@ -5,65 +5,64 @@
     {
       "id": "p0_1",
       "type": "intertitle",
-      "text": "September 2015.",
+      "text": "September 3, 2015.",
       "bgImage": "intro_1",
       "sfx": "bell",
       "ambience": "corridor_ambience",
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": true }
+        { "flag": "yumaAbsent", "flagValue": true },
+        { "flag": "yumaNameOnBoard", "flagValue": false },
+        { "flag": "yumaStandingAtFront", "flagValue": false },
+        { "flag": "yumaWalkingToSeat", "flagValue": false },
+        { "flag": "teacherSittingInOffice", "flagValue": false }
       ]
     },
     {
       "id": "p0_2",
       "type": "intertitle",
-      "text": "Seventy years have passed since the end of the Second Sino-Japanese War.",
+      "text": "Seventy years since the victory in the Chinese People's War of Resistance Against Japanese Aggression.",
       "bgImage": "intro_2",
-      "sfx": "footsteps"
+      "sfx": "intro_war_rumble"
     },
     {
       "id": "p0_3",
       "type": "intertitle",
-      "text": "Across China, schools are preparing commemorative activities to remember the war and those who suffered.",
-      "bgImage": "intro_3"
+      "text": "Across China, schools are preparing commemorative exhibitions to remember the war and those who suffered.",
+      "bgImage": "intro_3",
+      "sfx": "intro_paper_prep"
     },
     {
       "id": "p0_4",
       "type": "intertitle",
-      "text": "At one middle school, a new student is about to join Class 7-2.",
-      "bgImage": "intro_4"
+      "text": "Today, a transfer student—Hayashi Yūma—is joining Class 7-2.",
+      "bgImage": "intro_4",
+      "sfx": "intro_door_open"
     },
     {
       "id": "p0_5",
       "type": "dialogue",
-      "speaker": "Student A",
+      "speaker": "Li Zixin",
       "portraitId": "student_a",
       "ambience": "classroom_ambience",
-      "text": "Teacher! Are we really going to have an exhibition? My older sister said their school did one last year."
+      "text": "Teacher! Are we really doing a school-wide historical exhibition for the 70th anniversary?"
     },
     {
       "id": "p0_6",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Yes. Each class will prepare something. I'll explain the details later."
+      "text": "Yes. Each class will form groups of four to create posters and historical reports."
     },
     {
       "id": "p0_7",
-      "type": "dialogue",
-      "speaker": "Student B",
-      "portraitId": "student_b",
-      "text": "I hope we don't have to write another essay."
+      "type": "thought",
+      "text": "Before I can finish explaining, a knock comes from the classroom door.",
+      "sfx": "knock"
     },
     {
       "id": "p0_8",
       "type": "thought",
-      "text": "A few students laugh. I set my books down on the podium—then a knock comes from the classroom door.",
-      "sfx": "knock"
-    },
-    {
-      "id": "p0_9",
-      "type": "thought",
-      "text": "The office staff informs me that our transfer student has arrived.",
+      "text": "Our new 7th-grade transfer student, Hayashi Yūma, has arrived.",
       "nextSequence": "scene_1_transfer"
     }
   ]

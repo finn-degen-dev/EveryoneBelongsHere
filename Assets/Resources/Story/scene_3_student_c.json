@@ -3,14 +3,25 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
-      "id": "sc1",
+      "id": "sc_1",
       "type": "dialogue",
-      "speaker": "Student C",
+      "speaker": "Student C (Whisperer)",
       "portraitId": "student_c",
-      "text": "Sorry, Teacher... I have to catch the bus."
+      "text": "...I didn't think you heard me say 「日本鬼子」, Teacher. Everyone online says stuff like that."
     },
     {
-      "id": "sc2",
+      "id": "sc_2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Words carry weight here, especially when someone in this room has to hear them every day. Think about what we're actually remembering this week.",
+      "effects": [
+        { "stat": "classroomSafety", "delta": 1 },
+        { "stat": "teacherCredibility", "delta": 1, "flag": "confrontedWhisperer", "flagValue": true }
+      ]
+    },
+    {
+      "id": "sc_3",
       "type": "free_roam"
     }
   ]

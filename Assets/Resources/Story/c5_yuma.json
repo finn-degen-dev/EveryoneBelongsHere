@@ -1,0 +1,39 @@
+{
+  "id": "c5_yuma",
+  "sceneId": "chapter_5",
+  "steps": [
+    {
+      "id": "c5_y_shared",
+      "type": "dialogue",
+      "condition": "posterSharedBelonging",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Teacher... my mom and dad stood in front of our board for ten minutes. Student B even explained the 1940 Shanxi diary to them in simple words. It feels like I really belong in Class 7-2."
+    },
+    {
+      "id": "c5_y_shield",
+      "type": "dialogue",
+      "condition": "posterTeacherCarried",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Thank you for presenting it so everyone listened. I just... wish I had been brave enough to stand up there with Student B myself."
+    },
+    {
+      "id": "c5_y_imbalanced",
+      "type": "dialogue",
+      "condition": "posterImbalanced",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Maybe next term we'll have more time to fit everything side by side... I still want them to read my mom's notes."
+    },
+    {
+      "id": "c5_y_parents",
+      "type": "thought",
+      "text": "Across the room, Yūma's mother rests a gentle hand on his shoulder and bows softly toward Class 7-2: \"本当にありがとう。\""
+    },
+    {
+      "id": "c5_y_end",
+      "type": "free_roam"
+    }
+  ]
+}

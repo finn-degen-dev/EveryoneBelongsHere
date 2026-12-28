@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | {{{ PRODUCT_NAME }}}</title>
+    <title>{{{ PRODUCT_NAME }}}</title>
     <style>
       html, body {
         margin: 0;
@@ -11,7 +11,7 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: #ede7d1;
+        background: #e6e0ca;
       }
       #unity-container {
         width: 100%;
@@ -22,7 +22,7 @@
         width: 100%;
         height: 100%;
         display: block;
-        background: #ede7d1;
+        background: #e6e0ca;
         outline: none !important;
       }
       #unity-canvas:focus,
@@ -32,21 +32,38 @@
         outline: none !important;
         box-shadow: none !important;
       }
+      #unity-loading-cover {
+        position: absolute;
+        inset: 0;
+        background: #e6e0ca url("paper_tile.png") repeat;
+        z-index: 5;
+        isolation: isolate;
+        transition: opacity 0.3s ease;
+      }
+      #unity-loading-cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("cover_art.png") center / 100% 100% no-repeat;
+        filter: brightness(1.135);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
       #unity-loading-bar {
         position: absolute;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        width: 240px;
-        text-align: center;
+        left: 42px;
+        bottom: 36px;
+        width: 220px;
+        z-index: 2;
       }
       #unity-progress-bar-empty {
         width: 100%;
         height: 10px;
-        border: 1px solid rgba(44, 40, 36, 0.45);
-        border-radius: 2px;
-        background: rgba(246, 241, 226, 0.9);
+        border: 1.5px solid rgba(44, 40, 36, 0.55);
+        border-radius: 3px;
+        background: rgba(246, 241, 226, 0.92);
         overflow: hidden;
+        box-shadow: 1px 2px 0 rgba(44, 40, 36, 0.14);
       }
       #unity-progress-bar-full {
         width: 0%;
@@ -65,9 +82,11 @@
   <body>
     <div id="unity-container">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+      <div id="unity-loading-cover">
+        <div id="unity-loading-bar">
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
         </div>
       </div>
       <div id="unity-warning"></div>
@@ -126,7 +145,8 @@
         document.getElementsByTagName('head')[0].appendChild(meta);
       }
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
+      var loadingCover = document.querySelector("#unity-loading-cover");
+      loadingCover.style.display = "block";
 
       var script = document.createElement("script");
       script.src = loaderUrl;
@@ -134,7 +154,10 @@
         createUnityInstance(canvas, config, function(progress) {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
         }).then(function() {
-          document.querySelector("#unity-loading-bar").style.display = "none";
+          loadingCover.style.opacity = "0";
+          setTimeout(function() {
+            loadingCover.style.display = "none";
+          }, 300);
           canvas.focus();
         }).catch(function(message) {
           alert(message);

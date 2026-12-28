@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using EveryoneBelongsHere.Audio;
+using EveryoneBelongsHere.Core;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -30,8 +32,6 @@ namespace EveryoneBelongsHere.Story
         };
 
         private Canvas _canvas;
-        private Font _handFont;
-        private Font _cjkFont;
         private Volume _blurVolume;
 
         // Sliced sprites from Resources/Art/UI/boxes.png
@@ -43,26 +43,26 @@ namespace EveryoneBelongsHere.Story
         private GameObject _intertitlePanel;
         private Image _intertitleBgImage;
         private Image _intertitleScrim;
-        private Text _intertitleText;
-        private Text _titleHeaderText;
-        private Text _titleSubText;
-        private Text _titleChapterText;
-        private Text _continueHintText;
+        private TextMeshProUGUI _intertitleText;
+        private TextMeshProUGUI _titleHeaderText;
+        private TextMeshProUGUI _titleSubText;
+        private TextMeshProUGUI _titleChapterText;
+        private TextMeshProUGUI _continueHintText;
 
         // Dialogue
         private GameObject _dialoguePanel;
         private CanvasGroup _dialogueGroup;
         private Image _portraitImage;
         private AspectRatioFitter _portraitFitter;
-        private Text _portraitInitialText;
-        private Text _speakerText;
-        private Text _dialogueBodyText;
+        private TextMeshProUGUI _portraitInitialText;
+        private TextMeshProUGUI _speakerText;
+        private TextMeshProUGUI _dialogueBodyText;
         private Transform _choiceContainer;
 
         // Teacher thought
         private GameObject _thoughtPanel;
         private CanvasGroup _thoughtGroup;
-        private Text _thoughtText;
+        private TextMeshProUGUI _thoughtText;
 
         private Coroutine _entranceRoutine;
         private readonly List<Button> _activeChoiceButtons = new List<Button>();
@@ -71,14 +71,6 @@ namespace EveryoneBelongsHere.Story
         public void Initialize()
         {
             if (_canvas != null) return;
-
-            _handFont = Resources.Load<Font>("Fonts/PatrickHand-Regular")
-                     ?? Resources.Load<Font>("Fonts/NotoSansSC-Regular")
-                     ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-            _cjkFont = Resources.Load<Font>("Fonts/LXGWWenKai-Regular")
-                    ?? Resources.Load<Font>("Fonts/NotoSansSC-Regular")
-                    ?? _handFont;
 
             LoadUiSprites();
             EnsureEventSystem();
@@ -136,7 +128,7 @@ namespace EveryoneBelongsHere.Story
             _intertitleBgImage.gameObject.SetActive(bg != null);
             _intertitleBgImage.sprite = bg;
             _intertitleScrim.color = bg != null
-                ? new Color(0.05f, 0.05f, 0.06f, 0.56f)
+                ? new Color(0.05f, 0.05f, 0.06f, 0.42f)
                 : new Color(0.04f, 0.04f, 0.06f, 0.96f);
 
             _intertitleText.gameObject.SetActive(true);
@@ -261,21 +253,10 @@ namespace EveryoneBelongsHere.Story
             _entranceRoutine = null;
         }
 
-        private void SetTextWithSmartFont(Text target, string content)
+        private void SetTextWithSmartFont(TextMeshProUGUI target, string content)
         {
             if (target == null) return;
-            string safe = content ?? string.Empty;
-            target.font = ContainsCjk(safe) ? _cjkFont : _handFont;
-            target.text = safe;
-        }
-
-        private static bool ContainsCjk(string s)
-        {
-            for (int i = 0; i < s.Length; i++)
-            {
-                if (s[i] >= 0x3040) return true;
-            }
-            return false;
+            target.text = content ?? string.Empty;
         }
 
         private void LoadUiSprites()
@@ -344,10 +325,10 @@ namespace EveryoneBelongsHere.Story
             _portraitImage.gameObject.SetActive(hasPortrait);
             if (!hasPortrait) return;
 
-            Sprite custom = _portraitSprites.TryGetValue(portraitId, out Sprite sheetSprite)
-                ? sheetSprite
-                : Resources.Load<Sprite>($"Art/People/{portraitId}")
-                  ?? Resources.Load<Sprite>($"Art/Portraits/{portraitId}");
+            // Prefer standalone portrait PNG (e.g. Art/People/yuma.png) over the combined portraits.png sheet
+            Sprite custom = Resources.Load<Sprite>($"Art/People/{portraitId}")
+                ?? (_portraitSprites.TryGetValue(portraitId, out Sprite sheetSprite) ? sheetSprite : null)
+                ?? Resources.Load<Sprite>($"Art/Portraits/{portraitId}");
             if (custom != null)
             {
                 _portraitImage.sprite = custom;
@@ -429,6 +410,9 @@ namespace EveryoneBelongsHere.Story
             _dialoguePanel = CreatePanel("DialoguePanel", parent, new Color(0f, 0f, 0f, 0f));
             StretchFull(_dialoguePanel.GetComponent<RectTransform>());
             _dialogueGroup = _dialoguePanel.AddComponent<CanvasGroup>();
+            var bgCatcher = _dialoguePanel.AddComponent<Button>();
+            bgCatcher.transition = Selectable.Transition.None;
+            bgCatcher.onClick.AddListener(() => _onBackgroundClick?.Invoke());
 
             // Portrait placed before DialogueBox so DialogueBox overlaps its lower-right edge
             var portraitGo = CreatePanel("Portrait", _dialoguePanel.transform, Color.white);
@@ -567,19 +551,9 @@ namespace EveryoneBelongsHere.Story
             return go;
         }
 
-        private Text CreateText(string name, Transform parent, int size, FontStyle style, TextAnchor align, Color color)
+        private TextMeshProUGUI CreateText(string name, Transform parent, int size, FontStyle style, TextAnchor align, Color color)
         {
-            var go = new GameObject(name);
-            go.transform.SetParent(parent, false);
-            var txt = go.AddComponent<Text>();
-            txt.font = _handFont;
-            txt.fontSize = size;
-            txt.fontStyle = style;
-            txt.alignment = align;
-            txt.color = color;
-            txt.horizontalOverflow = HorizontalWrapMode.Wrap;
-            txt.verticalOverflow = VerticalWrapMode.Overflow;
-            return txt;
+            return TmpUiHelper.CreateText(name, parent, size, style, align, color);
         }
 
         private static void StretchFull(RectTransform rect)

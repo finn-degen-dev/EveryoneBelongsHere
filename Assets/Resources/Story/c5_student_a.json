@@ -1,0 +1,26 @@
+{
+  "id": "c5_student_a",
+  "sceneId": "chapter_5",
+  "steps": [
+    {
+      "id": "c5_sa_1",
+      "type": "dialogue",
+      "condition": "posterSharedBelonging",
+      "speaker": "Li Zixin (Student A)",
+      "portraitId": "student_a",
+      "text": "I was afraid to speak up back in Week 1, Teacher. Seeing the red threads connect both stories showed me how small steps make room for everyone."
+    },
+    {
+      "id": "c5_sa_other",
+      "type": "dialogue",
+      "condition": "!posterSharedBelonging",
+      "speaker": "Li Zixin (Student A)",
+      "portraitId": "student_a",
+      "text": "A lot of students stopped by to read the 1940–1980 notes today. Next time I'll speak up earlier in our group."
+    },
+    {
+      "id": "c5_sa_end",
+      "type": "free_roam"
+    }
+  ]
+}

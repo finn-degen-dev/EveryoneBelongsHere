@@ -4,8 +4,31 @@
   "steps": [
     {
       "id": "c2_nb_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Group 3's draft poster is already taped up beside the group list: Student A, Student B, Student C... and Yūma.",
+      "choices": [
+        {
+          "text": "Inspect Group 3's draft board",
+          "nextStepId": "c2_nb_puzzle"
+        },
+        {
+          "text": "Step back for now",
+          "nextStepId": "c2_nb_end"
+        }
+      ]
+    },
+    {
+      "id": "c2_nb_puzzle",
+      "type": "puzzle",
+      "puzzleId": "board_week2_draft"
+    },
+    {
+      "id": "c2_nb_after",
       "type": "thought",
-      "text": "The exhibition group list is posted: Yūma is assigned to Group 3 alongside Student A, Student B, and Student C."
+      "condition": "reservedSpaceForYuma",
+      "text": "A small yellow sticky note holds open the right edge of Group 3's board for Yūma's voice."
     },
     {
       "id": "c2_nb_end",

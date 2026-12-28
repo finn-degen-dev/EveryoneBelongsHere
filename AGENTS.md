@@ -1,4 +1,4 @@
-# Everyone Belongs Here — Agent Rules (Unity 6 2D URP + Unity CLI)
+# That Same Classroom — Agent Rules (Unity 6 2D URP + Unity CLI)
 
 ## Token & Scope Discipline
 - Keep architecture simple, modular, and data-driven (JSON sequences in `Assets/Resources/Story/`).

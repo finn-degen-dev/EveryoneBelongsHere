@@ -1,0 +1,147 @@
+{
+  "id": "board_week3_office",
+  "mode": "week3_office",
+  "title": "Week 3 — The Office Table: Bridging the Language",
+  "subtitle": "Unfold Yūma's 1980 items, flip the reunion photo to read the back, and connect all 3 Kanji/Hanzi bridge tabs.",
+  "tableTintR": 1.0,
+  "tableTintG": 0.94,
+  "tableTintB": 0.85,
+  "posterMinX": -540,
+  "posterMaxX": 358,
+  "posterMinY": -188,
+  "posterMaxY": 353,
+  "memoryEchoIfHesitant": "Because you asked his parents to speak with him first, Yūma arrives hesitant and keeps his clippings tucked away.",
+  "memoryEchoIfOpen": "Because you spoke gently without pressuring his home, Yūma feels safer laying out his family's keepsakes.",
+  "openingSpeaker": "Yūma",
+  "openingLine": "My mom saved these from 1980 and wrote small Japanese notes beside the Chinese print. Can we read through them together?",
+  "cards": [
+    {
+      "id": "yuma_title",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_title",
+      "label": "Yūma's Title",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I wrote 'A Reunion Across Forty Years' on yellow paper—do you think that's okay to put next to Student B's?" },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I didn't want it to look like I was trying to compete with his grandfather's story." }
+      ],
+      "startX": 140,
+      "startY": 240,
+      "idealX": 140,
+      "idealY": 240,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "mihoko_and_nie",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/mihoko_and_nie",
+      "backSpritePath": "Art/Presentation/item2_back",
+      "label": "1980 Reunion Photo",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "That's Kato Mihoko meeting General Nie Rongzhen again in Beijing, forty years after he rescued her." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Click the 'Flip' pin on the corner—my mom wrote something in Japanese pencil on the back!" }
+      ],
+      "startX": -240,
+      "startY": 165,
+      "idealX": -240,
+      "idealY": 165,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "newspaper",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/newspaper",
+      "label": "1980 People's Daily",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "My mom kept this People's Daily clipping from May 1980 inside our bookshelf for years." },
+        { "isThought": true, "text": "Headline: 《日本小姑娘，你在哪里？》 — \"Little Japanese Girl, Where Are You?\" (May 29, 1980)." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Beside the Chinese print, she wrote little Japanese reminders—'戦争', '子ども', '再会'—and at the bottom: '忘れずに。' Don't forget." }
+      ],
+      "startX": -220,
+      "startY": -45,
+      "idealX": -220,
+      "idealY": -45,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "yuma_note_1",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_note_1",
+      "label": "Yūma's Family Note",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I was born here in China, so I can read the Chinese newspaper—I just never showed anyone the Japanese notes before." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "I drew a little arrow down to the clipping so our classmates know where to look." }
+      ],
+      "startX": 145,
+      "startY": 60,
+      "idealX": 145,
+      "idealY": 60,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "yuma_note_2",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/yuma_note_2",
+      "label": "Mihoko Rescue Note",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "In August 1940—right in the same mountain fighting near Shanxi—four-year-old Mihoko lost her parents." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Eighth Route Army soldiers pulled her out of the ruins, and General Nie said children are innocent and sent her safely back." }
+      ],
+      "startX": 115,
+      "startY": -52,
+      "idealX": 115,
+      "idealY": -52,
+      "protectedCard": false,
+      "requiredInPoster": true
+    },
+    {
+      "id": "pear",
+      "owner": "yuma",
+      "spritePath": "Art/Presentation/pear",
+      "label": "Snow Pear",
+      "inspectLines": [
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "Hehe, I drew this pear myself. My mom told me General Nie peeled a snow pear for little Mihoko when she was scared." },
+        { "speaker": "Yūma", "portraitId": "yuma", "isThought": false, "text": "It's such a small thing—just sharing fruit—but she remembered it for forty years." }
+      ],
+      "startX": 275,
+      "startY": -40,
+      "idealX": 275,
+      "idealY": -40,
+      "protectedCard": false,
+      "requiredInPoster": true
+    }
+  ],
+  "bilingualTabs": [
+    {
+      "id": "tab_war",
+      "jpText": "1940 戦争",
+      "cnText": "战争 (War)",
+      "yumaBubble": "My mom wrote '戦争'—the same August 1940 mountain fighting near Shanxi as Student B's grandfather's diary.",
+      "targetCardIds": ["yuma_note_2", "newspaper"],
+      "slipStartX": -735,
+      "slipStartY": 185
+    },
+    {
+      "id": "tab_child",
+      "jpText": "子ども",
+      "cnText": "孩子 (Child)",
+      "yumaBubble": "General Nie said children are innocent and gave 4-year-old Mihoko a pear. Student B's diary says '娃们'—children, too.",
+      "targetCardIds": ["pear", "newspaper", "yuma_note_2"],
+      "slipStartX": -730,
+      "slipStartY": 20
+    },
+    {
+      "id": "tab_reunion",
+      "jpText": "1980 再会",
+      "cnText": "重逢 (Reunion)",
+      "yumaBubble": "'再会' means meeting again. Forty years later, Mihoko flew to Beijing just to say 'ありがとう'—thank you.",
+      "targetCardIds": ["mihoko_and_nie", "yuma_title"],
+      "slipStartX": -740,
+      "slipStartY": -145
+    }
+  ],
+  "bridges": []
+}

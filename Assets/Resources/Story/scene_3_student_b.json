@@ -3,14 +3,24 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
-      "id": "sb1",
+      "id": "sb_1",
       "type": "dialogue",
       "speaker": "Student B",
       "portraitId": "student_b",
-      "text": "I didn't mean anything by it, Teacher. Everyone talks about the anniversary at home."
+      "text": "We didn't mean to start trouble, Teacher. It just felt weird seeing a Japanese name on the 70th anniversary."
     },
     {
-      "id": "sb2",
+      "id": "sb_2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Feeling conflicted is one thing. Hurting a classmate with slurs is another.",
+      "effects": [
+        { "stat": "classroomSafety", "delta": 1, "flag": "spokeToStudentBAfterClass", "flagValue": true }
+      ]
+    },
+    {
+      "id": "sb_3",
       "type": "free_roam"
     }
   ]

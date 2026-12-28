@@ -3,14 +3,24 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
-      "id": "sa1",
+      "id": "sa_1",
       "type": "dialogue",
-      "speaker": "Student A",
+      "speaker": "Li Zixin (Student A)",
       "portraitId": "student_a",
-      "text": "Teacher, are we picking exhibition groups next week? I already have some old photos at home."
+      "text": "Teacher, are we really supposed to do the 70th anniversary poster with Hayashi Yūma? Some kids in class are already talking."
     },
     {
-      "id": "sa2",
+      "id": "sa_2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Yūma is your classmate. Our exhibition is about understanding history honestly—not blaming a 13-year-old for it.",
+      "effects": [
+        { "stat": "peerUnderstanding", "delta": 1, "flag": "spokeToStudentAAfterClass", "flagValue": true }
+      ]
+    },
+    {
+      "id": "sa_3",
       "type": "free_roam"
     }
   ]

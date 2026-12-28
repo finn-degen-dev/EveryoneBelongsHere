@@ -7,7 +7,7 @@
       "type": "dialogue",
       "speaker": "Student B",
       "portraitId": "student_b",
-      "text": "My grandfather lived through the war, Teacher. It's weird having a Japanese classmate right during the anniversary.",
+      "text": "My grandfather lived through August 1940 in Shanxi, Teacher—he was twelve, just like us. I brought his diary page for our poster. It feels weird having a Japanese classmate right during the anniversary.",
       "effects": [
         { "flag": "investigated_student_b", "flagValue": true }
       ]

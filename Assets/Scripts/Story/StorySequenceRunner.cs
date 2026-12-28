@@ -5,6 +5,7 @@ using EveryoneBelongsHere.Audio;
 using EveryoneBelongsHere.Classroom;
 using EveryoneBelongsHere.Core;
 using EveryoneBelongsHere.Puzzles;
+using EveryoneBelongsHere.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -38,7 +39,17 @@ namespace EveryoneBelongsHere.Story
         private bool _waitingForPuzzle;
         private bool _isPlaying;
 
+        // Puzzle-overlay dialogue (uses real StorySequenceUI without disrupting underlying sequence)
+        private bool _puzzleDialogueActive;
+        private bool _puzzleChoiceActive;
+        private bool _puzzleIsThought;
+        private string _puzzleFullText = "";
+        private Action _onPuzzleDialogueDismissed;
+        private Action<int> _onPuzzleChoiceSelected;
+
         public bool IsPlaying => _isPlaying;
+        public bool IsPuzzleDialogueActive => _puzzleDialogueActive;
+        public bool IsPuzzleChoiceActive => _puzzleChoiceActive;
         public StoryStep CurrentStep => _currentStep;
         public StorySequenceUI UI => _ui;
 
@@ -73,11 +84,18 @@ namespace EveryoneBelongsHere.Story
 
         private void Update()
         {
-            if (!_isPlaying || _waitingForChoice) return;
-
             var kb = Keyboard.current;
             if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame))
-                Advance();
+            {
+                if (_puzzleDialogueActive)
+                {
+                    if (!_puzzleChoiceActive)
+                        Advance();
+                    return;
+                }
+                if (_isPlaying && !_waitingForChoice && !_waitingForPuzzle)
+                    Advance();
+            }
         }
 
         public void PlaySequence(string sequenceId, string startStepId = null)
@@ -107,9 +125,14 @@ namespace EveryoneBelongsHere.Story
             _currentSequence = data;
             _currentIndex = -1;
             _isPlaying = true;
+            _isTyping = false;
+            _waitingForChoice = false;
+            _waitingForPuzzle = false;
 
             if (!string.IsNullOrEmpty(data.sceneId))
                 StoryState.Instance.currentScene = data.sceneId;
+            if (!string.IsNullOrEmpty(data.roomId))
+                RoomManager.Instance.EnterRoom(data.roomId);
 
             OnSequenceStarted?.Invoke(data.id);
 
@@ -131,6 +154,8 @@ namespace EveryoneBelongsHere.Story
             if (seating != null)
                 seating.ApplySeating();
 
+            RoomManager.Instance.EnterRoom(StoryState.Instance.currentRoom);
+
             string seq = string.IsNullOrEmpty(StoryState.Instance.currentSequenceId)
                 ? "scene_0_prologue"
                 : StoryState.Instance.currentSequenceId;
@@ -146,16 +171,129 @@ namespace EveryoneBelongsHere.Story
                 _stepRoutine = null;
             }
             _isTyping = false;
+            _isTyping = false;
             _waitingForChoice = false;
             _waitingForPuzzle = false;
+            _puzzleDialogueActive = false;
+            _puzzleChoiceActive = false;
+            _onPuzzleDialogueDismissed = null;
+            _onPuzzleChoiceSelected = null;
             _isPlaying = false;
             _currentStep = null;
             _visibleChoices.Clear();
             _ui.HideAll();
         }
 
+        public void ShowPuzzleDialogue(string speaker, string portraitId, string text, Action onDismiss = null)
+        {
+            if (_stepRoutine != null)
+            {
+                StopCoroutine(_stepRoutine);
+                _stepRoutine = null;
+            }
+            _isTyping = false;
+            _puzzleDialogueActive = true;
+            _puzzleChoiceActive = false;
+            _puzzleIsThought = false;
+            _puzzleFullText = text ?? string.Empty;
+            _onPuzzleDialogueDismissed = onDismiss;
+            _onPuzzleChoiceSelected = null;
+
+            _ui.ShowDialogue(speaker, portraitId);
+            string voiceId = !string.IsNullOrEmpty(portraitId) ? portraitId : speaker;
+            _stepRoutine = StartCoroutine(TypewriterRoutine(_puzzleFullText, voiceId, _ui.SetDialogueText, showChoicesAfter: false));
+        }
+
+        public void ShowPuzzleThought(string text, Action onDismiss = null)
+        {
+            if (_stepRoutine != null)
+            {
+                StopCoroutine(_stepRoutine);
+                _stepRoutine = null;
+            }
+            _isTyping = false;
+            _puzzleDialogueActive = true;
+            _puzzleChoiceActive = false;
+            _puzzleIsThought = true;
+            _puzzleFullText = text ?? string.Empty;
+            _onPuzzleDialogueDismissed = onDismiss;
+            _onPuzzleChoiceSelected = null;
+
+            _ui.ShowThought();
+            _stepRoutine = StartCoroutine(TypewriterRoutine(_puzzleFullText, "thought", _ui.SetThoughtText, showChoicesAfter: false));
+        }
+
+        public void ShowPuzzleChoices(string speaker, string portraitId, string text, List<StoryChoice> choices, Action<int> onSelect)
+        {
+            if (_stepRoutine != null)
+            {
+                StopCoroutine(_stepRoutine);
+                _stepRoutine = null;
+            }
+            _isTyping = false;
+            _isTyping = false;
+            _puzzleDialogueActive = true;
+            _puzzleChoiceActive = true;
+            _puzzleIsThought = false;
+            _puzzleFullText = text ?? string.Empty;
+            _onPuzzleDialogueDismissed = null;
+            _onPuzzleChoiceSelected = onSelect;
+
+            _ui.ShowDialogue(speaker, portraitId);
+            _ui.SetDialogueText(_puzzleFullText);
+            _ui.ShowChoices(choices, SelectPuzzleChoice);
+        }
+
+        public void SelectPuzzleChoice(int index)
+        {
+            if (!_puzzleDialogueActive || !_puzzleChoiceActive) return;
+            var cb = _onPuzzleChoiceSelected;
+            DismissPuzzleDialogue();
+            AudioManager.Instance.PlaySfx("ui_advance", 0.2f);
+            cb?.Invoke(index);
+        }
+
+        public void DismissPuzzleDialogue()
+        {
+            if (_stepRoutine != null)
+            {
+                StopCoroutine(_stepRoutine);
+                _stepRoutine = null;
+            }
+            _isTyping = false;
+            _isTyping = false;
+            _puzzleDialogueActive = false;
+            _puzzleChoiceActive = false;
+            _puzzleFullText = "";
+            _onPuzzleDialogueDismissed = null;
+            _onPuzzleChoiceSelected = null;
+            _ui.HideAll();
+        }
+
         public void Advance()
         {
+            if (_puzzleDialogueActive)
+            {
+                if (_puzzleChoiceActive) return;
+                if (_isTyping)
+                {
+                    if (_stepRoutine != null)
+                    {
+                        StopCoroutine(_stepRoutine);
+                        _stepRoutine = null;
+                    }
+                    _isTyping = false;
+                    if (_puzzleIsThought) _ui.SetThoughtText(_puzzleFullText);
+                    else _ui.SetDialogueText(_puzzleFullText);
+                    return;
+                }
+                AudioManager.Instance.PlaySfx("ui_advance", 0.16f);
+                var cb = _onPuzzleDialogueDismissed;
+                DismissPuzzleDialogue();
+                cb?.Invoke();
+                return;
+            }
+
             if (!_isPlaying || _currentStep == null) return;
 
             if (_isTyping)
@@ -227,6 +365,7 @@ namespace EveryoneBelongsHere.Story
                 StopCoroutine(_stepRoutine);
                 _stepRoutine = null;
             }
+            _isTyping = false;
 
             // Skip steps whose conditions fail
             while (index < _currentSequence.steps.Count &&
@@ -254,6 +393,12 @@ namespace EveryoneBelongsHere.Story
             StoryState.Instance.ApplyEffects(_currentStep.effects);
             QueueEvents(_currentStep.queueEvents);
             TriggerAudio(_currentStep);
+            if (!string.IsNullOrEmpty(_currentStep.room))
+                RoomManager.Instance.EnterRoom(_currentStep.room);
+            else
+                RoomManager.Instance.SyncRoomProps();
+            if (!string.IsNullOrEmpty(_currentStep.memoryEcho))
+                MemoryEchoToastUI.Instance.Show(_currentStep.memoryEcho);
 
             string type = string.IsNullOrEmpty(_currentStep.type) ? "dialogue" : _currentStep.type.ToLowerInvariant();
             switch (type)
@@ -284,11 +429,26 @@ namespace EveryoneBelongsHere.Story
                 case "puzzle":
                     _ui.HideAll();
                     _waitingForPuzzle = true;
-                    PhotographPuzzleUI.Instance.Open(() =>
+                    string pid = _currentStep.puzzleId;
+                    if (pid == "teacher_notebook")
                     {
-                        _waitingForPuzzle = false;
-                        Advance();
-                    });
+                        TeacherNotebookUI.Instance.Open(() =>
+                        {
+                            _waitingForPuzzle = false;
+                            Advance();
+                        });
+                    }
+                    else
+                    {
+                        string boardId = (string.IsNullOrEmpty(pid) || pid == "exhibition_poster")
+                            ? "board_week4_shared"
+                            : pid;
+                        ExhibitionPosterPuzzleUI.Instance.Open(boardId, () =>
+                        {
+                            _waitingForPuzzle = false;
+                            Advance();
+                        });
+                    }
                     break;
 
                 default: // "dialogue"
@@ -326,6 +486,7 @@ namespace EveryoneBelongsHere.Story
                 StopCoroutine(_stepRoutine);
                 _stepRoutine = null;
             }
+            _isTyping = false;
             _isTyping = false;
 
             string type = (_currentStep.type ?? "dialogue").ToLowerInvariant();

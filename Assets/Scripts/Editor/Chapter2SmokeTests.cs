@@ -22,29 +22,21 @@ namespace EveryoneBelongsHere.Editor
             if (freeRoam == null || seating == null)
                 throw new Exception("Missing ClassroomFreeRoamController or ClassroomSeatingManager in scene.");
 
-            // Path A: Ignored incident in Ch1 -> yumaAbsent in Ch2
-            state.Reset();
-            state.SetFlag("firstIncidentIgnored", true);
-            state.classroomSafety = -2;
-            runner.PlaySequence("chapter_2_start");
-            runner.Advance(); // intertitle -> c2_absent_note
-            AdvanceLines(runner, 2); // c2_absent_note + c2_roam_prompt -> c2_roam (free_roam)
-
-            if (!state.GetFlag("yumaAbsent"))
-                throw new Exception("Expected yumaAbsent=true when firstIncidentIgnored is set.");
-
-            var yumaObj = FindYumaHotspotObject();
-            if (yumaObj != null && yumaObj.activeSelf)
-                throw new Exception("Expected Yuma_Seated to be hidden when yumaAbsent=true.");
-
-            // Path B: Addressed incident in Ch1 -> Yuma present, investigate Student C & B, make parent decision
+            // Stage 3: Yuma is absent from history class, investigate Student C, call parents, meet Yuma in office
             state.Reset();
             state.SetFlag("firstIncidentAddressed", true);
             state.classroomSafety = 1;
             state.yumaTrust = 1;
             runner.PlaySequence("chapter_2_start");
-            runner.Advance(); // intertitle -> c2_quiet_note
-            AdvanceLines(runner, 2); // c2_quiet_note + c2_roam_prompt -> c2_roam
+            runner.Advance(); // intertitle -> c2_absent_note
+            AdvanceLines(runner, 2); // c2_absent_note + c2_roam_prompt -> c2_roam
+
+            if (!state.GetFlag("yumaAbsent"))
+                throw new Exception("Expected yumaAbsent=true in Stage 3 when Yuma stops coming to history class.");
+
+            var yumaObj = FindYumaHotspotObject();
+            if (yumaObj != null && yumaObj.activeSelf)
+                throw new Exception("Expected Yuma_Seated to be hidden when yumaAbsent=true.");
 
             var hotspots = UnityEngine.Object.FindObjectsByType<ClassroomHotspot>(FindObjectsSortMode.None);
             var studentC = FindHotspot(hotspots, "student_c");
@@ -52,25 +44,34 @@ namespace EveryoneBelongsHere.Editor
             studentC.Interact();
             AdvanceLines(runner, 1); // c2_sc_safe -> free_roam
             if (!state.GetFlag("bullyingInvestigated"))
-                throw new Exception("Expected bullyingInvestigated=true after talking to Student C in safe classroom.");
+                throw new Exception("Expected bullyingInvestigated=true after talking to Student C.");
 
             var door = FindHotspot(hotspots, "door");
             freeRoam.SetFreeRoamActive(false);
             door.Interact();
             runner.Advance(); // finish typing c2_door_prompt
-            runner.SelectChoice(0); // End day -> c2_parent_decision
+            runner.SelectChoice(0); // Walk to the Teachers' Office -> office_enter_free_roam
+            AdvanceLines(runner, 1); // ofr_1 -> free_roam in office
+
+            var officeHotspots = UnityEngine.Object.FindObjectsByType<ClassroomHotspot>(FindObjectsSortMode.None);
+            var keyboard = FindHotspot(officeHotspots, "office_keyboard");
+            freeRoam.SetFreeRoamActive(false);
+            keyboard.Interact(); // odk_call -> c2_parent_decision
+            AdvanceLines(runner, 1); // odk_call -> c2_pd_intro
             AdvanceLines(runner, 1); // c2_pd_intro -> c2_pd_choice
             runner.Advance(); // finish typing c2_pd_choice
-            runner.SelectChoice(1); // Speak to Yuma first -> c2_pd_res_consult
-            AdvanceLines(runner, 1); // -> c2_end_card
+            runner.SelectChoice(1); // Option B: talk to Yuma yourself -> c2_pd_res_b
+            AdvanceLines(runner, 1); // -> c2_office_yuma (off_intro)
+            AdvanceLines(runner, 5); // off_intro, off_b_1, off_b_2, off_3, off_4 -> off_5
+            AdvanceLines(runner, 1); // off_5 -> off_end_card
 
-            if (runner.CurrentStep?.id != "c2_end_card")
-                throw new Exception($"Expected c2_end_card, got {runner.CurrentStep?.id}");
-            if (!state.GetFlag("parentsConsultedWithYuma") || state.yumaTrust != 3)
-                throw new Exception($"Unexpected state after parent decision: consulted={state.GetFlag("parentsConsultedWithYuma")}, trust={state.yumaTrust}");
+            if (runner.CurrentStep?.id != "off_end_card")
+                throw new Exception($"Expected off_end_card, got {runner.CurrentStep?.id}");
+            if (!state.GetFlag("parentOptionB") || state.yumaTrust != 4)
+                throw new Exception($"Unexpected state after Stage 3: parentOptionB={state.GetFlag("parentOptionB")}, trust={state.yumaTrust}");
 
             Debug.Log("[SmokeTest] story.smoke_chapter2 PASSED");
-            return $"story.smoke_chapter2 PASSED (yumaAbsentTested=true, bullyingInvestigated=true, yumaTrust={state.yumaTrust}, finalStep={runner.CurrentStep.id})";
+            return $"story.smoke_chapter2 PASSED (yumaAbsentTested=true, parentOptionB=true, yumaTrust={state.yumaTrust}, finalStep={runner.CurrentStep.id})";
         }
 
         private static void AdvanceLines(StorySequenceRunner runner, int count)

@@ -75,9 +75,10 @@ namespace EveryoneBelongsHere.Classroom
         private void Update()
         {
             var state = StoryState.Instance;
-            bool lowSafety = state.classroomSafety < 0 || state.GetFlag("firstIncidentIgnored");
-            bool highSafety = state.classroomSafety > 0;
-            bool lowTrust = state.yumaTrust < 0 || state.GetFlag("firstIncidentIgnored");
+            bool sharedBelonging = state.GetFlag("posterSharedBelonging") || state.groupCooperation >= 2;
+            bool lowSafety = !sharedBelonging && (state.classroomSafety < 0 || state.GetFlag("firstIncidentIgnored"));
+            bool highSafety = sharedBelonging || state.classroomSafety > 0;
+            bool lowTrust = !sharedBelonging && (state.yumaTrust < 0 || state.GetFlag("firstIncidentIgnored"));
 
             float teacherDist = teacherTransform != null
                 ? Vector2.Distance(transform.position, teacherTransform.position)
@@ -117,17 +118,25 @@ namespace EveryoneBelongsHere.Classroom
                     alerted = true;
                     bubbleGlyph = string.Empty;
                 }
-                else if (socialTarget != null && (state.classroomSafety <= 0 || state.GetFlag("firstIncidentIgnored")))
+                else if (socialTarget != null && !sharedBelonging && (state.classroomSafety <= 0 || state.GetFlag("firstIncidentIgnored")))
                 {
                     float dir = Mathf.Sign(socialTarget.position.x - transform.position.x);
                     desiredLeanX = dir * 0.055f;
                     dipY = -0.01f;
                     bubbleGlyph = "...";
                 }
+                else if (sharedBelonging && yumaTransform != null)
+                {
+                    float warmDir = Mathf.Sign(yumaTransform.position.x - transform.position.x);
+                    desiredLeanX = warmDir * 0.025f;
+                    bubbleGlyph = string.Empty;
+                }
             }
             else if (studentId == "student_a")
             {
-                if (highSafety)
+                if (sharedBelonging)
+                    bubbleGlyph = string.Empty;
+                else if (highSafety)
                     bubbleGlyph = "!";
                 else if (lowSafety && teacherNear)
                     bubbleGlyph = "?";
