@@ -201,7 +201,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -242,42 +242,20 @@ TextureImporter:
       name: yuma
       rect:
         serializedVersion: 2
-        x: 1446
-        y: 540
-        width: 349
-        height: 512
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e817c87943a47a0e0800000000000000
-      internalID: -2258755098361695858
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: teacher
-      rect:
-        serializedVersion: 2
-        x: 45
+        x: 299
         y: 0
-        width: 404
-        height: 594
+        width: 325
+        height: 524
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c6f4366aaf5c3aab0800000000000000
-      internalID: -4997933481127096468
+      spriteID: c43525333488d4526916e62da0899827
+      internalID: -2258755098361695858
       vertices: []
       indices: 
       edges: []
@@ -286,20 +264,64 @@ TextureImporter:
       name: student_a
       rect:
         serializedVersion: 2
-        x: 748
+        x: 662
         y: 0
-        width: 320
-        height: 503
+        width: 319
+        height: 481
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 741709708ba7e02b0800000000000000
+      spriteID: 42d60e3db88e6aa989c416b36bac6150
       internalID: -5616416754464951993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yuma_mother
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 514
+        width: 325
+        height: 547
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7e0f45dfe640087bb4c0394194f0caf
+      internalID: 424836944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: teacher
+      rect:
+        serializedVersion: 2
+        x: 1484
+        y: 514
+        width: 325
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251315759623c1d2da830c2e81c395f1
+      internalID: -4997933481127096468
       vertices: []
       indices: 
       edges: []
@@ -309,18 +331,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1094
-        y: 0
+        y: 1
         width: 320
-        height: 493
+        height: 483
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ceaaa4125dbfb2e60800000000000000
+      spriteID: 0054c51c838af1d06acf9feed54a6983
       internalID: 7938715660975778540
       vertices: []
       indices: 
@@ -332,7 +354,7 @@ TextureImporter:
         serializedVersion: 2
         x: 1449
         y: 0
-        width: 382
+        width: 381
         height: 507
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -340,9 +362,9 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9cafadd0ab7c1d5f0800000000000000
+      spriteID: a0291cb1227af6be5ac645acebd8d674
       internalID: -733585662374380855
       vertices: []
       indices: 
@@ -362,49 +384,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      portraits_1: -36922474833775500
-      portraits_10: 8112662176794907180
-      portraits_11: 5763052753210160467
-      portraits_12: 2275135552940543965
-      portraits_13: -7565814957635796269
-      portraits_14: -2679724813154982195
-      portraits_15: 3164215696750189757
-      portraits_16: -5384734414801784388
-      portraits_17: -4393859362170001284
-      portraits_18: -6425178107123413427
-      portraits_19: 5515249276673426227
-      portraits_2: 2697042648937513654
-      portraits_20: 5389387911156544634
-      portraits_21: 8195449606482353104
-      portraits_22: -5337640469064001449
-      portraits_23: -4471736460162687068
-      portraits_24: 1221343190704587579
-      portraits_25: 8968173812089621062
-      portraits_26: 8269818184070275906
-      portraits_27: 4130465778522551119
-      portraits_28: -3876092721067737683
-      portraits_29: -2459489388418736707
-      portraits_30: 1922803035671038364
-      portraits_31: -2109178776654893123
-      portraits_32: -8964165183484864365
-      portraits_33: -5364506860339724596
-      portraits_34: 7329041269358536505
-      portraits_35: -5133906732631645811
-      portraits_36: 9073545545985362375
-      portraits_37: -7966466437913388653
-      portraits_38: -8309793525670635083
-      portraits_39: 6057427419966746410
-      portraits_4: -1256737262489365552
-      portraits_40: -7541731642007884987
-      portraits_41: -4148344938957897262
-      portraits_42: -2725464641383679120
-      portraits_5: -8022940852688207594
-      portraits_6: -5535681596233949192
       student_a: -5616416754464951993
       student_b: -733585662374380855
       student_c: 7938715660975778540
       teacher: -4997933481127096468
       yuma: -2258755098361695858
+      yuma_mother: 424836944
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

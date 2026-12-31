@@ -51,7 +51,8 @@ Shader "EveryoneBelongsHere/StaticFilmGrain"
                 half lum = 1.0h - sqrt(saturate(dot(col.rgb, half3(0.2126h, 0.7152h, 0.0722h))));
                 lum = lerp(1.0h, lum, (half)_Response);
 
-                col.rgb = max(half3(0.0h, 0.0h, 0.0h), col.rgb + col.rgb * grain * ((half)_Intensity * lum));
+                // Match URP FilmGrain intensity scaling (settings.intensity.value * 4.0)
+                col.rgb = max(half3(0.0h, 0.0h, 0.0h), col.rgb + col.rgb * grain * ((half)(_Intensity * 4.0) * lum));
                 return col;
             }
             ENDHLSL

@@ -18,7 +18,6 @@ namespace EveryoneBelongsHere.Editor
 
         private static readonly string[] SingleSpritePaths =
         {
-            "Assets/Resources/Art/People/yuma.png",
             "Assets/Resources/Art/Intro/intro_1.png",
             "Assets/Resources/Art/Intro/intro_2.png",
             "Assets/Resources/Art/Intro/intro_3.png",
