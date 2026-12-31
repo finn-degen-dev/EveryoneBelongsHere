@@ -69,21 +69,33 @@
       "id": "off_b_2",
       "type": "thought",
       "condition": "parentOptionB",
-      "text": "Because we spoke on equal footing without putting pressure on his parents, he finds it easier to open up."
+      "text": "He looks relived, probably because I told his parents not to blame him at first. "
     },
     {
       "id": "off_3",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Whenever Group 3 meets for the poster, they stop talking when I walk over. It's easier just not to go."
+      "text": "Well...whenever Group 3 meets for the poster, they stop talking when I walk over. "
+    },
+    {
+      "id": "off_3_edit_1",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "It's just easier not to go."
+    },
+    {
+      "id": "off_3_edit_1_edit_1",
+      "type": "thought",
+      "text": "He shrugged his shoulders."
     },
     {
       "id": "off_4",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "You shouldn't carry blame for history before you were born. Let's read your materials together here first."
+      "text": "Listen, this is important. What your class name did, that name they called you, it is absolutely not permitted in my class. I am not suggesting that everyone should forget the suffering, but I want you to know, you shouldn't carry blame for history that happened before you were born. How about you start researching, and bring me what you've got before next class? And we can go over it together and bring it to your classmates? Try come to history class thought, it is not a must if you don't feel comfortable yet. But just note that you can't have too many absences on you sheet, ok?\n#TODO: option 1, above\noption 2: I don't care what happened. Important is, that you start attending my classes and finish the poster on time. Otherwise you will get in trouble, and you wouldn't want that.\noption 3: I know it must've been hard for you. But missing classes is not ok, you can start today and bring it to me first before presenting them to your classmates. Sounds good?"
     },
     {
       "id": "off_5",
