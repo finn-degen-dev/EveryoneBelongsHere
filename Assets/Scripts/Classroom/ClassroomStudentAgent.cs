@@ -39,7 +39,6 @@ namespace EveryoneBelongsHere.Classroom
         private float _glancePopTimer;
         private bool _wasAlerted;
         private float _currentDeskShift;
-        private float _whisperCooldown;
         private float _scrapeCooldown;
         private bool _wasShowingBubble;
 
@@ -118,7 +117,7 @@ namespace EveryoneBelongsHere.Classroom
                     alerted = true;
                     bubbleGlyph = string.Empty;
                 }
-                else if (socialTarget != null && !sharedBelonging && (state.classroomSafety <= 0 || state.GetFlag("firstIncidentIgnored")))
+                else if (socialTarget != null && lowSafety)
                 {
                     float dir = Mathf.Sign(socialTarget.position.x - transform.position.x);
                     desiredLeanX = dir * 0.055f;
@@ -148,7 +147,7 @@ namespace EveryoneBelongsHere.Classroom
                 if (alerted)
                 {
                     _glancePopTimer = 0.22f;
-                    AudioManager.Instance.PlaySfx("glance_pop", 0.15f);
+                    AudioManager.Instance.PlaySfx(studentId == "yuma" ? "react_sigh" : "react_hmm", 0.18f);
                 }
             }
 
@@ -189,21 +188,7 @@ namespace EveryoneBelongsHere.Classroom
             transform.localPosition = _baseLocalPos + new Vector3(_leanCurrent, dipY, 0f);
 
             UpdateDeskRepulsion(lowSafety);
-            UpdateWhisperAudio(bubbleGlyph, teacherDist);
             UpdateDoodleBubble(bubbleGlyph);
-        }
-
-        private void UpdateWhisperAudio(string bubbleGlyph, float teacherDist)
-        {
-            if (_whisperCooldown > 0f)
-                _whisperCooldown -= Time.deltaTime;
-
-            bool isWhispering = (studentId == "student_b" || studentId == "student_c") && bubbleGlyph == "...";
-            if (!isWhispering || _whisperCooldown > 0f) return;
-
-            _whisperCooldown = Random.Range(3.5f, 6.5f);
-            float distAtten = Mathf.Clamp01(1f - teacherDist / 7f);
-            AudioManager.Instance.PlaySfx("whisper", 0.35f * Mathf.Max(0.25f, distAtten));
         }
 
         private void UpdateDeskRepulsion(bool lowSafety)
@@ -266,7 +251,10 @@ namespace EveryoneBelongsHere.Classroom
         {
             bool show = !string.IsNullOrEmpty(glyph);
             if (show && !_wasShowingBubble)
-                AudioManager.Instance.PlaySfx("glance_pop", 0.18f);
+            {
+                string sfx = (glyph == "?" || glyph == "!") ? "react_huh" : "glance_pop";
+                AudioManager.Instance.PlaySfx(sfx, 0.16f);
+            }
             _wasShowingBubble = show;
 
             float target = show ? 1f : 0f;
