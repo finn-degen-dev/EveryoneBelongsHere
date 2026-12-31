@@ -6,7 +6,7 @@
     {
       "id": "off_intro",
       "type": "thought",
-      "text": "The next afternoon, a quiet knock sounds at the office door. Yūma steps inside.",
+      "text": "The next afternoon, a quiet knock sounds at the office door.",
       "sfx": "knock",
       "effects": [
         {
@@ -26,7 +26,21 @@
       "speaker": "Yūma",
       "portraitId": "yuma",
       "sfx": "react_sigh",
-      "text": "...My parents told me you called. They barely speak enough Chinese to argue with the school."
+      "text": "...My parents told me you called. "
+    },
+    {
+      "id": "off_a_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Sorry, they barely speak Chinese."
+    },
+    {
+      "id": "off_a_1_edit_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "I don't think they understood what happened,"
     },
     {
       "id": "off_a_1b",
