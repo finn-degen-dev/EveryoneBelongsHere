@@ -37,8 +37,8 @@ namespace EveryoneBelongsHere.Editor
             if (runner.CurrentStep?.id != "s1_1")
                 throw new Exception($"Expected s1_1, got {runner.CurrentStep?.id}");
 
-            // Scene 1: s1_1, s1_2, s1_3, s1_4 -> scene_2_incident
-            AdvanceDialogueOrThought(runner, 4);
+            // Scene 1: s1_1, s1_1_edit_1, s1_2, s1_2_edit_1, s1_2_edit_2, s1_3, s1_4 -> scene_2_incident
+            AdvanceDialogueOrThought(runner, 7);
 
             if (runner.CurrentStep?.id != "s2_1")
                 throw new Exception($"Expected s2_1, got {runner.CurrentStep?.id}");

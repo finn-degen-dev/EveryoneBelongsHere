@@ -22,7 +22,7 @@
     {
       "id": "s2_1b",
       "type": "thought",
-      "text": "When I was writing the instruction for the posters down, I heard the students chattering under their breath..."
+      "text": "When I was writing down the instructions for the posters, I heard the students chattering under their breath..."
     },
     {
       "id": "s2_2",
@@ -134,7 +134,7 @@
     {
       "id": "s2_resp_class",
       "type": "thought",
-      "text": "Several students look down, thinking it over. Yuma looks down at his desk, I couldn't exactly tell what he's thinking.",
+      "text": "Several students look down, thinking it over. Yūma looks down at his desk; I couldn't quite tell what he's thinking.",
       "nextSequence": "scene_3_after_class"
     },
     {
