@@ -84,6 +84,9 @@ namespace EveryoneBelongsHere.Story
 
         private void Update()
         {
+            if (StoryMenuUI.Instance != null && StoryMenuUI.Instance.IsOpen)
+                return;
+
             var kb = Keyboard.current;
             if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame))
             {
@@ -128,6 +131,10 @@ namespace EveryoneBelongsHere.Story
             _isTyping = false;
             _waitingForChoice = false;
             _waitingForPuzzle = false;
+            _puzzleDialogueActive = false;
+            _puzzleChoiceActive = false;
+            _onPuzzleDialogueDismissed = null;
+            _onPuzzleChoiceSelected = null;
 
             if (!string.IsNullOrEmpty(data.sceneId))
                 StoryState.Instance.currentScene = data.sceneId;
@@ -170,7 +177,6 @@ namespace EveryoneBelongsHere.Story
                 StopCoroutine(_stepRoutine);
                 _stepRoutine = null;
             }
-            _isTyping = false;
             _isTyping = false;
             _waitingForChoice = false;
             _waitingForPuzzle = false;
@@ -231,7 +237,6 @@ namespace EveryoneBelongsHere.Story
                 _stepRoutine = null;
             }
             _isTyping = false;
-            _isTyping = false;
             _puzzleDialogueActive = true;
             _puzzleChoiceActive = true;
             _puzzleIsThought = false;
@@ -261,7 +266,6 @@ namespace EveryoneBelongsHere.Story
                 _stepRoutine = null;
             }
             _isTyping = false;
-            _isTyping = false;
             _puzzleDialogueActive = false;
             _puzzleChoiceActive = false;
             _puzzleFullText = "";
@@ -283,8 +287,8 @@ namespace EveryoneBelongsHere.Story
                         _stepRoutine = null;
                     }
                     _isTyping = false;
-                    if (_puzzleIsThought) _ui.SetThoughtText(_puzzleFullText);
-                    else _ui.SetDialogueText(_puzzleFullText);
+                    if (_puzzleIsThought) _ui.SetThoughtText(_puzzleFullText, int.MaxValue);
+                    else _ui.SetDialogueText(_puzzleFullText, int.MaxValue);
                     return;
                 }
                 AudioManager.Instance.PlaySfx("ui_advance", 0.16f);
@@ -459,20 +463,35 @@ namespace EveryoneBelongsHere.Story
             }
         }
 
-        private IEnumerator TypewriterRoutine(string fullText, string voiceId, Action<string> setText, bool showChoicesAfter)
+        private IEnumerator TypewriterRoutine(string fullText, string voiceId, Action<string, int> setText, bool showChoicesAfter)
         {
             _isTyping = true;
             float delay = 1f / CharactersPerSecond;
             int blipCounter = 0;
+            int visibleCount = 0;
+            string safeText = fullText ?? string.Empty;
+            setText(safeText, 0);
 
-            for (int i = 1; i <= fullText.Length; i++)
+            for (int i = 0; i < safeText.Length; i++)
             {
-                setText(fullText.Substring(0, i));
-                if (!char.IsWhiteSpace(fullText[i - 1]) && (++blipCounter % 3 == 1))
+                if (safeText[i] == '<')
+                {
+                    int close = safeText.IndexOf('>', i);
+                    if (close > i)
+                    {
+                        i = close;
+                        continue;
+                    }
+                }
+
+                visibleCount++;
+                setText(safeText, visibleCount);
+                if (!char.IsWhiteSpace(safeText[i]) && (++blipCounter % 3 == 1))
                     AudioManager.Instance.PlayVoiceBlip(voiceId, 0.75f);
                 yield return new WaitForSecondsRealtime(delay);
             }
 
+            setText(safeText, int.MaxValue);
             _isTyping = false;
             _stepRoutine = null;
             if (showChoicesAfter)
@@ -487,16 +506,15 @@ namespace EveryoneBelongsHere.Story
                 _stepRoutine = null;
             }
             _isTyping = false;
-            _isTyping = false;
 
             string type = (_currentStep.type ?? "dialogue").ToLowerInvariant();
             if (type == "thought")
             {
-                _ui.SetThoughtText(_currentStep.text ?? string.Empty);
+                _ui.SetThoughtText(_currentStep.text ?? string.Empty, int.MaxValue);
             }
             else
             {
-                _ui.SetDialogueText(_currentStep.text ?? string.Empty);
+                _ui.SetDialogueText(_currentStep.text ?? string.Empty, int.MaxValue);
                 PresentChoicesIfAny();
             }
         }
@@ -551,7 +569,10 @@ namespace EveryoneBelongsHere.Story
             if (step.stopAmbience)
                 AudioManager.Instance.StopAmbience(step.ambienceFade > 0f ? step.ambienceFade : 0.5f);
             else if (!string.IsNullOrEmpty(step.ambience))
-                AudioManager.Instance.CrossfadeAmbience(step.ambience, step.ambienceFade > 0f ? step.ambienceFade : 0.8f);
+                AudioManager.Instance.CrossfadeAmbience(
+                    step.ambience,
+                    step.ambienceFade > 0f ? step.ambienceFade : 0.8f,
+                    step.ambienceVolume > 0f ? step.ambienceVolume : 0.10f);
         }
     }
 }

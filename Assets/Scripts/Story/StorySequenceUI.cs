@@ -65,8 +65,13 @@ namespace EveryoneBelongsHere.Story
         private TextMeshProUGUI _thoughtText;
 
         private Coroutine _entranceRoutine;
+        private Vector2 _dialogueBasePos;
+        private Vector2 _thoughtBasePos;
+        private bool _basePosCached;
         private readonly List<Button> _activeChoiceButtons = new List<Button>();
         private Action _onBackgroundClick;
+
+        public bool IsIntertitleActive => _intertitlePanel != null && _intertitlePanel.activeSelf;
 
         public void Initialize()
         {
@@ -92,6 +97,9 @@ namespace EveryoneBelongsHere.Story
             BuildIntertitlePanel(canvasGo.transform);
             BuildDialoguePanel(canvasGo.transform);
             BuildThoughtPanel(canvasGo.transform);
+            _dialogueBasePos = _dialoguePanel.GetComponent<RectTransform>().anchoredPosition;
+            _thoughtBasePos = _thoughtPanel.GetComponent<RectTransform>().anchoredPosition;
+            _basePosCached = true;
             HideAll();
         }
 
@@ -109,6 +117,13 @@ namespace EveryoneBelongsHere.Story
                 StopCoroutine(_entranceRoutine);
                 _entranceRoutine = null;
             }
+            if (_basePosCached)
+            {
+                if (_dialoguePanel != null) _dialoguePanel.GetComponent<RectTransform>().anchoredPosition = _dialogueBasePos;
+                if (_thoughtPanel != null) _thoughtPanel.GetComponent<RectTransform>().anchoredPosition = _thoughtBasePos;
+            }
+            if (_dialogueGroup != null) _dialogueGroup.alpha = 1f;
+            if (_thoughtGroup != null) _thoughtGroup.alpha = 1f;
             if (_intertitlePanel != null) _intertitlePanel.SetActive(false);
             if (_dialoguePanel != null) _dialoguePanel.SetActive(false);
             if (_thoughtPanel != null) _thoughtPanel.SetActive(false);
@@ -133,7 +148,7 @@ namespace EveryoneBelongsHere.Story
 
             _intertitleText.gameObject.SetActive(true);
             SetTextWithSmartFont(_intertitleText, text);
-            _continueHintText.gameObject.SetActive(showContinueHint);
+            _continueHintText.gameObject.SetActive(false);
         }
 
         public void ShowTitleCard(string title, string subtitle, string chapter, string tagline, bool showContinueHint)
@@ -155,7 +170,7 @@ namespace EveryoneBelongsHere.Story
             _titleChapterText.gameObject.SetActive(!string.IsNullOrEmpty(chapter));
             SetTextWithSmartFont(_titleChapterText, chapter);
 
-            _continueHintText.gameObject.SetActive(showContinueHint);
+            _continueHintText.gameObject.SetActive(false);
         }
 
         public void ShowDialogue(string speaker, string portraitId)
@@ -179,19 +194,25 @@ namespace EveryoneBelongsHere.Story
             _thoughtText.text = string.Empty;
 
             if (!wasActive)
-                PlayEntrance(_thoughtPanel.GetComponent<RectTransform>(), _thoughtGroup);
+                PlayEntrance(_thoughtPanel.GetComponent<RectTransform>(), _thoughtGroup, fromTop: true);
         }
 
-        public void SetDialogueText(string text)
+        public void SetDialogueText(string text, int maxVisibleCharacters = int.MaxValue)
         {
             if (_dialogueBodyText != null)
+            {
                 SetTextWithSmartFont(_dialogueBodyText, text);
+                _dialogueBodyText.maxVisibleCharacters = maxVisibleCharacters;
+            }
         }
 
-        public void SetThoughtText(string text)
+        public void SetThoughtText(string text, int maxVisibleCharacters = int.MaxValue)
         {
             if (_thoughtText != null)
+            {
                 SetTextWithSmartFont(_thoughtText, text);
+                _thoughtText.maxVisibleCharacters = maxVisibleCharacters;
+            }
         }
 
         public void SetIntertitleText(string text)
@@ -225,26 +246,28 @@ namespace EveryoneBelongsHere.Story
             _activeChoiceButtons.Clear();
         }
 
-        private void PlayEntrance(RectTransform rect, CanvasGroup group)
+        private void PlayEntrance(RectTransform rect, CanvasGroup group, bool fromTop = false)
         {
             if (!gameObject.activeInHierarchy || rect == null || group == null) return;
             if (_entranceRoutine != null) StopCoroutine(_entranceRoutine);
-            _entranceRoutine = StartCoroutine(EntranceRoutine(rect, group));
+            Vector2 basePos = fromTop ? _thoughtBasePos : _dialogueBasePos;
+            _entranceRoutine = StartCoroutine(EntranceRoutine(rect, group, basePos, fromTop));
         }
 
-        private IEnumerator EntranceRoutine(RectTransform rect, CanvasGroup group)
+        private IEnumerator EntranceRoutine(RectTransform rect, CanvasGroup group, Vector2 basePos, bool fromTop)
         {
             const float duration = 0.16f;
             float elapsed = 0f;
-            Vector2 basePos = rect.anchoredPosition;
+            float startOffsetY = fromTop ? 12f : -12f;
             group.alpha = 0f;
+            rect.anchoredPosition = basePos + new Vector2(0f, startOffsetY);
 
             while (elapsed < duration)
             {
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
                 group.alpha = t;
-                rect.anchoredPosition = basePos + new Vector2(0f, Mathf.Lerp(-12f, 0f, t));
+                rect.anchoredPosition = basePos + new Vector2(0f, Mathf.Lerp(startOffsetY, 0f, t));
                 yield return null;
             }
 
@@ -355,6 +378,7 @@ namespace EveryoneBelongsHere.Story
             return id.ToLowerInvariant() switch
             {
                 "yuma" => new Color(0.28f, 0.45f, 0.65f, 1f),
+                "yuma_mother" => new Color(0.76f, 0.68f, 0.36f, 1f),
                 "teacher" => new Color(0.32f, 0.48f, 0.42f, 1f),
                 "student_a" => new Color(0.64f, 0.50f, 0.32f, 1f),
                 "student_b" => new Color(0.62f, 0.34f, 0.34f, 1f),
@@ -383,26 +407,32 @@ namespace EveryoneBelongsHere.Story
             bgBtn.transition = Selectable.Transition.None;
             bgBtn.onClick.AddListener(() => _onBackgroundClick?.Invoke());
 
-            _titleHeaderText = CreateText("TitleHeader", _intertitlePanel.transform, 46, FontStyle.Bold, TextAnchor.MiddleCenter, Color.white);
+            _titleHeaderText = CreateText("TitleHeader", _intertitlePanel.transform, 54, FontStyle.Normal, TextAnchor.MiddleCenter, Color.white);
+            if (TmpUiHelper.IntroFont != null) _titleHeaderText.font = TmpUiHelper.IntroFont;
             SetAnchored(_titleHeaderText.rectTransform, new Vector2(0.1f, 0.58f), new Vector2(0.9f, 0.72f));
 
-            _titleSubText = CreateText("TitleSubtitle", _intertitlePanel.transform, 28, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.88f, 0.89f, 0.92f, 1f));
+            _titleSubText = CreateText("TitleSubtitle", _intertitlePanel.transform, 30, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.88f, 0.89f, 0.92f, 1f));
+            if (TmpUiHelper.IntroFont != null) _titleSubText.font = TmpUiHelper.IntroFont;
             SetAnchored(_titleSubText.rectTransform, new Vector2(0.15f, 0.49f), new Vector2(0.85f, 0.58f));
 
-            _intertitleText = CreateText("IntertitleBody", _intertitlePanel.transform, 34, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.98f, 0.97f, 0.95f, 1f));
+            _intertitleText = CreateText("IntertitleBody", _intertitlePanel.transform, 40, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.98f, 0.97f, 0.95f, 1f));
+            if (TmpUiHelper.IntroFont != null) _intertitleText.font = TmpUiHelper.IntroFont;
             var shadow = _intertitleText.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color(0f, 0f, 0f, 0.75f);
             shadow.effectDistance = new Vector2(2f, -2f);
             _intertitleText.raycastTarget = false;
             SetAnchored(_intertitleText.rectTransform, new Vector2(0.12f, 0.30f), new Vector2(0.88f, 0.70f));
 
-            _titleChapterText = CreateText("TitleChapter", _intertitlePanel.transform, 24, FontStyle.Italic, TextAnchor.MiddleCenter, new Color(0.80f, 0.84f, 0.90f, 1f));
+            _titleChapterText = CreateText("TitleChapter", _intertitlePanel.transform, 27, FontStyle.Italic, TextAnchor.MiddleCenter, new Color(0.80f, 0.84f, 0.90f, 1f));
+            if (TmpUiHelper.IntroFont != null) _titleChapterText.font = TmpUiHelper.IntroFont;
             SetAnchored(_titleChapterText.rectTransform, new Vector2(0.15f, 0.22f), new Vector2(0.85f, 0.32f));
 
-            _continueHintText = CreateText("ContinueHint", _intertitlePanel.transform, 19, FontStyle.Bold, TextAnchor.MiddleCenter, new Color(0.78f, 0.78f, 0.80f, 1f));
+            _continueHintText = CreateText("ContinueHint", _intertitlePanel.transform, 21, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.82f, 0.82f, 0.84f, 1f));
+            if (TmpUiHelper.IntroFont != null) _continueHintText.font = TmpUiHelper.IntroFont;
             _continueHintText.text = "Click or press Space to continue";
             _continueHintText.raycastTarget = false;
             SetAnchored(_continueHintText.rectTransform, new Vector2(0.25f, 0.06f), new Vector2(0.75f, 0.12f));
+            _continueHintText.gameObject.SetActive(false);
         }
 
         private void BuildDialoguePanel(Transform parent)
@@ -466,7 +496,7 @@ namespace EveryoneBelongsHere.Story
             img.sprite = _dialogueBoxSprite;
             if (_dialogueBoxSprite != null && _dialogueBoxSprite.border != Vector4.zero)
                 img.type = Image.Type.Sliced;
-            SetAnchored(_thoughtPanel.GetComponent<RectTransform>(), new Vector2(0.15f, 0.06f), new Vector2(0.87f, 0.28f));
+            SetAnchored(_thoughtPanel.GetComponent<RectTransform>(), new Vector2(0.14f, 0.77f), new Vector2(0.86f, 0.95f));
 
             var btn = _thoughtPanel.AddComponent<Button>();
             btn.transition = Selectable.Transition.None;

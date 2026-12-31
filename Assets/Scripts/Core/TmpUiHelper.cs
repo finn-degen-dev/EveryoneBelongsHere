@@ -9,6 +9,7 @@ namespace EveryoneBelongsHere.Core
     public static class TmpUiHelper
     {
         private static TMP_FontAsset _handFont;
+        private static TMP_FontAsset _introFont;
 
         public static TMP_FontAsset HandFont
         {
@@ -17,6 +18,16 @@ namespace EveryoneBelongsHere.Core
                 if (_handFont == null)
                     _handFont = Resources.Load<TMP_FontAsset>("Fonts/PatrickHand-Regular SDF");
                 return _handFont;
+            }
+        }
+
+        public static TMP_FontAsset IntroFont
+        {
+            get
+            {
+                if (_introFont == null)
+                    _introFont = Resources.Load<TMP_FontAsset>("Fonts/CormorantGaramond-SemiBold SDF");
+                return _introFont != null ? _introFont : HandFont;
             }
         }
 

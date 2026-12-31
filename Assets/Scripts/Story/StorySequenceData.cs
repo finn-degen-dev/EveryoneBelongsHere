@@ -39,6 +39,7 @@ namespace EveryoneBelongsHere.Story
         public string sfx;
         public string ambience;
         public float ambienceFade = 0.8f;
+        public float ambienceVolume;
         public bool stopAmbience;
 
         // State & flow
