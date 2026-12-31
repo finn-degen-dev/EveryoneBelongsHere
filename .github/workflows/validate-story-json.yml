@@ -1,0 +1,70 @@
+name: Validate Story JSON
+
+on:
+  pull_request:
+    paths:
+      - "Assets/Resources/Story/**.json"
+  push:
+    branches: [main]
+    paths:
+      - "Assets/Resources/Story/**.json"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate story & board JSON files
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+
+          valid_step_types = {"dialogue", "thought", "intertitle", "title_card", "free_roam", "puzzle"}
+          errors = []
+          files = sorted(glob.glob("Assets/Resources/Story/*.json"))
+          if not files:
+              errors.append("No story JSON files found in Assets/Resources/Story/")
+
+          for path in files:
+              name = os.path.basename(path)
+              try:
+                  with open(path, "r", encoding="utf-8") as f:
+                      data = json.load(f)
+              except Exception as e:
+                  errors.append(f"{name}: invalid JSON ({e})")
+                  continue
+
+              if not isinstance(data, dict) or not data.get("id"):
+                  errors.append(f"{name}: missing top-level 'id'")
+                  continue
+
+              if "steps" in data:
+                  if not isinstance(data["steps"], list) or len(data["steps"]) == 0:
+                      errors.append(f"{name}: 'steps' must be a non-empty array")
+                      continue
+                  seen_ids = set()
+                  for i, step in enumerate(data["steps"]):
+                      sid = step.get("id", f"<index {i}>")
+                      if sid in seen_ids:
+                          errors.append(f"{name}: duplicate step id '{sid}'")
+                      seen_ids.add(sid)
+                      stype = (step.get("type") or "dialogue").lower()
+                      if stype not in valid_step_types:
+                          errors.append(f"{name}#{sid}: unknown step type '{stype}'")
+                      text = step.get("text") or ""
+                      if text.count("<b>") != text.count("</b>"):
+                          errors.append(f"{name}#{sid}: unbalanced <b>/</b> tags in text")
+              elif "cards" in data:
+                  if not isinstance(data["cards"], list):
+                      errors.append(f"{name}: 'cards' must be an array")
+              else:
+                  errors.append(f"{name}: expected either 'steps' or 'cards'")
+
+          if errors:
+              print("Story JSON validation FAILED:")
+              for err in errors:
+                  print(f"  - {err}")
+              sys.exit(1)
+
+          print(f"Validated {len(files)} story JSON file(s) with 0 errors.")
+          PY

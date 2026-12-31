@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>That Same Classroom — Dialogue Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Serif+SC:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="portraits.js"></script>
+  <style>
+    :root {
+      --paper: #e7e0cb;
+      --paper-soft: #f5efe0;
+      --card: #fbf7ea;
+      --ink: #2c2824;
+      --dim: #5d554b;
+      --muted: #7c7366;
+      --line: rgba(74, 67, 59, 0.22);
+      --border: rgba(74, 67, 59, 0.42);
+      --accent: #4c6b53;
+      --accent-hover: #3f5945;
+      --warn: #a24b3a;
+      --dirty: #b86a2a;
+      --badge: #ede5d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Serif SC", sans-serif;
+      font-size: 14px;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 10px 18px;
+      background: var(--paper-soft);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      margin-right: auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: #fffdf5; transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fffdf7;
+      border-color: #38513e;
+    }
+
+    .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn.danger {
+      color: var(--warn);
+      border-color: rgba(162, 75, 58, 0.35);
+      background: #fdf4f1;
+    }
+
+    .btn.small {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #aaa;
+      display: inline-block;
+    }
+    .dot.ok { background: #4c8a57; }
+    .dot.dirty { background: var(--dirty); }
+
+    main {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 0;
+    }
+
+    aside {
+      background: var(--paper-soft);
+      border-right: 1.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sidebar-top {
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fffdf7;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(76, 107, 83, 0.35);
+      border-color: var(--accent);
+    }
+
+    .file-list {
+      overflow-y: auto;
+      padding: 8px;
+      flex: 1;
+    }
+
+    .group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 8px 4px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .file-item:hover { background: rgba(74, 67, 59, 0.07); }
+    .file-item.active {
+      background: var(--card);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .file-item .file-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ws-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 239, 224, 0.7);
+    }
+
+    .ws-title {
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 22px;
+      margin-right: auto;
+    }
+
+    .ws-scroll {
+      overflow-y: auto;
+      padding: 18px 24px 72px;
+      flex: 1;
+    }
+
+    .empty-state {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 26px 28px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      line-height: 1.55;
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .connect-grid .full { grid-column: 1 / -1; }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+
+    .banner {
+      max-width: 920px;
+      margin: 0 auto 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+    }
+    .banner.warn { background: #fdf3ef; border-color: rgba(162, 75, 58, 0.4); color: var(--warn); }
+    .banner.ok { background: #eef5ee; border-color: rgba(76, 138, 87, 0.4); color: #2d5c36; }
+    .banner a { color: inherit; font-weight: 700; }
+
+    .steps-wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 14px;
+      box-shadow: 0 2px 0 rgba(44, 40, 36, 0.06);
+    }
+
+    .step-card.thought {
+      background: #f5f1e4;
+      border-style: dashed;
+    }
+
+    .step-card.intertitle, .step-card.title_card {
+      background: #2b2928;
+      color: #f4efe3;
+      border-color: #1f1d1c;
+    }
+
+    .step-card.intertitle label.field,
+    .step-card.title_card label.field,
+    .step-card.intertitle .meta-row,
+    .step-card.title_card .meta-row {
+      color: #c8c0b4;
+    }
+
+    .step-card.intertitle input,
+    .step-card.intertitle textarea,
+    .step-card.intertitle select,
+    .step-card.title_card input,
+    .step-card.title_card textarea,
+    .step-card.title_card select {
+      background: #3b3835;
+      color: #f7f2e8;
+      border-color: #5b554f;
+    }
+
+    .step-card.intertitle .badge,
+    .step-card.title_card .badge {
+      background: #403c39;
+      color: #dfd7ca;
+      border-color: #59524c;
+    }
+
+    .avatar-box {
+      width: 76px;
+      height: 104px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .step-card.intertitle .avatar-box,
+    .step-card.title_card .avatar-box {
+      background: #3a3734;
+      border-color: #554f49;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    .avatar-box .placeholder {
+      align-self: center;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-row .spacer { margin-left: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--badge);
+      color: var(--dim);
+      border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .badge.type {
+      background: #dce6dc;
+      color: #2f4f36;
+      border-color: rgba(76, 107, 83, 0.3);
+      text-transform: uppercase;
+      font-family: inherit;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.logic {
+      background: #efe2cf;
+      color: #6b4b26;
+      border-color: rgba(184, 106, 42, 0.28);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 10px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+      line-height: 1.45;
+    }
+
+    textarea.game-font {
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 18px;
+    }
+
+    .step-card.intertitle textarea.game-font,
+    .step-card.title_card textarea.game-font {
+      font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+      font-size: 20px;
+    }
+
+    .text-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .choices-box {
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .section-heading {
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 21px;
+      margin: 18px 0 6px;
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 4px;
+    }
+
+    .board-card-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-strip {
+      margin-top: 2px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(74, 67, 59, 0.25);
+      background: #f5efe0;
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #332e29;
+    }
+
+    .step-card.intertitle .preview-strip,
+    .step-card.title_card .preview-strip {
+      background: #1d1c1b;
+      color: #f6f2e9;
+      font-family: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 30, 26, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(560px, 100%);
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-family: "Patrick Hand", "Noto Serif SC", sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; }
+      aside { max-height: 220px; border-right: 0; border-bottom: 1.5px solid var(--line); }
+      .step-card { grid-template-columns: 1fr; }
+      .avatar-box { width: 64px; height: 84px; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>That Same Classroom — Dialogue Editor</h1>
+        <span>Safe writer &amp; artist editor for <code>Assets/Resources/Story/*.json</code> (game logic stays locked)</span>
+      </div>
+
+      <span class="status-pill" id="connPill"><span class="dot" id="connDot"></span><span id="connText">Not connected</span></span>
+      <button class="btn" id="openConnectBtn">GitHub Settings</button>
+      <button class="btn" id="loadLocalBtn">Open Local JSON…</button>
+      <input type="file" id="localFileInput" accept=".json" multiple class="hidden" />
+      <button class="btn" id="downloadBtn" disabled>Download File</button>
+      <button class="btn primary" id="savePrBtn" disabled>Save Changes to GitHub (0)</button>
+    </header>
+
+    <main>
+      <aside>
+        <div class="sidebar-top">
+          <input type="text" id="fileFilter" placeholder="Filter files…" />
+        </div>
+        <div class="file-list" id="fileList">
+          <div style="padding:12px; color:var(--muted); font-size:12px;">
+            Connect to GitHub or open local <code>.json</code> files to start editing.
+          </div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="ws-toolbar hidden" id="wsToolbar">
+          <div class="ws-title" id="wsTitle">—</div>
+          <input type="text" id="lineFilter" placeholder="Search lines in this file…" style="width:210px;" />
+          <label class="status-pill" style="cursor:pointer;">
+            <input type="checkbox" id="showPreviewToggle" checked /> Live preview
+          </label>
+          <button class="btn small" id="revertFileBtn" disabled>Revert File</button>
+        </div>
+
+        <div class="ws-scroll" id="wsScroll">
+          <div id="globalBanner"></div>
+          <div id="contentRoot"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- GitHub Connection Modal -->
+  <div class="modal-backdrop" id="connectModal">
+    <div class="modal">
+      <h2>Connect to GitHub</h2>
+      <p style="margin:0; color:var(--dim); line-height:1.45;">
+        Enter a fine-grained GitHub Personal Access Token with <strong>Contents</strong> and <strong>Pull requests</strong> read/write access on this repository.
+        Your token is saved <strong>only in this browser</strong> (<code>localStorage</code>).
+      </p>
+      <div class="connect-grid">
+        <label class="field">
+          Owner / Repo
+          <input type="text" id="cfgRepo" value="finn-degen-dev/EveryoneBelongsHere" />
+        </label>
+        <label class="field">
+          Base Branch
+          <input type="text" id="cfgBranch" value="main" />
+        </label>
+        <label class="field full">
+          Folder Path
+          <input type="text" id="cfgPath" value="Assets/Resources/Story" />
+        </label>
+        <label class="field full">
+          GitHub Token (PAT)
+          <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off" />
+        </label>
+      </div>
+      <div id="connectError" class="banner warn hidden" style="margin:0;"></div>
+      <div class="modal-actions">
+        <button class="btn danger" id="clearTokenBtn">Forget Token</button>
+        <button class="btn" id="closeConnectBtn">Cancel</button>
+        <button class="btn primary" id="connectSubmitBtn">Connect &amp; Load Files</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / PR Modal -->
+  <div class="modal-backdrop" id="saveModal">
+    <div class="modal">
+      <h2>Save Changes to GitHub</h2>
+      <p style="margin:0; color:var(--dim);" id="saveSummary"></p>
+      <label class="field">
+        Commit / PR Title
+        <input type="text" id="prTitle" value="chore(story): dialogue edits" />
+      </label>
+      <label class="field">
+        Notes (optional)
+        <textarea id="prBody" placeholder="What changed in this edit?"></textarea>
+      </label>
+      <label class="field" style="flex-direction:row; align-items:center; gap:8px; cursor:pointer;">
+        <input type="radio" name="saveMode" value="pr" checked style="width:auto;" />
+        <span><strong>Open a Pull Request</strong> (recommended — safer for collaborators)</span>
+      </label>
+      <label class="field" style="flex-direction:row; align-items:center; gap:8px; cursor:pointer;">
+        <input type="radio" name="saveMode" value="direct" style="width:auto;" />
+        <span>Commit directly to <code id="directBranchName">main</code></span>
+      </label>
+      <div id="saveError" class="banner warn hidden" style="margin:0;"></div>
+      <div class="modal-actions">
+        <button class="btn" id="closeSaveBtn">Cancel</button>
+        <button class="btn primary" id="confirmSaveBtn">Save to GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "tsc_dialogue_editor_v1";
+      const PORTRAITS = window.DIALOGUE_PORTRAITS || {};
+      const PORTRAIT_OPTIONS = [
+        { value: "", label: "(none)" },
+        { value: "teacher", label: "Teacher" },
+        { value: "yuma", label: "Yūma" },
+        { value: "yuma_mother", label: "Yūma's Mother" },
+        { value: "student_a", label: "Li Zixin (student_a)" },
+        { value: "student_b", label: "Chen Haoran (student_b)" },
+        { value: "student_c", label: "Wang Xinyi (student_c)" },
+      ];
+
+      const state = {
+        mode: "none", // "github" | "local" | "none"
+        repo: "finn-degen-dev/EveryoneBelongsHere",
+        branch: "main",
+        folder: "Assets/Resources/Story",
+        token: "",
+        files: {}, // filename -> { path, sha, originalText, data, dirty }
+        activeFile: null,
+        showPreview: true,
+        banner: null, // { type: 'ok'|'warn', html: string }
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function loadSavedConfig() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          if (saved.repo) state.repo = saved.repo;
+          if (saved.branch) state.branch = saved.branch;
+          if (saved.folder) state.folder = saved.folder;
+          if (saved.token) state.token = saved.token;
+        } catch {}
+        el("cfgRepo").value = state.repo;
+        el("cfgBranch").value = state.branch;
+        el("cfgPath").value = state.folder;
+        el("cfgToken").value = state.token;
+        el("directBranchName").textContent = state.branch;
+      }
+
+      function persistConfig() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          repo: state.repo,
+          branch: state.branch,
+          folder: state.folder,
+          token: state.token,
+        }));
+      }
+
+      function setBanner(type, html) {
+        state.banner = html ? { type, html } : null;
+        renderBanner();
+      }
+
+      function renderBanner() {
+        const box = el("globalBanner");
+        if (!state.banner) {
+          box.innerHTML = "";
+          return;
+        }
+        box.innerHTML = `<div class="banner ${state.banner.type}">${state.banner.html}</div>`;
+      }
+
+      function updateHeader() {
+        const dirtyCount = Object.values(state.files).filter((f) => f.dirty).length;
+        const connDot = el("connDot");
+        const connText = el("connText");
+        if (state.mode === "github") {
+          connDot.className = "dot ok";
+          connText.textContent = `${state.repo} (${state.branch})`;
+        } else if (state.mode === "local") {
+          connDot.className = "dot dirty";
+          connText.textContent = `Local (${Object.keys(state.files).length} file${Object.keys(state.files).length === 1 ? "" : "s"})`;
+        } else {
+          connDot.className = "dot";
+          connText.textContent = "Not connected";
+        }
+        const saveBtn = el("savePrBtn");
+        saveBtn.textContent = `Save Changes to GitHub (${dirtyCount})`;
+        saveBtn.disabled = state.mode !== "github" || dirtyCount === 0;
+        el("downloadBtn").disabled = !state.activeFile;
+        const af = state.activeFile && state.files[state.activeFile];
+        el("revertFileBtn").disabled = !(af && af.dirty);
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatGamePreview(raw) {
+        // Allow only <b>...</b> and newlines in live preview
+        let safe = escapeHtml(raw || "");
+        safe = safe.replace(/&lt;b&gt;/gi, "<strong>").replace(/&lt;\/b&gt;/gi, "</strong>");
+        safe = safe.replace(/\n/g, "<br>");
+        return safe || '<span style="opacity:0.45">(empty line)</span>';
+      }
+
+      function groupForFile(name) {
+        if (name.startsWith("board_")) return "Exhibition Boards";
+        if (name.startsWith("scene_0") || name.startsWith("scene_1") || name.startsWith("scene_2") || name.startsWith("scene_3_after") || name.startsWith("chapter_")) return "Main Story Flow";
+        if (name.startsWith("office_") || name.startsWith("c2_") || name.startsWith("c5_") || name.startsWith("scene_3_")) return "Free Roam & Conversations";
+        return "Other / Tests";
+      }
+
+      function renderFileList() {
+        const list = el("fileList");
+        const filter = el("fileFilter").value.trim().toLowerCase();
+        const names = Object.keys(state.files).sort().filter((n) => !filter || n.toLowerCase().includes(filter));
+        if (names.length === 0) {
+          list.innerHTML = `<div style="padding:12px; color:var(--muted); font-size:12px;">${Object.keys(state.files).length === 0 ? 'Connect to GitHub or open local <code>.json</code> files to start editing.' : 'No matching files.'}</div>`;
+          return;
+        }
+        const groups = ["Main Story Flow", "Free Roam & Conversations", "Exhibition Boards", "Other / Tests"];
+        let html = "";
+        for (const g of groups) {
+          const items = names.filter((n) => groupForFile(n) === g);
+          if (!items.length) continue;
+          html += `<div class="group-label">${g}</div>`;
+          for (const n of items) {
+            const f = state.files[n];
+            const active = state.activeFile === n ? "active" : "";
+            html += `<button class="file-item ${active}" data-file="${escapeHtml(n)}">
+              <span class="file-name">${escapeHtml(n.replace(/\.json$/, ""))}</span>
+              ${f.dirty ? '<span class="dot dirty" title="Unsaved changes"></span>' : ""}
+            </button>`;
+          }
+        }
+        list.innerHTML = html;
+        list.querySelectorAll("[data-file]").forEach((btn) => {
+          btn.onclick = () => {
+            state.activeFile = btn.dataset.file;
+            renderFileList();
+            renderWorkspace();
+            updateHeader();
+          };
+        });
+      }
+
+      function avatarHtml(portraitId) {
+        if (portraitId && PORTRAITS[portraitId]) {
+          return `<img src="${PORTRAITS[portraitId]}" alt="${escapeHtml(portraitId)}" />`;
+        }
+        return `<span class="placeholder">${escapeHtml(portraitId || "no portrait")}</span>`;
+      }
+
+      function portraitSelectHtml(current, attrs) {
+        const opts = [...PORTRAIT_OPTIONS];
+        if (current && !opts.some((o) => o.value === current)) {
+          opts.push({ value: current, label: current });
+        }
+        return `<select ${attrs}>${opts.map((o) => `<option value="${escapeHtml(o.value)}" ${o.value === (current || "") ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("")}</select>`;
+      }
+
+      function markDirty() {
+        const f = state.activeFile && state.files[state.activeFile];
+        if (!f) return;
+        f.dirty = JSON.stringify(f.data, null, 2) + "\n" !== f.originalText.replace(/\r\n/g, "\n");
+        updateHeader();
+        renderFileList();
+      }
+
+      function renderWelcome() {
+        el("wsToolbar").classList.add("hidden");
+        el("contentRoot").innerHTML = `
+          <div class="empty-state">
+            <h2>Edit Dialogue Safely</h2>
+            <p>
+              This browser editor lets writers and artists update dialogue, speaker names, portraits, choice labels, and exhibition board notes for
+              <strong>That Same Classroom</strong> without touching game logic (<code>effects</code>, <code>flags</code>, <code>conditions</code>, coordinates).
+            </p>
+            <p><strong>Two ways to use it:</strong></p>
+            <ol>
+              <li>Click <strong>GitHub Settings</strong>, paste your repository token, and load all story files live. When you're done, click <strong>Save Changes to GitHub</strong> to open a Pull Request.</li>
+              <li>Click <strong>Open Local JSON…</strong> to edit any file from <code>Assets/Resources/Story/</code> offline and download the updated JSON.</li>
+            </ol>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+              <button class="btn primary" id="welcomeConnectBtn">Connect to GitHub</button>
+              <button class="btn" id="welcomeLocalBtn">Open Local JSON…</button>
+            </div>
+          </div>`;
+        el("welcomeConnectBtn").onclick = () => openConnectModal();
+        el("welcomeLocalBtn").onclick = () => el("localFileInput").click();
+      }
+
+      function renderWorkspace() {
+        if (!state.activeFile || !state.files[state.activeFile]) {
+          renderWelcome();
+          return;
+        }
+        const f = state.files[state.activeFile];
+        const data = f.data;
+        const query = el("lineFilter").value.trim().toLowerCase();
+
+        el("wsToolbar").classList.remove("hidden");
+        el("wsTitle").textContent = state.activeFile;
+
+        if (Array.isArray(data.steps)) {
+          renderSequenceFile(data, query);
+        } else if (Array.isArray(data.cards)) {
+          renderBoardFile(data, query);
+        } else {
+          el("contentRoot").innerHTML = `<div class="banner warn">Unrecognized story JSON shape. Keys: ${escapeHtml(Object.keys(data).join(", "))}</div>`;
+        }
+      }
+
+      function matchesQuery(q, ...parts) {
+        if (!q) return true;
+        return parts.some((p) => String(p || "").toLowerCase().includes(q));
+      }
+
+      function renderSequenceFile(data, query) {
+        const root = el("contentRoot");
+        const steps = data.steps;
+        let html = `<div class="steps-wrap">`;
+        let shown = 0;
+
+        steps.forEach((step, idx) => {
+          const type = (step.type || "dialogue").toLowerCase();
+          const choiceTexts = (step.choices || []).map((c) => c.text).join(" ");
+          if (!matchesQuery(query, step.id, step.speaker, step.text, step.subtitle, step.chapter, step.portraitId, choiceTexts)) {
+            return;
+          }
+          shown++;
+
+          const logicBadges = [];
+          if (step.condition) logicBadges.push(`<span class="badge logic" title="Condition">if: ${escapeHtml(step.condition)}</span>`);
+          if (step.effects && step.effects.length) logicBadges.push(`<span class="badge logic" title="State effects">${step.effects.length} effect(s)</span>`);
+          if (step.nextSequence) logicBadges.push(`<span class="badge logic">→ seq: ${escapeHtml(step.nextSequence)}</span>`);
+          if (step.nextStepId) logicBadges.push(`<span class="badge logic">→ ${escapeHtml(step.nextStepId)}</span>`);
+          if (step.sfx) logicBadges.push(`<span class="badge">sfx: ${escapeHtml(step.sfx)}</span>`);
+          if (step.ambience) logicBadges.push(`<span class="badge">amb: ${escapeHtml(step.ambience)}</span>`);
+          if (step.bgImage) logicBadges.push(`<span class="badge">bg: ${escapeHtml(step.bgImage)}</span>`);
+          if (step.room) logicBadges.push(`<span class="badge">room: ${escapeHtml(step.room)}</span>`);
+
+          const canDelete = (type === "dialogue" || type === "thought") &&
+            !(step.effects && step.effects.length) &&
+            !(step.choices && step.choices.length) &&
+            !step.nextSequence && !step.nextStepId && !step.condition;
+
+          const hasSpeaker = type === "dialogue" || type === "title_card";
+          const hasText = type !== "free_roam" && type !== "puzzle";
+
+          html += `<div class="step-card ${escapeHtml(type)}" data-step-idx="${idx}">
+            <div class="avatar-box" data-avatar="${idx}">${type === "dialogue" ? avatarHtml(step.portraitId) : `<span class="placeholder">${escapeHtml(type.replace("_", " "))}</span>`}</div>
+            <div class="step-body">
+              <div class="meta-row">
+                <span class="badge type">${escapeHtml(type.replace("_", " "))}</span>
+                <span class="badge">#${idx + 1} · ${escapeHtml(step.id || "(no id)")}</span>
+                ${logicBadges.join("")}
+                <span class="spacer"></span>
+                <button class="btn small" data-insert-after="${idx}" title="Insert a new dialogue line below">+ Line</button>
+                ${canDelete ? `<button class="btn small danger" data-delete-step="${idx}" title="Delete this safe line">Delete</button>` : ""}
+              </div>`;
+
+          if (type === "dialogue") {
+            html += `<div class="row-2">
+              <label class="field">Speaker
+                <input type="text" data-bind="speaker" data-idx="${idx}" value="${escapeHtml(step.speaker || "")}" />
+              </label>
+              <label class="field">Portrait
+                ${portraitSelectHtml(step.portraitId, `data-bind="portraitId" data-idx="${idx}"`)}
+              </label>
+            </div>`;
+          } else if (type === "title_card") {
+            html += `<div class="row-2">
+              <label class="field">Subtitle
+                <input type="text" data-bind="subtitle" data-idx="${idx}" value="${escapeHtml(step.subtitle || "")}" />
+              </label>
+              <label class="field">Chapter / Label
+                <input type="text" data-bind="chapter" data-idx="${idx}" value="${escapeHtml(step.chapter || "")}" />
+              </label>
+            </div>
+            <label class="field">Tagline
+              <input type="text" data-bind="speaker" data-idx="${idx}" value="${escapeHtml(step.speaker || "")}" />
+            </label>`;
+          } else if (type === "puzzle") {
+            html += `<div class="meta-row">Opens puzzle: <span class="badge">${escapeHtml(step.puzzleId || "exhibition_poster")}</span></div>`;
+          }
+
+          if (hasText) {
+            const label = type === "title_card" ? "Main Title" : (type === "intertitle" ? "Intertitle Text" : "Text");
+            html += `<label class="field">${label}
+              <textarea class="game-font" data-bind="text" data-idx="${idx}">${escapeHtml(step.text || "")}</textarea>
+            </label>
+            <div class="text-tools">
+              <button class="btn small" type="button" data-bold="${idx}" title="Wrap selection in <b>…</b>"><b>B</b> Bold</button>
+              <span data-count="${idx}">${(step.text || "").length} chars</span>
+            </div>
+            <div class="preview-strip ${state.showPreview ? "" : "hidden"}" data-preview="${idx}">${formatGamePreview(step.text || "")}</div>`;
+          }
+
+          if (Array.isArray(step.choices) && step.choices.length > 0) {
+            html += `<div class="choices-box"><div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Choices (logic locked)</div>`;
+            step.choices.forEach((c, ci) => {
+              const targetBadge = c.nextStepId ? `→ ${c.nextStepId}` : (c.nextSequence ? `→ seq:${c.nextSequence}` : "");
+              html += `<div class="choice-row">
+                <span class="badge">#${ci + 1}</span>
+                <input type="text" data-choice-step="${idx}" data-choice-idx="${ci}" value="${escapeHtml(c.text || "")}" />
+                <span class="badge logic">${escapeHtml(targetBadge || "next")}</span>
+              </div>`;
+            });
+            html += `</div>`;
+          }
+
+          html += `</div></div>`;
+        });
+
+        if (shown === 0) {
+          html += `<div class="banner">No steps match "<strong>${escapeHtml(query)}</strong>".</div>`;
+        }
+        html += `</div>`;
+        root.innerHTML = html;
+
+        // Wire inputs
+        root.querySelectorAll("[data-bind]").forEach((inp) => {
+          const idx = Number(inp.dataset.idx);
+          const key = inp.dataset.bind;
+          inp.addEventListener("input", () => {
+            steps[idx][key] = inp.value;
+            if (key === "portraitId") {
+              const box = root.querySelector(`[data-avatar="${idx}"]`);
+              if (box) box.innerHTML = avatarHtml(inp.value);
+            }
+            if (key === "text") {
+              const cnt = root.querySelector(`[data-count="${idx}"]`);
+              if (cnt) cnt.textContent = `${inp.value.length} chars`;
+              const prev = root.querySelector(`[data-preview="${idx}"]`);
+              if (prev) prev.innerHTML = formatGamePreview(inp.value);
+            }
+            markDirty();
+          });
+        });
+
+        root.querySelectorAll("[data-choice-step]").forEach((inp) => {
+          const idx = Number(inp.dataset.choiceStep);
+          const ci = Number(inp.dataset.choiceIdx);
+          inp.addEventListener("input", () => {
+            steps[idx].choices[ci].text = inp.value;
+            markDirty();
+          });
+        });
+
+        root.querySelectorAll("[data-bold]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.bold);
+            const ta = root.querySelector(`textarea[data-idx="${idx}"]`);
+            if (!ta) return;
+            const start = ta.selectionStart;
+            const end = ta.selectionEnd;
+            const val = ta.value;
+            const sel = val.slice(start, end) || "text";
+            ta.value = val.slice(0, start) + `<b>${sel}</b>` + val.slice(end);
+            ta.dispatchEvent(new Event("input"));
+            ta.focus();
+          };
+        });
+
+        root.querySelectorAll("[data-insert-after]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.insertAfter);
+            const ref = steps[idx];
+            const usedIds = new Set(steps.map((s) => s.id));
+            let n = 1;
+            const prefix = (ref.id || "line").replace(/_edit_\d+$/, "");
+            let newId = `${prefix}_edit_${n}`;
+            while (usedIds.has(newId)) { n++; newId = `${prefix}_edit_${n}`; }
+            steps.splice(idx + 1, 0, {
+              id: newId,
+              type: "dialogue",
+              speaker: ref.speaker || "Teacher",
+              portraitId: ref.portraitId || "teacher",
+              text: ""
+            });
+            markDirty();
+            renderWorkspace();
+          };
+        });
+
+        root.querySelectorAll("[data-delete-step]").forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.deleteStep);
+            if (!confirm(`Delete step "${steps[idx].id}"?`)) return;
+            steps.splice(idx, 1);
+            markDirty();
+            renderWorkspace();
+          };
+        });
+      }
+
+      function renderBoardFile(data, query) {
+        const root = el("contentRoot");
+        const topFields = [
+          "title", "subtitle", "memoryEchoIfTense", "memoryEchoIfSafe",
+          "memoryEchoIfHesitant", "memoryEchoIfOpen", "memoryEchoIfReserved",
+          "openingSpeaker", "openingLine",
+          "nudgeReactionSpeaker", "nudgeReactionLine",
+          "overlapReactionSpeaker", "overlapReactionLine",
+          "bridgeCompleteSpeaker", "bridgeCompleteLine",
+        ].filter((k) => Object.prototype.hasOwnProperty.call(data, k));
+
+        let html = `<div class="steps-wrap">`;
+        html += `<div class="section-heading">Board Header &amp; Prompts</div>`;
+        html += `<div class="board-card-box">`;
+        for (const k of topFields) {
+          if (!matchesQuery(query, k, data[k])) continue;
+          const isLong = String(data[k]).length > 40 || k.endsWith("Line") || k === "subtitle" || k.startsWith("memoryEcho");
+          html += `<label class="field">${escapeHtml(k)}
+            ${isLong
+              ? `<textarea class="game-font" data-board-top="${escapeHtml(k)}">${escapeHtml(data[k] || "")}</textarea>`
+              : `<input type="text" data-board-top="${escapeHtml(k)}" value="${escapeHtml(data[k] || "")}" />`}
+          </label>`;
+        }
+        html += `</div>`;
+
+        html += `<div class="section-heading">Cards &amp; Inspect Dialogue</div>`;
+        (data.cards || []).forEach((card, ci) => {
+          const anyMatch = matchesQuery(query, card.id, card.label) ||
+            (card.inspectLines || []).some((l) => matchesQuery(query, l.speaker, l.text));
+          if (!anyMatch) return;
+
+          html += `<div class="board-card-box">
+            <div class="meta-row">
+              <span class="badge type">Card</span>
+              <span class="badge">${escapeHtml(card.id)}</span>
+              <span class="badge">owner: ${escapeHtml(card.owner)}</span>
+            </div>
+            <label class="field">Label
+              <input type="text" data-card-label="${ci}" value="${escapeHtml(card.label || "")}" />
+            </label>`;
+          (card.inspectLines || []).forEach((line, li) => {
+            html += `<div class="step-card ${line.isThought ? "thought" : ""}" style="box-shadow:none;">
+              <div class="avatar-box" data-card-avatar="${ci}-${li}">${line.isThought ? '<span class="placeholder">thought</span>' : avatarHtml(line.portraitId)}</div>
+              <div class="step-body">
+                ${line.isThought ? '<div class="meta-row"><span class="badge type">Thought</span></div>' : `
+                <div class="row-2">
+                  <label class="field">Speaker
+                    <input type="text" data-cl-bind="speaker" data-ci="${ci}" data-li="${li}" value="${escapeHtml(line.speaker || "")}" />
+                  </label>
+                  <label class="field">Portrait
+                    ${portraitSelectHtml(line.portraitId, `data-cl-bind="portraitId" data-ci="${ci}" data-li="${li}"`)}
+                  </label>
+                </div>`}
+                <label class="field">Text
+                  <textarea class="game-font" data-cl-bind="text" data-ci="${ci}" data-li="${li}">${escapeHtml(line.text || "")}</textarea>
+                </label>
+              </div>
+            </div>`;
+          });
+          html += `</div>`;
+        });
+
+        if (Array.isArray(data.bilingualTabs) && data.bilingualTabs.length > 0) {
+          html += `<div class="section-heading">Bilingual Kanji / Hanzi Tabs</div>`;
+          data.bilingualTabs.forEach((tab, ti) => {
+            if (!matchesQuery(query, tab.id, tab.jpText, tab.cnText, tab.yumaBubble)) return;
+            html += `<div class="board-card-box">
+              <div class="meta-row"><span class="badge type">Tab</span><span class="badge">${escapeHtml(tab.id)}</span></div>
+              <div class="row-2">
+                <label class="field">Japanese (jpText)
+                  <input type="text" data-tab-bind="jpText" data-ti="${ti}" value="${escapeHtml(tab.jpText || "")}" />
+                </label>
+                <label class="field">Chinese / English (cnText)
+                  <input type="text" data-tab-bind="cnText" data-ti="${ti}" value="${escapeHtml(tab.cnText || "")}" />
+                </label>
+              </div>
+              <label class="field">Yūma's line (yumaBubble)
+                <textarea class="game-font" data-tab-bind="yumaBubble" data-ti="${ti}">${escapeHtml(tab.yumaBubble || "")}</textarea>
+              </label>
+            </div>`;
+          });
+        }
+
+        if (Array.isArray(data.bridges) && data.bridges.length > 0) {
+          html += `<div class="section-heading">Red-Thread Bridges</div>`;
+          data.bridges.forEach((br, bi) => {
+            if (!matchesQuery(query, br.id, br.label, br.reaction)) return;
+            html += `<div class="board-card-box">
+              <div class="meta-row"><span class="badge type">Bridge</span><span class="badge">${escapeHtml(br.id)}</span><span class="badge logic">${escapeHtml(br.fromCardId)} ↔ ${escapeHtml(br.toCardId)}</span></div>
+              <label class="field">Label
+                <input type="text" data-br-bind="label" data-bi="${bi}" value="${escapeHtml(br.label || "")}" />
+              </label>
+              <label class="field">Reaction line
+                <textarea class="game-font" data-br-bind="reaction" data-bi="${bi}">${escapeHtml(br.reaction || "")}</textarea>
+              </label>
+            </div>`;
+          });
+        }
+
+        html += `</div>`;
+        root.innerHTML = html;
+
+        root.querySelectorAll("[data-board-top]").forEach((inp) => {
+          inp.addEventListener("input", () => { data[inp.dataset.boardTop] = inp.value; markDirty(); });
+        });
+        root.querySelectorAll("[data-card-label]").forEach((inp) => {
+          inp.addEventListener("input", () => { data.cards[Number(inp.dataset.cardLabel)].label = inp.value; markDirty(); });
+        });
+        root.querySelectorAll("[data-cl-bind]").forEach((inp) => {
+          const ci = Number(inp.dataset.ci), li = Number(inp.dataset.li), key = inp.dataset.clBind;
+          inp.addEventListener("input", () => {
+            data.cards[ci].inspectLines[li][key] = inp.value;
+            if (key === "portraitId") {
+              const box = root.querySelector(`[data-card-avatar="${ci}-${li}"]`);
+              if (box) box.innerHTML = avatarHtml(inp.value);
+            }
+            markDirty();
+          });
+        });
+        root.querySelectorAll("[data-tab-bind]").forEach((inp) => {
+          inp.addEventListener("input", () => { data.bilingualTabs[Number(inp.dataset.ti)][inp.dataset.tabBind] = inp.value; markDirty(); });
+        });
+        root.querySelectorAll("[data-br-bind]").forEach((inp) => {
+          inp.addEventListener("input", () => { data.bridges[Number(inp.dataset.bi)][inp.dataset.brBind] = inp.value; markDirty(); });
+        });
+      }
+
+      // --- GitHub API Helpers ---
+      async function ghFetch(endpoint, opts = {}) {
+        const res = await fetch(`https://api.github.com${endpoint}`, {
+          ...opts,
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${state.token}`,
+            ...(opts.body ? { "Content-Type": "application/json" } : {}),
+            ...(opts.headers || {}),
+          },
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          let msg = `${res.status} ${res.statusText}`;
+          try { const j = JSON.parse(text); if (j.message) msg = `${res.status}: ${j.message}`; } catch {}
+          throw new Error(msg);
+        }
+        return res.json();
+      }
+
+      function b64DecodeUtf8(b64) {
+        const bin = atob(b64.replace(/\s/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder("utf-8").decode(bytes);
+      }
+
+      function b64EncodeUtf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      async function connectToGitHub() {
+        const errBox = el("connectError");
+        errBox.classList.add("hidden");
+        state.repo = el("cfgRepo").value.trim();
+        state.branch = el("cfgBranch").value.trim() || "main";
+        state.folder = el("cfgPath").value.trim().replace(/^\/|\/$/g, "");
+        state.token = el("cfgToken").value.trim();
+        el("directBranchName").textContent = state.branch;
+
+        if (!state.repo || !state.token) {
+          errBox.textContent = "Please enter both owner/repo and your GitHub token.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const btn = el("connectSubmitBtn");
+        btn.disabled = true;
+        btn.textContent = "Loading…";
+        try {
+          const entries = await ghFetch(`/repos/${state.repo}/contents/${state.folder}?ref=${encodeURIComponent(state.branch)}`);
+          const jsonEntries = entries.filter((e) => e.type === "file" && e.name.endsWith(".json"));
+          const loaded = {};
+          // Load in small parallel batches
+          for (let i = 0; i < jsonEntries.length; i += 8) {
+            const batch = jsonEntries.slice(i, i + 8);
+            await Promise.all(batch.map(async (entry) => {
+              const fileObj = await ghFetch(`/repos/${state.repo}/contents/${entry.path}?ref=${encodeURIComponent(state.branch)}`);
+              const text = b64DecodeUtf8(fileObj.content);
+              loaded[entry.name] = {
+                path: entry.path,
+                sha: fileObj.sha,
+                originalText: text,
+                data: JSON.parse(text),
+                dirty: false,
+              };
+            }));
+          }
+          state.files = loaded;
+          state.mode = "github";
+          state.activeFile = loaded["scene_0_prologue.json"] ? "scene_0_prologue.json" : Object.keys(loaded).sort()[0] || null;
+          persistConfig();
+          el("connectModal").classList.remove("open");
+          setBanner("ok", `Loaded <strong>${Object.keys(loaded).length}</strong> story files from <code>${escapeHtml(state.repo)}</code> (${escapeHtml(state.branch)}).`);
+          renderFileList();
+          renderWorkspace();
+          updateHeader();
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Connect & Load Files";
+        }
+      }
+
+      async function saveChangesToGitHub() {
+        const errBox = el("saveError");
+        errBox.classList.add("hidden");
+        const dirtyFiles = Object.entries(state.files).filter(([, f]) => f.dirty);
+        if (!dirtyFiles.length) return;
+
+        const saveMode = document.querySelector('input[name="saveMode"]:checked').value;
+        const title = el("prTitle").value.trim() || "chore(story): dialogue edits";
+        const body = el("prBody").value.trim();
+
+        const btn = el("confirmSaveBtn");
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        try {
+          let targetBranch = state.branch;
+          if (saveMode === "pr") {
+            const ref = await ghFetch(`/repos/${state.repo}/git/ref/heads/${encodeURIComponent(state.branch)}`);
+            const baseSha = ref.object.sha;
+            const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
+            targetBranch = `dialogue/edit-${stamp}`;
+            await ghFetch(`/repos/${state.repo}/git/refs`, {
+              method: "POST",
+              body: JSON.stringify({ ref: `refs/heads/${targetBranch}`, sha: baseSha }),
+            });
+          }
+
+          for (const [name, f] of dirtyFiles) {
+            const outText = JSON.stringify(f.data, null, 2) + "\n";
+            const res = await ghFetch(`/repos/${state.repo}/contents/${f.path}`, {
+              method: "PUT",
+              body: JSON.stringify({
+                message: `${title} (${name})`,
+                content: b64EncodeUtf8(outText),
+                sha: f.sha,
+                branch: targetBranch,
+              }),
+            });
+            if (saveMode === "direct") {
+              f.sha = res.content.sha;
+              f.originalText = outText;
+              f.dirty = false;
+            }
+          }
+
+          el("saveModal").classList.remove("open");
+          if (saveMode === "pr") {
+            const prList = dirtyFiles.map(([n]) => `- \`${n}\``).join("\n");
+            const pr = await ghFetch(`/repos/${state.repo}/pulls`, {
+              method: "POST",
+              body: JSON.stringify({
+                title,
+                head: targetBranch,
+                base: state.branch,
+                body: `${body ? body + "\n\n" : ""}Updated files:\n${prList}`,
+              }),
+            });
+            dirtyFiles.forEach(([, f]) => {
+              f.originalText = JSON.stringify(f.data, null, 2) + "\n";
+              f.dirty = false;
+            });
+            setBanner("ok", `Pull Request opened: <a href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener">#${pr.number} — ${escapeHtml(pr.title)}</a>`);
+          } else {
+            setBanner("ok", `Committed <strong>${dirtyFiles.length}</strong> file(s) directly to <code>${escapeHtml(state.branch)}</code>.`);
+          }
+          renderFileList();
+          updateHeader();
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save to GitHub";
+        }
+      }
+
+      // --- UI Events ---
+      function openConnectModal() {
+        el("connectError").classList.add("hidden");
+        el("connectModal").classList.add("open");
+      }
+
+      el("openConnectBtn").onclick = openConnectModal;
+      el("closeConnectBtn").onclick = () => el("connectModal").classList.remove("open");
+      el("connectSubmitBtn").onclick = connectToGitHub;
+      el("clearTokenBtn").onclick = () => {
+        state.token = "";
+        el("cfgToken").value = "";
+        localStorage.removeItem(STORAGE_KEY);
+      };
+
+      el("loadLocalBtn").onclick = () => el("localFileInput").click();
+      el("localFileInput").addEventListener("change", async (ev) => {
+        const picked = Array.from(ev.target.files || []);
+        if (!picked.length) return;
+        for (const file of picked) {
+          try {
+            const text = await file.text();
+            state.files[file.name] = {
+              path: file.name,
+              sha: null,
+              originalText: text,
+              data: JSON.parse(text),
+              dirty: false,
+            };
+            state.activeFile = file.name;
+          } catch (err) {
+            setBanner("warn", `Could not parse <code>${escapeHtml(file.name)}</code>: ${escapeHtml(err.message)}`);
+          }
+        }
+        state.mode = "local";
+        ev.target.value = "";
+        renderFileList();
+        renderWorkspace();
+        updateHeader();
+      });
+
+      el("downloadBtn").onclick = () => {
+        const f = state.activeFile && state.files[state.activeFile];
+        if (!f) return;
+        const blob = new Blob([JSON.stringify(f.data, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = state.activeFile;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      el("revertFileBtn").onclick = () => {
+        const f = state.activeFile && state.files[state.activeFile];
+        if (!f || !confirm(`Revert unsaved edits to ${state.activeFile}?`)) return;
+        f.data = JSON.parse(f.originalText);
+        f.dirty = false;
+        renderFileList();
+        renderWorkspace();
+        updateHeader();
+      };
+
+      el("savePrBtn").onclick = () => {
+        const dirty = Object.keys(state.files).filter((n) => state.files[n].dirty);
+        if (!dirty.length) return;
+        el("saveSummary").innerHTML = `Changed files (${dirty.length}): ${dirty.map((n) => `<code>${escapeHtml(n)}</code>`).join(", ")}`;
+        el("saveError").classList.add("hidden");
+        el("saveModal").classList.add("open");
+      };
+      el("closeSaveBtn").onclick = () => el("saveModal").classList.remove("open");
+      el("confirmSaveBtn").onclick = saveChangesToGitHub;
+
+      el("fileFilter").addEventListener("input", renderFileList);
+      el("lineFilter").addEventListener("input", renderWorkspace);
+      el("showPreviewToggle").addEventListener("change", (ev) => {
+        state.showPreview = ev.target.checked;
+        document.querySelectorAll("[data-preview]").forEach((p) => p.classList.toggle("hidden", !state.showPreview));
+      });
+
+      window.addEventListener("beforeunload", (e) => {
+        if (Object.values(state.files).some((f) => f.dirty)) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      // Boot
+      loadSavedConfig();
+      renderFileList();
+      renderWelcome();
+      updateHeader();
+    })();
+  </script>
+</body>
+</html>
