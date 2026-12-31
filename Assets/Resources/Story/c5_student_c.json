@@ -13,13 +13,19 @@
     },
     {
       "id": "c5_sc_1_thought_1",
-      "type": "thought",
-      "text": " I never knew Japanese and Chinese shared so many characters until Yūma showed us."
+      "type": "dialogue",
+      "condition": "posterSharedBelonging",
+      "speaker": "Wang Xinyi",
+      "portraitId": "student_c",
+      "text": "I never knew Japanese and Chinese shared so many characters until Yūma showed us."
     },
     {
       "id": "c5_sc_1_thought_1_thought_1",
-      "type": "thought",
-      "text": "And I guess I do owe Yuma a \"对不起 (sorry).\""
+      "type": "dialogue",
+      "condition": "posterSharedBelonging",
+      "speaker": "Wang Xinyi",
+      "portraitId": "student_c",
+      "text": "And I guess I do owe Yūma a \"对不起 (sorry).\""
     },
     {
       "id": "c5_sc_other",
