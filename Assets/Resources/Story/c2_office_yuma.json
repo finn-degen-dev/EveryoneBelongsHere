@@ -26,11 +26,12 @@
       "speaker": "Yūma",
       "portraitId": "yuma",
       "sfx": "react_sigh",
-      "text": "...My parents told me you called. "
+      "text": "...My parents told me you called."
     },
     {
       "id": "off_a_1_edit_1",
       "type": "dialogue",
+      "condition": "parentOptionA",
       "speaker": "Yūma",
       "portraitId": "yuma",
       "text": "Sorry, they barely speak Chinese."
@@ -38,9 +39,10 @@
     {
       "id": "off_a_1_edit_1_edit_1",
       "type": "dialogue",
+      "condition": "parentOptionA",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "I don't think they understood what happened,"
+      "text": "I don't think they understood what happened."
     },
     {
       "id": "off_a_1b",
@@ -69,14 +71,14 @@
       "id": "off_b_2",
       "type": "thought",
       "condition": "parentOptionB",
-      "text": "He looks relived, probably because I told his parents not to blame him at first. "
+      "text": "He looks relieved, probably because I told his parents not to blame him at first."
     },
     {
       "id": "off_3",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Well...whenever Group 3 meets for the poster, they stop talking when I walk over. "
+      "text": "Well... whenever Group 3 meets for the poster, they stop talking when I walk over."
     },
     {
       "id": "off_3_edit_1",
@@ -88,14 +90,81 @@
     {
       "id": "off_3_edit_1_edit_1",
       "type": "thought",
-      "text": "He shrugged his shoulders."
+      "text": "He shrugs his shoulders."
     },
     {
       "id": "off_4",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Listen, this is important. What your class name did, that name they called you, it is absolutely not permitted in my class. I am not suggesting that everyone should forget the suffering, but I want you to know, you shouldn't carry blame for history that happened before you were born. How about you start researching, and bring me what you've got before next class? And we can go over it together and bring it to your classmates? Try come to history class thought, it is not a must if you don't feel comfortable yet. But just note that you can't have too many absences on you sheet, ok?\n#TODO: option 1, above\noption 2: I don't care what happened. Important is, that you start attending my classes and finish the poster on time. Otherwise you will get in trouble, and you wouldn't want that.\noption 3: I know it must've been hard for you. But missing classes is not ok, you can start today and bring it to me first before presenting them to your classmates. Sounds good?"
+      "text": "How should I respond to Yūma?",
+      "choices": [
+        {
+          "text": "Reassure him, set a clear boundary, and offer to review his work together.",
+          "effects": [
+            {
+              "stat": "yumaTrust",
+              "delta": 1
+            },
+            {
+              "stat": "teacherCredibility",
+              "delta": 1
+            }
+          ],
+          "nextStepId": "off_4_opt1"
+        },
+        {
+          "text": "Keep it strict: tell him to attend class and finish the poster on time.",
+          "effects": [
+            {
+              "stat": "yumaTrust",
+              "delta": -1
+            }
+          ],
+          "nextStepId": "off_4_opt2"
+        },
+        {
+          "text": "Acknowledge it's been hard, but tell him missing class isn't okay.",
+          "effects": [
+            {
+              "stat": "teacherCredibility",
+              "delta": 1
+            }
+          ],
+          "nextStepId": "off_4_opt3"
+        }
+      ]
+    },
+    {
+      "id": "off_4_opt1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Listen, this is important. What your classmates did, that name they called you, is absolutely not permitted in my class. I am not suggesting that everyone should forget the suffering, but you shouldn't carry blame for history that happened before you were born."
+    },
+    {
+      "id": "off_4_opt1b",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "How about you start researching, and bring me what you've got before next class? We can go over it together before bringing it to your classmates. Try to come to history class though—it isn't a must if you don't feel comfortable yet, but you can't have too many absences on your sheet, okay?",
+      "nextStepId": "off_5"
+    },
+    {
+      "id": "off_4_opt2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "I don't care what happened. What's important is that you start attending my classes and finish the poster on time. Otherwise you will get in trouble, and you wouldn't want that.",
+      "nextStepId": "off_5"
+    },
+    {
+      "id": "off_4_opt3",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "I know it must've been hard for you. But missing classes is not okay—you can start today and bring it to me first before presenting it to your classmates. Sounds good?",
+      "nextStepId": "off_5"
     },
     {
       "id": "off_5",

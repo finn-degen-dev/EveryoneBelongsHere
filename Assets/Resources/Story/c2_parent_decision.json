@@ -6,7 +6,7 @@
     {
       "id": "c2_pd_intro",
       "type": "thought",
-      "text": "I call Yūma's parents from the office. ",
+      "text": "I call Yūma's parents from the office.",
       "stopAmbience": true,
       "effects": [
         {
@@ -18,14 +18,41 @@
     {
       "id": "c2_pd_intro_thought_1",
       "type": "thought",
-      "text": "puh...I realize they had no idea he was skipping class."
+      "text": "Phew... I realize they had no idea he was skipping class."
     },
     {
-      "id": "c2_pd_choice",
+      "id": "c2_pd_mother_ask",
       "type": "dialogue",
       "speaker": "Yūma's Mother",
       "portraitId": "yuma_mother_worried",
       "text": "すみません... すこしだけ、中国語... (\"I'm sorry... only a little Chinese...\") Did Yūma cause trouble in class?",
+      "sfx": "react_sigh"
+    },
+    {
+      "id": "c2_pd_choice_edit_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "No, no, not at all."
+    },
+    {
+      "id": "c2_pd_choice_edit_1_edit_1_e_1",
+      "type": "thought",
+      "text": "I try to speak as clearly as possible."
+    },
+    {
+      "id": "c2_pd_choice_edit_1_edit_1_e_2",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "He wasn't coming to history class the last few days. I just want to know if anything's wrong."
+    },
+    {
+      "id": "c2_pd_choice",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "How should I handle this?",
       "choices": [
         {
           "text": "Ask the parents to talk to Yūma at home.",
@@ -71,27 +98,7 @@
           ],
           "nextStepId": "c2_pd_res_b"
         }
-      ],
-      "sfx": "react_sigh"
-    },
-    {
-      "id": "c2_pd_choice_edit_1_edit_1",
-      "type": "dialogue",
-      "speaker": "Teacher",
-      "portraitId": "teacher",
-      "text": "No, no, not at all. "
-    },
-    {
-      "id": "c2_pd_choice_edit_1_edit_1_e_1",
-      "type": "thought",
-      "text": "I try to speak as clear as possible."
-    },
-    {
-      "id": "c2_pd_choice_edit_1_edit_1_e_2",
-      "type": "dialogue",
-      "speaker": "Teacher",
-      "portraitId": "teacher",
-      "text": "He wasn't coming to history class the last few days. I just wanna know if anything's wrong."
+      ]
     },
     {
       "id": "c2_pd_res_a",

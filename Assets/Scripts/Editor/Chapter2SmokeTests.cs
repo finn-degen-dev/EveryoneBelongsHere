@@ -58,16 +58,19 @@ namespace EveryoneBelongsHere.Editor
             freeRoam.SetFreeRoamActive(false);
             keyboard.Interact(); // odk_call -> c2_parent_decision
             AdvanceLines(runner, 1); // odk_call -> c2_pd_intro
-            AdvanceLines(runner, 1); // c2_pd_intro -> c2_pd_choice
+            AdvanceLines(runner, 6); // c2_pd_intro..c2_pd_choice_edit_1_edit_1_e_2 -> c2_pd_choice
             runner.Advance(); // finish typing c2_pd_choice
             runner.SelectChoice(1); // Option B: talk to Yuma yourself -> c2_pd_res_b
             AdvanceLines(runner, 1); // -> c2_office_yuma (off_intro)
-            AdvanceLines(runner, 5); // off_intro, off_b_1, off_b_2, off_3, off_4 -> off_5
+            AdvanceLines(runner, 6); // off_intro, off_b_1, off_b_2, off_3, off_3_edit_1, off_3_edit_1_edit_1 -> off_4
+            runner.Advance(); // finish typing off_4
+            runner.SelectChoice(0); // Reassure him -> off_4_opt1
+            AdvanceLines(runner, 2); // off_4_opt1, off_4_opt1b -> off_5
             AdvanceLines(runner, 1); // off_5 -> off_end_card
 
             if (runner.CurrentStep?.id != "off_end_card")
                 throw new Exception($"Expected off_end_card, got {runner.CurrentStep?.id}");
-            if (!state.GetFlag("parentOptionB") || state.yumaTrust != 4)
+            if (!state.GetFlag("parentOptionB") || state.yumaTrust != 5)
                 throw new Exception($"Unexpected state after Stage 3: parentOptionB={state.GetFlag("parentOptionB")}, trust={state.yumaTrust}");
 
             Debug.Log("[SmokeTest] story.smoke_chapter2 PASSED");

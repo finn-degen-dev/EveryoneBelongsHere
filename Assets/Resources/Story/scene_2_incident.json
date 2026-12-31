@@ -133,13 +133,13 @@
     {
       "id": "s2_resp_immediate_thought_1",
       "type": "thought",
-      "text": "<b>Zixuan </b>nudges <b>Shihan</b>, but <b>Shihan </b>didn't stand up.",
+      "text": "<b>Zixin</b> nudges <b>Haoran</b>, but <b>Haoran</b> doesn't stand up.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_class",
       "type": "thought",
-      "text": "Several students look down, thinking it over. "
+      "text": "Several students look down, thinking it over."
     },
     {
       "id": "s2_resp_class_thought_1",
@@ -149,7 +149,7 @@
     {
       "id": "s2_resp_class_thought_1_thou_1",
       "type": "thought",
-      "text": "But shortly after, he looks up, giving me a quite awkward smile.",
+      "text": "But shortly after, he looks up, giving me an awkward smile.",
       "nextSequence": "scene_3_after_class"
     },
     {

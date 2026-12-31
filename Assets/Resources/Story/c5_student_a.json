@@ -8,11 +8,12 @@
       "condition": "posterSharedBelonging",
       "speaker": "Li Zixin",
       "portraitId": "student_a",
-      "text": "At first, I was honestly too scared to speak up. "
+      "text": "At first, I was honestly too scared to speak up."
     },
     {
       "id": "c5_sa_1_edit_1",
       "type": "dialogue",
+      "condition": "posterSharedBelonging",
       "speaker": "Li Zixin",
       "portraitId": "student_a",
       "text": "Those red threads made me realize you don't need some big speech, just taking one small step can bring everyone together."
@@ -20,7 +21,8 @@
     {
       "id": "c5_sa_1_edit_1_thought_1",
       "type": "thought",
-      "text": "Zixin's finger hovering over those red threads on the poster."
+      "condition": "posterSharedBelonging",
+      "text": "Zixin's finger hovers over the red threads on the poster."
     },
     {
       "id": "c5_sa_other",
@@ -33,7 +35,8 @@
     {
       "id": "c5_sa_other_thought_1",
       "type": "thought",
-      "text": "And then she smiled, to you, like a promise."
+      "condition": "!posterSharedBelonging",
+      "text": "She smiles at me, almost like a promise."
     },
     {
       "id": "c5_sa_end",

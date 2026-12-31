@@ -49,7 +49,7 @@ namespace EveryoneBelongsHere.Editor
             runner.SelectChoice(1); // Address class
             if (!StoryState.Instance.GetFlag("firstIncidentAddressed"))
                 throw new Exception("Expected firstIncidentAddressed flag after Scene 2 choice 1.");
-            AdvanceDialogueOrThought(runner, 1); // s2_resp_class -> scene_3_after_class
+            AdvanceDialogueOrThought(runner, 3); // s2_resp_class, s2_resp_class_thought_1, s2_resp_class_thought_1_thou_1 -> scene_3_after_class
 
             // Scene 3: s3_intro -> s3_roam (free_roam)
             AdvanceDialogueOrThought(runner, 1);
