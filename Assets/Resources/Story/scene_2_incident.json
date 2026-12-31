@@ -22,7 +22,7 @@
     {
       "id": "s2_1b",
       "type": "thought",
-      "text": "As I write the 70th anniversary prompt on the board, hushed voices ripple from the desks."
+      "text": "When I was writing the instruction for the posters down, I heard the students chattering under their breath..."
     },
     {
       "id": "s2_2",
@@ -128,13 +128,13 @@
     {
       "id": "s2_resp_immediate",
       "type": "thought",
-      "text": "No one stands, though the silence is sharp. Yūma glances up briefly before looking back down at his desk.",
+      "text": "No one stands... Yūma looks up for a short bit before looking back down at his desk.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_class",
       "type": "thought",
-      "text": "Several students look down, thinking it over. Yūma isn't singled out, though the tension in the room lingers.",
+      "text": "Several students look down, thinking it over. Yuma looks down at his desk, I couldn't exactly tell what he's thinking.",
       "nextSequence": "scene_3_after_class"
     },
     {
