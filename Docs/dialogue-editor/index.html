@@ -611,7 +611,8 @@
     <div class="modal">
       <h2>Connect to GitHub</h2>
       <p style="margin:0; color:var(--dim); line-height:1.45;">
-        Enter a fine-grained GitHub Personal Access Token with <strong>Contents</strong> and <strong>Pull requests</strong> read/write access on this repository.
+        <strong>Collaborators:</strong> Use a <strong>Classic</strong> GitHub token (<code>Tokens (classic)</code>) with only <strong><code>public_repo</code></strong> checked &mdash; GitHub&rsquo;s fine-grained tokens don&rsquo;t list another user&rsquo;s personal repo.<br />
+        <strong>Repo owner:</strong> Either Classic <code>public_repo</code> or a fine-grained token with <strong>Contents</strong> + <strong>Pull requests</strong> (read/write).<br />
         Your token is saved <strong>only in this browser</strong> (<code>localStorage</code>).
       </p>
       <div class="connect-grid">
@@ -629,7 +630,7 @@
         </label>
         <label class="field full">
           GitHub Token (PAT)
-          <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off" />
+          <input type="password" id="cfgToken" placeholder="ghp_... (or github_pat_...)" autocomplete="off" />
         </label>
       </div>
       <div id="connectError" class="banner warn hidden" style="margin:0;"></div>

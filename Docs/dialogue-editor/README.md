@@ -7,15 +7,13 @@ A zero-backend browser editor for `Assets/Resources/Story/*.json` so writers and
 - Deployed automatically from `Docs/dialogue-editor/` via `.github/workflows/deploy-dialogue-editor.yml`.
 - Also works offline by opening `Docs/dialogue-editor/index.html` directly in any browser (all 6 portrait thumbnails are bundled inside `portraits.js`).
 
-## Collaborator Setup (5 minutes, one time)
+## Collaborator Setup (2 minutes, one time)
 1. Invite your writer/artist as a collaborator on `finn-degen-dev/EveryoneBelongsHere` (GitHub → **Settings → Collaborators**).
-2. Each collaborator creates a fine-grained Personal Access Token:
-   - GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
-   - **Repository access:** Only select repositories → `EveryoneBelongsHere`
-   - **Repository permissions:**
-     - **Contents:** Read and write
-     - **Pull requests:** Read and write
-3. Open the Dialogue Editor, click **GitHub Settings**, paste the token, and click **Connect & Load Files**.
+2. Each collaborator creates a **Classic** Personal Access Token *(GitHub's fine-grained tokens only list repos you personally own, not another user's repo)*:
+   - GitHub → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**
+   - Give it a name (e.g., `Dialogue Editor`) and an expiration date.
+   - Under **Scopes**, check **only `public_repo`** (gives read/write access to public repos where they're a collaborator, without touching private repos).
+3. Open `https://finn-degen-dev.github.io/EveryoneBelongsHere/`, click **GitHub Settings**, paste the `ghp_...` token, and click **Connect & Load Files**.
    - The token is stored **only in their browser** (`localStorage`).
 
 ## Editing Workflow
