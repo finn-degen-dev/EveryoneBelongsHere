@@ -1,0 +1,4 @@
+- [ ] 9. we need better introductary sfx (wait for artist)
+- [ ] 11. implement expressions for characters lata (wait for artist)
+- [x] 12. background sfx less volume and way way less volume when in classroom...
+- [x] 13. add translations for stuff like 日本人
