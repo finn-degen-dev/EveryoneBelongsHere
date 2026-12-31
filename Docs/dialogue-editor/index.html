@@ -1137,7 +1137,8 @@
       }
 
       function buildBranchMap(steps) {
-        // Map targetStepId -> [{ fromIdx, fromId, choiceIdx, choiceText, color }]
+        // incoming: direct choice target -> [ref...]
+        // branchChain: EVERY step inside a choice branch -> { fromIdx, fromId, choiceIdx, choiceText, color, isDirect }
         const incoming = {};
         const stepIdToIdx = {};
         steps.forEach((s, i) => { if (s.id) stepIdToIdx[s.id] = i; });
@@ -1156,7 +1157,42 @@
             });
           });
         });
-        return { incoming, stepIdToIdx };
+
+        const branchChain = {};
+        Object.entries(incoming).forEach(([targetId, refs]) => {
+          const owner = refs[0];
+          const startIdx = stepIdToIdx[targetId];
+          if (startIdx === undefined) return;
+          for (let k = startIdx; k < steps.length; k++) {
+            const st = steps[k];
+            const stType = (st.type || "dialogue").toLowerCase();
+            if (k > startIdx && incoming[st.id]) break;
+            if (branchChain[st.id] && !branchChain[st.id].isDirect) break;
+            if (k === startIdx) {
+              branchChain[st.id] = { ...owner, isDirect: true };
+            } else if (!branchChain[st.id]) {
+              branchChain[st.id] = { ...owner, isDirect: false };
+            }
+            if (st.nextSequence || st.nextStepId || (Array.isArray(st.choices) && st.choices.length > 0) || stType === "free_roam" || stType === "puzzle") {
+              break;
+            }
+          }
+        });
+        return { incoming, stepIdToIdx, branchChain };
+      }
+
+      function insertStepAfter(steps, idx, newStep) {
+        const ref = steps[idx];
+        // Move branch exit link forward so the game plays the new line before exiting/rejoining!
+        if (ref.nextSequence) {
+          newStep.nextSequence = ref.nextSequence;
+          delete ref.nextSequence;
+        }
+        if (ref.nextStepId) {
+          newStep.nextStepId = ref.nextStepId;
+          delete ref.nextStepId;
+        }
+        steps.splice(idx + 1, 0, newStep);
       }
 
       function uniqueStepId(steps, base) {
@@ -1246,7 +1282,7 @@
       function renderFlowMap(data) {
         const root = el("contentRoot");
         const steps = data.steps;
-        const { incoming, stepIdToIdx } = buildBranchMap(steps);
+        const { incoming, stepIdToIdx, branchChain } = buildBranchMap(steps);
 
         let html = `<div class="flow-wrap">
           <div class="flow-legend">
@@ -1261,9 +1297,9 @@
 
         steps.forEach((step, idx) => {
           const type = (step.type || "dialogue").toLowerCase();
-          const inc = incoming[step.id] || [];
-          const isBranch = inc.length > 0;
-          const borderStyle = isBranch ? `style="border-left-color:${inc[0].color};"` : "";
+          const bInfo = branchChain[step.id];
+          const isBranch = Boolean(bInfo);
+          const borderStyle = isBranch ? `style="border-left-color:${bInfo.color};"` : "";
           const thumb = type === "dialogue" && step.portraitId && PORTRAITS[step.portraitId]
             ? `<img src="${PORTRAITS[step.portraitId]}" alt="" />`
             : `<span>${escapeHtml(type === "thought" ? "💭" : type.replace("_", " "))}</span>`;
@@ -1351,10 +1387,14 @@
               if (!incoming[nextStep.id]) {
                 const b = nodeRect(idx + 1);
                 if (b) {
+                  const curBranch = branchChain[step.id];
+                  const nextBranch = branchChain[nextStep.id];
+                  const sameBranch = curBranch && nextBranch && curBranch.fromId === nextBranch.fromId && curBranch.choiceIdx === nextBranch.choiceIdx;
                   const sx = a.x + 28;
                   const sy = a.b;
                   const ey = b.y;
-                  paths.push(`<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${ey}" stroke="rgba(74,67,59,0.35)" stroke-width="2" />`);
+                  const stroke = sameBranch ? curBranch.color : "rgba(74,67,59,0.35)";
+                  paths.push(`<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${ey}" stroke="${stroke}" stroke-width="${sameBranch ? 2.5 : 2}" />`);
                 }
               }
             }
@@ -1366,7 +1406,7 @@
       function renderSequenceFile(data, query) {
         const root = el("contentRoot");
         const steps = data.steps;
-        const { incoming, stepIdToIdx } = buildBranchMap(steps);
+        const { incoming, stepIdToIdx, branchChain } = buildBranchMap(steps);
         let html = `<div class="steps-wrap">`;
         let shown = 0;
 
@@ -1379,14 +1419,20 @@
           shown++;
 
           const inc = incoming[step.id] || [];
-          const isBranch = inc.length > 0;
-          const borderStyle = isBranch ? `style="border-left-color:${inc[0].color};"` : "";
+          const bInfo = branchChain[step.id];
+          const isBranch = Boolean(bInfo);
+          const borderStyle = isBranch ? `style="border-left-color:${bInfo.color};"` : "";
 
           const logicBadges = [];
-          inc.forEach((ref) => {
-            const shortChoice = ref.choiceText.length > 26 ? ref.choiceText.slice(0, 26) + "…" : ref.choiceText;
-            logicBadges.push(`<button type="button" class="badge jump" style="background:${ref.color};" data-jump="${escapeHtml(ref.fromId)}" title="Jump to choice #${ref.fromIdx + 1}">↳ From #${ref.fromIdx + 1}: "${escapeHtml(shortChoice)}"</button>`);
-          });
+          if (inc.length > 0) {
+            inc.forEach((ref) => {
+              const shortChoice = ref.choiceText.length > 26 ? ref.choiceText.slice(0, 26) + "…" : ref.choiceText;
+              logicBadges.push(`<button type="button" class="badge jump" style="background:${ref.color};" data-jump="${escapeHtml(ref.fromId)}" title="Jump to choice #${ref.fromIdx + 1}">↳ From #${ref.fromIdx + 1}: "${escapeHtml(shortChoice)}"</button>`);
+            });
+          } else if (bInfo) {
+            const shortChoice = bInfo.choiceText.length > 24 ? bInfo.choiceText.slice(0, 24) + "…" : bInfo.choiceText;
+            logicBadges.push(`<button type="button" class="badge jump" style="background:${bInfo.color}; opacity:0.88;" data-jump="${escapeHtml(bInfo.fromId)}" title="Same branch as choice #${bInfo.fromIdx + 1}">↳ Branch #${bInfo.choiceIdx + 1}: "${escapeHtml(shortChoice)}"</button>`);
+          }
           if (step.condition) logicBadges.push(`<span class="badge logic">if: ${escapeHtml(step.condition)}</span>`);
           if (step.effects && step.effects.length) logicBadges.push(`<span class="badge logic">${step.effects.length} effect(s)</span>`);
           if (step.nextSequence) logicBadges.push(`<span class="badge logic">→ seq: ${escapeHtml(step.nextSequence)}</span>`);
@@ -1398,8 +1444,10 @@
           if (step.bgImage) logicBadges.push(`<span class="badge">bg: ${escapeHtml(step.bgImage)}</span>`);
           if (step.room) logicBadges.push(`<span class="badge">room: ${escapeHtml(step.room)}</span>`);
 
-          const hasLogic = Boolean((step.effects && step.effects.length) || (step.choices && step.choices.length) || step.nextSequence || step.nextStepId || step.condition);
-          const canDelete = (type === "dialogue" || type === "thought") && !hasLogic && !isBranch;
+          const isBranchContinuation = Boolean(bInfo && !bInfo.isDirect);
+          const hasHardLogic = Boolean((step.effects && step.effects.length) || (step.choices && step.choices.length) || step.condition);
+          const hasExit = Boolean(step.nextSequence || step.nextStepId);
+          const canDelete = (type === "dialogue" || type === "thought") && !hasHardLogic && inc.length === 0 && (!hasExit || isBranchContinuation);
           const canToggleType = (type === "dialogue" || type === "thought") && !(step.choices && step.choices.length);
           const hasText = type !== "free_roam" && type !== "puzzle";
 
@@ -1632,7 +1680,7 @@
             const idx = Number(btn.dataset.insertDialogue);
             const ref = steps[idx];
             const newId = uniqueStepId(steps, `${ref.id || "line"}_edit`);
-            steps.splice(idx + 1, 0, {
+            insertStepAfter(steps, idx, {
               id: newId,
               type: "dialogue",
               speaker: ref.speaker || "Teacher",
@@ -1650,7 +1698,7 @@
             const idx = Number(btn.dataset.insertThought);
             const ref = steps[idx];
             const newId = uniqueStepId(steps, `${ref.id || "line"}_thought`);
-            steps.splice(idx + 1, 0, {
+            insertStepAfter(steps, idx, {
               id: newId,
               type: "thought",
               text: ""
@@ -1664,7 +1712,14 @@
         root.querySelectorAll("[data-delete-step]").forEach((btn) => {
           btn.onclick = () => {
             const idx = Number(btn.dataset.deleteStep);
-            if (!confirm(`Delete step "${steps[idx].id}"?`)) return;
+            const cur = steps[idx];
+            if (!confirm(`Delete step "${cur.id}"?`)) return;
+            // If this continuation line held the branch's exit link, hand it back to the previous line in the branch
+            if (idx > 0 && (cur.nextSequence || cur.nextStepId)) {
+              const prev = steps[idx - 1];
+              if (cur.nextSequence && !prev.nextSequence) prev.nextSequence = cur.nextSequence;
+              if (cur.nextStepId && !prev.nextStepId) prev.nextStepId = cur.nextStepId;
+            }
             steps.splice(idx, 1);
             markDirty();
             renderWorkspace();
