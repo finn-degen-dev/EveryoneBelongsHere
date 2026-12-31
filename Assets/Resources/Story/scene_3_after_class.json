@@ -1,17 +1,18 @@
 {
   "id": "scene_3_after_class",
   "sceneId": "scene_3_after_class",
+  "roomId": "classroom",
   "steps": [
     {
       "id": "s3_intro",
       "type": "thought",
-      "text": "Class ends. Before the next period, I can check on Yūma to see how he is settling in, or speak to the student who whispered 「日本鬼子」.",
+      "text": "Class ends. Check on <b>Yūma</b> or speak to the <b>student who whispered 「日本鬼子」 (\"Japanese devil\")</b> before next period.",
       "sfx": "bell"
     },
     {
       "id": "s3_roam",
       "type": "free_roam",
-      "text": "Click on Yūma or a classmate to talk, or click the door when you're ready to move on."
+      "text": "Click on <b>Yūma</b> or a classmate to talk, or click the <b>door</b> when you're ready to move on."
     }
   ]
 }

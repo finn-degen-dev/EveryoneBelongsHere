@@ -9,7 +9,10 @@
       "condition": "!parentsContacted",
       "text": "I tap a few keys to pull up the class contact sheet and dial Yūma's home number.",
       "effects": [
-        { "flag": "teacherSittingInOffice", "flagValue": true }
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": true
+        }
       ],
       "nextSequence": "c2_parent_decision"
     },
@@ -17,7 +20,7 @@
       "id": "odk_after",
       "type": "thought",
       "condition": "parentsContacted",
-      "text": "My tea has gone lukewarm beside the laptop, the red-ink gradebook, and the 70th-anniversary exhibition schedule."
+      "text": "My tea has gone lukewarm beside the laptop, gradebook, and 70th anniversary exhibition schedule."
     },
     {
       "id": "odk_end",

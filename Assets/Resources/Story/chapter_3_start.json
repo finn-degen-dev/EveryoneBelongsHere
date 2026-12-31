@@ -6,13 +6,22 @@
     {
       "id": "c3_intro_intertitle",
       "type": "intertitle",
-      "text": "Week 3 — The Office Table\nBridging the Language",
+      "text": "Week 3: The Office Table\nBridging the Language",
       "sfx": "bell",
       "ambience": "classroom_ambience",
       "effects": [
-        { "flag": "teacherSittingInOffice", "flagValue": true },
-        { "flag": "officeYumaPresent", "flagValue": true },
-        { "flag": "officeYumaWalkIn", "flagValue": false }
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": true
+        },
+        {
+          "flag": "officeYumaPresent",
+          "flagValue": true
+        },
+        {
+          "flag": "officeYumaWalkIn",
+          "flagValue": false
+        }
       ]
     },
     {
@@ -20,7 +29,7 @@
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "I brought the 1980 People's Daily clipping and the reunion photo my mom kept—beside the Chinese print, she wrote small notes in Japanese."
+      "text": "I brought the 1980 clipping and reunion photo my mom kept. She wrote small Japanese notes beside the print."
     },
     {
       "id": "c3_lesson_intro",
@@ -37,25 +46,34 @@
     {
       "id": "c4_intertitle",
       "type": "intertitle",
-      "text": "Week 4 — Making Room Together\nClass 7-2, Group 3",
+      "text": "Week 4: Making Room Together\nClass 7-2, Group 3",
       "room": "classroom",
       "sfx": "bell",
       "ambience": "classroom_ambience",
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": false },
-        { "flag": "officeYumaPresent", "flagValue": false },
-        { "flag": "teacherSittingInOffice", "flagValue": false }
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        },
+        {
+          "flag": "officeYumaPresent",
+          "flagValue": false
+        },
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": false
+        }
       ]
     },
     {
       "id": "c4_return_thought",
       "type": "thought",
-      "text": "Yūma walks back into Class 7-2 with the clippings tucked under his arm. At Group 3's desk, Student B's grandfather's 1940 Shanxi diary already lies across the poster paper."
+      "text": "Yūma walks back with the clippings under his arm. At Group 3's desk, Chen Haoran's 1940 diary already lies on the paper."
     },
     {
       "id": "c4_student_b_line",
       "type": "dialogue",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
       "text": "My grandfather was twelve in August 1940. I just don't want anyone covering up what happened to our village."
     },
@@ -75,24 +93,24 @@
       "id": "c3_react_shared_1",
       "type": "thought",
       "condition": "posterSharedBelonging",
-      "text": "Yūma's pencil name darkens into steady ink beside Student B, Li Zixin, and Student C. Three red threads stretch across the poster—connecting August 1940 and July 1980."
+      "text": "Yūma's pencil name darkens into steady ink beside Group 3. Three red threads link August 1940 and July 1980."
     },
     {
       "id": "c3_react_shield_1",
       "type": "thought",
       "condition": "posterTeacherCarried",
-      "text": "The exhibition board is accurate and respected. Yet when Group 3 steps forward to sign, I hold the marker myself—and Yūma stays quietly beside my podium."
+      "text": "The poster is accurate and respected. Yet I hold the marker myself, and Yūma stays quietly beside my podium."
     },
     {
       "id": "c3_react_imbalanced_1",
       "type": "thought",
       "condition": "posterImbalanced",
-      "text": "The board goes up before everyone's story finds room beside one another. Quiet tension still lingers around Group 3's desk."
+      "text": "The board goes up before every story finds room beside the others. Quiet tension still lingers at Group 3's desk."
     },
     {
       "id": "c3_to_exhibition",
       "type": "intertitle",
-      "text": "September 3, 2015\nExhibition Day",
+      "text": "September 29, 2015\nExhibition Day",
       "nextSequence": "chapter_5_exhibition"
     }
   ]

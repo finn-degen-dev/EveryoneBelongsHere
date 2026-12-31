@@ -37,14 +37,14 @@ namespace EveryoneBelongsHere.Editor
             if (runner.CurrentStep?.id != "s1_1")
                 throw new Exception($"Expected s1_1, got {runner.CurrentStep?.id}");
 
-            // Scene 1: s1_1, s1_2, s1_3 -> scene_2_incident
-            AdvanceDialogueOrThought(runner, 3);
+            // Scene 1: s1_1, s1_2, s1_3, s1_4 -> scene_2_incident
+            AdvanceDialogueOrThought(runner, 4);
 
             if (runner.CurrentStep?.id != "s2_1")
                 throw new Exception($"Expected s2_1, got {runner.CurrentStep?.id}");
 
-            // Scene 2: s2_1..s2_6 -> s2_7 (choice 1: Address class) -> s2_resp_class -> scene_3_after_class
-            AdvanceDialogueOrThought(runner, 6);
+            // Scene 2: s2_1, s2_1b, s2_2..s2_6 -> s2_7 (choice 1: Address class) -> s2_resp_class -> scene_3_after_class
+            AdvanceDialogueOrThought(runner, 7);
             runner.Advance(); // finish typing s2_7
             runner.SelectChoice(1); // Address class
             if (!StoryState.Instance.GetFlag("firstIncidentAddressed"))

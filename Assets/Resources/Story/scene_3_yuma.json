@@ -21,7 +21,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "And your group for the exhibition—let me know if anything feels uncomfortable."
+      "text": "And your group for the exhibition: let me know if anything feels uncomfortable."
     },
     {
       "id": "y4",
@@ -30,13 +30,19 @@
       "portraitId": "yuma",
       "text": "...Okay. Thank you, Teacher.",
       "effects": [
-        { "stat": "yumaTrust", "delta": 1, "flag": "spokeToYumaAfterClass", "flagValue": true }
-      ]
+        {
+          "stat": "yumaTrust",
+          "delta": 1,
+          "flag": "spokeToYumaAfterClass",
+          "flagValue": true
+        }
+      ],
+      "sfx": "react_sigh"
     },
     {
       "id": "y5",
       "type": "thought",
-      "text": "He shoulders his bag and leaves. I hope his group includes him—but the whispers haven't stopped.",
+      "text": "He shoulders his bag and leaves. I hope his group includes him, but the whispers haven't stopped.",
       "sfx": "footsteps",
       "stopAmbience": true
     },
@@ -46,7 +52,7 @@
       "text": "THAT SAME CLASSROOM",
       "subtitle": "同一间教室",
       "speaker": "Some histories are remembered. Some voices are never heard.",
-      "chapter": "Stage 3 — Empty Seat",
+      "chapter": "The Empty Seat",
       "nextSequence": "chapter_2_start"
     }
   ]

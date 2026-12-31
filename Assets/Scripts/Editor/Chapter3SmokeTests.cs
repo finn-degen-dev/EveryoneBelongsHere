@@ -60,7 +60,7 @@ namespace EveryoneBelongsHere.Editor
             if (!runner.IsPuzzleChoiceActive)
                 throw new Exception("Expected StorySequenceUI hesitation choice to open when Yūma's cards start folded.");
 
-            runner.SelectPuzzleChoice(0); // "Take your time, Yūma — show me when you're ready."
+            runner.SelectPuzzleChoice(0); // "Take your time, Yūma. Show me when you're ready."
             if (puzzle.AreCardsFolded)
                 throw new Exception("Expected Yūma's cards to unfold after choosing reassurance.");
             runner.DismissPuzzleDialogue();
@@ -212,7 +212,7 @@ namespace EveryoneBelongsHere.Editor
 
             // Enter Teachers' Office via free-roam sequence
             runner.PlaySequence("office_enter_free_roam");
-            AdvanceLines(runner, 1); // -> free_roam
+            AdvanceLines(runner, 2); // ofr_1, ofr_2 -> free_roam
             if (rooms.CurrentRoom != "office" || !rooms.IsOfficeActive)
                 throw new Exception($"Expected office active, got room={rooms.CurrentRoom}");
 

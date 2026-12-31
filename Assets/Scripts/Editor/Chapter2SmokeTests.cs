@@ -51,7 +51,7 @@ namespace EveryoneBelongsHere.Editor
             door.Interact();
             runner.Advance(); // finish typing c2_door_prompt
             runner.SelectChoice(0); // Walk to the Teachers' Office -> office_enter_free_roam
-            AdvanceLines(runner, 1); // ofr_1 -> free_roam in office
+            AdvanceLines(runner, 2); // ofr_1, ofr_2 -> free_roam in office
 
             var officeHotspots = UnityEngine.Object.FindObjectsByType<ClassroomHotspot>(FindObjectsSortMode.None);
             var keyboard = FindHotspot(officeHotspots, "office_keyboard");

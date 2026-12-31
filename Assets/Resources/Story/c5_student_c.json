@@ -6,15 +6,16 @@
       "id": "c5_sc_1",
       "type": "dialogue",
       "condition": "posterSharedBelonging",
-      "speaker": "Student C",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
-      "text": "The snow pear sticker next to the 1980 clipping is everyone's favorite detail. I didn't realize Japanese and Chinese share so many characters until Yūma showed us."
+      "text": "Everyone loves the snow pear sticker. I never knew Japanese and Chinese shared so many characters until Yūma showed us.",
+      "sfx": "react_ha"
     },
     {
       "id": "c5_sc_other",
       "type": "dialogue",
       "condition": "!posterSharedBelonging",
-      "speaker": "Student C",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
       "text": "At least Class 7-2 finished the poster on time for the exhibition."
     },

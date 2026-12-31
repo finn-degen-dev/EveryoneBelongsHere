@@ -6,10 +6,18 @@
     {
       "id": "ofr_1",
       "type": "thought",
-      "text": "The teachers' office is quiet between periods. My laptop sits on the front desk in the left row—I can use the keyboard to look up Yūma's parents' number, or click the door to head back to Class 7-2.",
+      "text": "The teachers' office is quiet between periods. My laptop sits on the <b>bottom-left desk</b>.",
       "effects": [
-        { "flag": "teacherSittingInOffice", "flagValue": false }
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": false
+        }
       ]
+    },
+    {
+      "id": "ofr_2",
+      "type": "thought",
+      "text": "Use the <b>keyboard</b> on that desk to call Yūma's parents, or click the <b>door</b> to return to Class 7-2."
     },
     {
       "id": "ofr_roam",

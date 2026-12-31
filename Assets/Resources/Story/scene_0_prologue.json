@@ -1,20 +1,38 @@
 {
   "id": "scene_0_prologue",
   "sceneId": "scene_0_prologue",
+  "roomId": "classroom",
   "steps": [
     {
       "id": "p0_1",
       "type": "intertitle",
-      "text": "September 3, 2015.",
+      "text": "September 1, 2015.",
       "bgImage": "intro_1",
       "sfx": "bell",
-      "ambience": "corridor_ambience",
+      "ambience": "early_autumn_morning",
+      "ambienceFade": 0.6,
+      "ambienceVolume": 0.38,
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": true },
-        { "flag": "yumaNameOnBoard", "flagValue": false },
-        { "flag": "yumaStandingAtFront", "flagValue": false },
-        { "flag": "yumaWalkingToSeat", "flagValue": false },
-        { "flag": "teacherSittingInOffice", "flagValue": false }
+        {
+          "flag": "yumaAbsent",
+          "flagValue": true
+        },
+        {
+          "flag": "yumaNameOnBoard",
+          "flagValue": false
+        },
+        {
+          "flag": "yumaStandingAtFront",
+          "flagValue": false
+        },
+        {
+          "flag": "yumaWalkingToSeat",
+          "flagValue": false
+        },
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": false
+        }
       ]
     },
     {
@@ -22,19 +40,24 @@
       "type": "intertitle",
       "text": "Seventy years since the victory in the Chinese People's War of Resistance Against Japanese Aggression.",
       "bgImage": "intro_2",
-      "sfx": "intro_war_rumble"
+      "ambience": "war",
+      "ambienceFade": 0.45,
+      "ambienceVolume": 0.14
     },
     {
       "id": "p0_3",
       "type": "intertitle",
       "text": "Across China, schools are preparing commemorative exhibitions to remember the war and those who suffered.",
       "bgImage": "intro_3",
-      "sfx": "intro_paper_prep"
+      "sfx": "intro_paper_prep",
+      "ambience": "classroom_ambience",
+      "ambienceFade": 0.8,
+      "ambienceVolume": 0.28
     },
     {
       "id": "p0_4",
       "type": "intertitle",
-      "text": "Today, a transfer student—Hayashi Yūma—is joining Class 7-2.",
+      "text": "Today, a transfer student named Fujiwara Yūma is joining Class 7-2.",
       "bgImage": "intro_4",
       "sfx": "intro_door_open"
     },
@@ -44,6 +67,8 @@
       "speaker": "Li Zixin",
       "portraitId": "student_a",
       "ambience": "classroom_ambience",
+      "ambienceFade": 1.0,
+      "ambienceVolume": 0.10,
       "text": "Teacher! Are we really doing a school-wide historical exhibition for the 70th anniversary?"
     },
     {
@@ -62,7 +87,7 @@
     {
       "id": "p0_8",
       "type": "thought",
-      "text": "Our new 7th-grade transfer student, Hayashi Yūma, has arrived.",
+      "text": "Our new 7th-grade transfer student, Fujiwara Yūma, has arrived.",
       "nextSequence": "scene_1_transfer"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "id": "board_week2_draft",
   "mode": "week2_draft",
-  "title": "Week 2 — Group 3's Draft Board",
-  "subtitle": "Click Student B's cards to read his grandfather's 1940 diary, then decide how to save space for Yūma.",
+  "title": "Week 2: Group 3's Draft Board",
+  "subtitle": "Click Chen Haoran's cards to read his grandfather's 1940 diary, then decide how to save space for Yūma.",
   "tableTintR": 0.95,
   "tableTintG": 0.96,
   "tableTintB": 1.0,
@@ -10,21 +10,31 @@
   "posterMaxX": 358,
   "posterMinY": -188,
   "posterMaxY": 353,
-  "memoryEchoIfTense": "Because you stayed quiet in Week 1, Student B taped his grandfather's diary dead-center with almost no open room.",
+  "memoryEchoIfTense": "Because you stayed quiet in Week 1, Chen Haoran taped his grandfather's diary dead-center with almost no open room.",
   "memoryEchoIfSafe": "Even after Week 1's conversation, Group 3 started the draft without Yūma while he was away.",
-  "openingSpeaker": "Student B",
-  "openingLine": "Our group already started the poster. My grandfather lived through August 1940 in Shanxi—that has to stay right in the middle.",
-  "nudgeReactionSpeaker": "Student B",
-  "nudgeReactionLine": "Don't shrink my grandfather's part—seventy years passed, nobody should cover it up.",
+  "openingSpeaker": "Chen Haoran",
+  "openingLine": "Our group already started the poster. My grandfather's 1940 Shanxi diary has to stay right in the middle.",
+  "nudgeReactionSpeaker": "Chen Haoran",
+  "nudgeReactionLine": "Don't shrink my grandfather's part. Seventy years passed, nobody should cover it up.",
   "cards": [
     {
       "id": "student_b_title",
       "owner": "student_b",
       "spritePath": "Art/Presentation/student_b_title",
-      "label": "Student B's Title",
+      "label": "Chen Haoran's Title",
       "inspectLines": [
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "I called our poster 'My Grandfather's 1940: That Night in the Mountains.'" },
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "I didn't want a boring textbook title. It's my family's real night." }
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "I called our poster 'My Grandfather's 1940: That Night in the Mountains.'"
+        },
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "I didn't want a boring textbook title. It's my family's real night."
+        }
       ],
       "startX": -180,
       "startY": 215,
@@ -39,10 +49,20 @@
       "id": "student_b_note_1",
       "owner": "student_b",
       "spritePath": "Art/Presentation/student_b_note_1",
-      "label": "Student B's Caption",
+      "label": "Chen Haoran's Caption",
       "inspectLines": [
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "In our textbook, '1940 Shanxi' is only a couple lines long." },
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "For my grandfather, it was night after night hiding in a hillside cave when he was twelve—the same age as us." }
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "In our textbook, '1940 Shanxi' is only a couple lines long."
+        },
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "For my grandfather, it meant hiding in a hillside cave at twelve, the same age as us."
+        }
       ],
       "startX": -160,
       "startY": 48,
@@ -57,10 +77,20 @@
       "id": "student_b_note_2",
       "owner": "student_b",
       "spritePath": "Art/Presentation/student_b_note_2",
-      "label": "Student B's Reflection",
+      "label": "Chen Haoran's Reflection",
       "inspectLines": [
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "Even today, my grandfather's voice gets tight when he talks about August 1940." },
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "That's why I taped his diary right in the middle. Nobody should carelessly cover it up." }
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "Even today, my grandfather's voice gets tight when he talks about August 1940."
+        },
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "That's why I taped his diary right in the middle. Nobody should carelessly cover it up."
+        }
       ],
       "startX": -125,
       "startY": -110,
@@ -77,10 +107,26 @@
       "spritePath": "Art/Presentation/grandpa_diary",
       "label": "Grandpa's 1940 Diary",
       "inspectLines": [
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "This is the actual page my grandfather let me copy. He was twelve when he wrote it." },
-        { "isThought": true, "text": "August 23, 1940 — Taihang Mountains, Shanxi. \"Smoke rose at the edge of the village again. Mother pulled me up toward the old hillside cave.\"" },
-        { "isThought": true, "text": "\"I am twelve years old. I just wait for dawn—for a day when there is no more gunsmoke, and children can sleep safely at home.\"" },
-        { "speaker": "Student B", "portraitId": "student_b", "isThought": false, "text": "Look at that last word he used—'娃们'. That's how people back home say 'children.'" }
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "This is the actual page my grandfather let me copy. He was twelve when he wrote it."
+        },
+        {
+          "isThought": true,
+          "text": "August 23, 1940, Taihang Mountains, Shanxi. \"Smoke rose at the village edge. Mother pulled me toward the hillside cave.\""
+        },
+        {
+          "isThought": true,
+          "text": "\"I am twelve years old. I just wait for dawn, when gunsmoke ends and children can sleep safely at home.\""
+        },
+        {
+          "speaker": "Chen Haoran",
+          "portraitId": "student_b",
+          "isThought": false,
+          "text": "Look at that last word he used: '娃们'. That's how people back home say 'children.'"
+        }
       ],
       "startX": 145,
       "startY": 75,

@@ -5,12 +5,23 @@
     {
       "id": "c2_sb_1",
       "type": "dialogue",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "My grandfather lived through August 1940 in Shanxi, Teacher—he was twelve, just like us. I brought his diary page for our poster. It feels weird having a Japanese classmate right during the anniversary.",
+      "sfx": "react_hmm",
+      "text": "My grandfather lived through August 1940 in Shanxi, Teacher. He was twelve, just like us. I brought his diary page for our poster.",
       "effects": [
-        { "flag": "investigated_student_b", "flagValue": true }
+        {
+          "flag": "investigated_student_b",
+          "flagValue": true
+        }
       ]
+    },
+    {
+      "id": "c2_sb_1b",
+      "type": "dialogue",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "It feels weird having a Japanese classmate right during the anniversary."
     },
     {
       "id": "c2_sb_2",
@@ -22,15 +33,24 @@
         {
           "text": "Acknowledge his family's history while holding the boundary.",
           "effects": [
-            { "stat": "peerUnderstanding", "delta": 1 },
-            { "stat": "teacherCredibility", "delta": 1 }
+            {
+              "stat": "peerUnderstanding",
+              "delta": 1
+            },
+            {
+              "stat": "teacherCredibility",
+              "delta": 1
+            }
           ],
           "nextStepId": "c2_sb_resp1"
         },
         {
           "text": "Keep it brief: \"Just focus on your own work.\"",
           "effects": [
-            { "stat": "classroomSafety", "delta": -1 }
+            {
+              "stat": "classroomSafety",
+              "delta": -1
+            }
           ],
           "nextStepId": "c2_sb_resp2"
         }
@@ -39,7 +59,7 @@
     {
       "id": "c2_sb_resp1",
       "type": "dialogue",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
       "text": "...I guess. I didn't think he'd actually hear it."
     },
@@ -50,7 +70,8 @@
     {
       "id": "c2_sb_resp2",
       "type": "thought",
-      "text": "He shrugs and turns back to his desk."
+      "text": "He shrugs and turns back to his desk.",
+      "sfx": "react_shrug"
     },
     {
       "id": "c2_sb_resp2_end",

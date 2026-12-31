@@ -6,17 +6,18 @@
       "id": "c5_sb_shared",
       "type": "dialogue",
       "condition": "posterSharedBelonging",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "My grandfather looked at the photo of General Nie and Mihoko next to his own 1940 diary. He said, 'Remembering the suffering is so no child ever lives through 1940 again.' I'm glad we left room for Yūma."
+      "text": "My grandfather read his diary beside General Nie and Mihoko. He said we remember so no child lives through 1940 again.",
+      "sfx": "react_hmm"
     },
     {
       "id": "c5_sb_other",
       "type": "dialogue",
       "condition": "!posterSharedBelonging",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "Thanks for letting us keep my grandfather's diary on the board. I still think about what Yūma brought from 1980."
+      "text": "Thanks for keeping my grandfather's diary on the board. I still think about what Yūma brought from 1980."
     },
     {
       "id": "c5_sb_end",

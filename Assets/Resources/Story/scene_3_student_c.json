@@ -5,19 +5,28 @@
     {
       "id": "sc_1",
       "type": "dialogue",
-      "speaker": "Student C (Whisperer)",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
-      "text": "...I didn't think you heard me say 「日本鬼子」, Teacher. Everyone online says stuff like that."
+      "text": "...I didn't think you heard me say 「日本鬼子」 (\"Japanese devil\"), Teacher. Everyone online says stuff like that.",
+      "sfx": "react_sigh"
     },
     {
       "id": "sc_2",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Words carry weight here, especially when someone in this room has to hear them every day. Think about what we're actually remembering this week.",
+      "text": "Words carry weight here, especially when someone has to hear them every day. Think about what we're remembering.",
       "effects": [
-        { "stat": "classroomSafety", "delta": 1 },
-        { "stat": "teacherCredibility", "delta": 1, "flag": "confrontedWhisperer", "flagValue": true }
+        {
+          "stat": "classroomSafety",
+          "delta": 1
+        },
+        {
+          "stat": "teacherCredibility",
+          "delta": 1,
+          "flag": "confrontedWhisperer",
+          "flagValue": true
+        }
       ]
     },
     {

@@ -10,7 +10,7 @@
       "text": "The afternoon bell is about to ring. Move on to next week's history class?",
       "choices": [
         {
-          "text": "Continue to Stage 3",
+          "text": "Move on to next week",
           "nextSequence": "chapter_2_start"
         },
         {

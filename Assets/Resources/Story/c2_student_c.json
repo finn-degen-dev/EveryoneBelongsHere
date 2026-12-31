@@ -6,7 +6,7 @@
       "id": "c2_sc_safe",
       "type": "dialogue",
       "condition": "classroomSafety >= 0",
-      "speaker": "Student C",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
       "text": "Teacher... it wasn't just our class. Someone wrote something on a scrap of paper near the bike racks too.",
       "effects": [
@@ -18,7 +18,7 @@
       "id": "c2_sc_unsafe",
       "type": "dialogue",
       "condition": "classroomSafety < 0",
-      "speaker": "Student C",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
       "text": "I don't know anything, Teacher. Please don't ask me.",
       "effects": [

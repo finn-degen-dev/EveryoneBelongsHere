@@ -19,7 +19,12 @@
         {
           "text": "Warm welcome",
           "effects": [
-            { "stat": "yumaTrust", "delta": 1, "flag": "smoke_warm", "flagValue": true }
+            {
+              "stat": "yumaTrust",
+              "delta": 1,
+              "flag": "smoke_warm",
+              "flagValue": true
+            }
           ],
           "nextStepId": "s3_thought"
         },
@@ -43,7 +48,7 @@
       "text": "THAT SAME CLASSROOM",
       "subtitle": "同一间教室",
       "speaker": "Some histories are remembered. Some voices are never heard.",
-      "chapter": "Chapter 1 — A New Beginning"
+      "chapter": "Chapter 1: A New Beginning"
     }
   ]
 }

@@ -1,49 +1,64 @@
 {
   "id": "scene_2_incident",
   "sceneId": "scene_2_incident",
+  "roomId": "classroom",
   "steps": [
     {
       "id": "s2_1",
       "type": "thought",
-      "text": "The first history lesson begins. As I write the 70th anniversary exhibition prompt on the board, hushed voices ripple from the desks.",
+      "text": "The first history lesson begins.",
       "sfx": "bell",
       "effects": [
-        { "flag": "yumaWalkingToSeat", "flagValue": false },
-        { "flag": "yumaAbsent", "flagValue": false }
+        {
+          "flag": "yumaWalkingToSeat",
+          "flagValue": false
+        },
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        }
       ]
+    },
+    {
+      "id": "s2_1b",
+      "type": "thought",
+      "text": "As I write the 70th anniversary prompt on the board, hushed voices ripple from the desks."
     },
     {
       "id": "s2_2",
       "type": "dialogue",
-      "speaker": "Li Zixin (Student A)",
+      "speaker": "Li Zixin",
       "portraitId": "student_a",
-      "text": "Wait, isn't he Japanese?"
+      "text": "Wait, isn't he Japanese?",
+      "sfx": "react_huh"
     },
     {
       "id": "s2_3",
       "type": "dialogue",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "Seriously?"
+      "text": "Seriously?",
+      "sfx": "react_hmm"
     },
     {
       "id": "s2_4",
       "type": "dialogue",
-      "speaker": "Student C",
+      "speaker": "Wang Xinyi",
       "portraitId": "student_c",
       "text": "His name has 4 characters, that's a Japanese name."
     },
     {
       "id": "s2_5",
       "type": "dialogue",
-      "speaker": "Student D (Whisper)",
+      "speaker": "Wang Xinyi (Whisper)",
       "portraitId": "student_c",
-      "text": "日本鬼子."
+      "text": "日本鬼子. (\"Japanese devil.\")"
     },
     {
       "id": "s2_6",
       "type": "thought",
-      "text": "Yūma freezes over his notebook. The room goes quiet enough that I know exactly what just happened."
+      "text": "Yūma freezes over his notebook. The room goes quiet enough that I know exactly what just happened.",
+      "sfx": "react_sigh"
     },
     {
       "id": "s2_7",
@@ -55,26 +70,56 @@
         {
           "text": "\"Who said that? Stand up!\"",
           "effects": [
-            { "stat": "teacherCredibility", "delta": 1, "flag": "firstIncidentAddressed", "flagValue": true },
-            { "stat": "yumaTrust", "delta": 1 },
-            { "stat": "classroomSafety", "delta": -1 }
+            {
+              "stat": "teacherCredibility",
+              "delta": 1,
+              "flag": "firstIncidentAddressed",
+              "flagValue": true
+            },
+            {
+              "stat": "yumaTrust",
+              "delta": 1
+            },
+            {
+              "stat": "classroomSafety",
+              "delta": -1
+            }
           ],
           "nextStepId": "s2_resp_immediate"
         },
         {
           "text": "\"Before we continue, I want everyone to understand something. Historical events are not an excuse to discriminate against people today.\"",
           "effects": [
-            { "stat": "classroomSafety", "delta": 1, "flag": "firstIncidentAddressed", "flagValue": true },
-            { "stat": "peerUnderstanding", "delta": 1 }
+            {
+              "stat": "classroomSafety",
+              "delta": 1,
+              "flag": "firstIncidentAddressed",
+              "flagValue": true
+            },
+            {
+              "stat": "peerUnderstanding",
+              "delta": 1
+            }
           ],
           "nextStepId": "s2_resp_class"
         },
         {
           "text": "Ignore it and continue the lesson.",
           "effects": [
-            { "stat": "yumaTrust", "delta": -2, "flag": "firstIncidentIgnored", "flagValue": true },
-            { "stat": "classroomSafety", "delta": -2 },
-            { "stat": "teacherCredibility", "delta": -1 }
+            {
+              "stat": "yumaTrust",
+              "delta": -2,
+              "flag": "firstIncidentIgnored",
+              "flagValue": true
+            },
+            {
+              "stat": "classroomSafety",
+              "delta": -2
+            },
+            {
+              "stat": "teacherCredibility",
+              "delta": -1
+            }
           ],
           "nextStepId": "s2_resp_ignore"
         }

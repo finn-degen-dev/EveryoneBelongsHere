@@ -7,18 +7,24 @@
       "id": "c5_intro_shared",
       "type": "thought",
       "condition": "posterSharedBelonging",
-      "text": "Golden afternoon light fills Class 7-2. The desks around Yūma are pulled back into place, whisper bubbles are gone, and visitors gather around Group 3's shared poster.",
+      "text": "Golden light fills Class 7-2. The desks are pulled back in place, and visitors gather around Group 3's shared poster.",
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": false }
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        }
       ]
     },
     {
       "id": "c5_intro_shield",
       "type": "thought",
       "condition": "posterTeacherCarried",
-      "text": "Afternoon light fills Class 7-2. Visitors nod respectfully at Group 3's accurate poster—though Yūma lingers near my desk rather than beside his classmates.",
+      "text": "Afternoon light fills Class 7-2. Visitors nod at Group 3's poster, though Yūma lingers near my desk alone.",
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": false }
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        }
       ]
     },
     {
@@ -27,13 +33,16 @@
       "condition": "posterImbalanced",
       "text": "Exhibition Day arrives quietly in Class 7-2. Visitors pause briefly at Group 3's crowded draft before moving on.",
       "effects": [
-        { "flag": "yumaAbsent", "flagValue": false }
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        }
       ]
     },
     {
       "id": "c5_roam_prompt",
       "type": "thought",
-      "text": "Walk around Class 7-2 to speak with Yūma, Student B, Li Zixin, and Student C—check the noticeboard for my Teacher's Notebook, or head to the door to close the day."
+      "text": "Speak with <b>Yūma, Chen Haoran, Li Zixin, and Wang Xinyi</b>. Check the <b>noticeboard</b> for your notebook, or click the <b>door</b> to finish."
     },
     {
       "id": "c5_roam",

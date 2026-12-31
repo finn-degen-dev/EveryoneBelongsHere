@@ -138,7 +138,7 @@ namespace EveryoneBelongsHere.UI
             trt.pivot = new Vector2(0f, 1f);
             trt.anchoredPosition = new Vector2(56f, -38f);
             trt.sizeDelta = new Vector2(-112f, 54f);
-            _titleText.text = "Class 7-2 — Teacher's Notebook  |  班主任手记";
+            _titleText.text = "Class 7-2: Teacher's Notebook  |  班主任手记";
 
             var sub = TmpUiHelper.CreateText("Subtitle", page.transform, 21f, FontStyles.Italic, TextAlignmentOptions.TopLeft, InkMuted);
             var srt = sub.rectTransform;
@@ -147,7 +147,7 @@ namespace EveryoneBelongsHere.UI
             srt.pivot = new Vector2(0f, 1f);
             srt.anchoredPosition = new Vector2(58f, -88f);
             srt.sizeDelta = new Vector2(-112f, 34f);
-            sub.text = "September 3, 2015 — How our choices shaped this classroom";
+            sub.text = "September 29, 2015: How our choices shaped this classroom";
 
             _entriesText = TmpUiHelper.CreateText("Entries", page.transform, 23f, FontStyles.Normal, TextAlignmentOptions.TopLeft, InkDark);
             var ert = _entriesText.rectTransform;
@@ -221,12 +221,18 @@ namespace EveryoneBelongsHere.UI
             cb?.Invoke();
         }
 
+        public void ForceClose()
+        {
+            if (_root != null) _root.SetActive(false);
+            _onClosed = null;
+        }
+
         private void RefreshContent()
         {
             var s = StoryState.Instance;
             var sb = new StringBuilder();
 
-            sb.AppendLine("<b>Week 1 — Arrival & The Slur</b>");
+            sb.AppendLine("<b>Week 1: Arrival & The Slur</b>");
             if (s.GetFlag("firstIncidentIgnored"))
                 sb.AppendLine("• I hesitated and let the whisper pass. Desks shifted apart and the room grew guarded.");
             else if (s.GetFlag("firstIncidentAddressed"))
@@ -235,9 +241,9 @@ namespace EveryoneBelongsHere.UI
                 sb.AppendLine("• The term began amid anniversary tension around Yūma's seat.");
             sb.AppendLine();
 
-            sb.AppendLine("<b>Week 2 — The Empty Seat</b>");
+            sb.AppendLine("<b>Week 2: The Empty Seat</b>");
             if (s.GetFlag("investigated_student_b"))
-                sb.AppendLine("• I heard about Student B's grandfather surviving August 1940 in Shanxi.");
+                sb.AppendLine("• I heard about Chen Haoran's grandfather surviving August 1940 in Shanxi.");
             if (s.GetFlag("parentOptionA"))
                 sb.AppendLine("• I asked Yūma's parents to speak with him first, leaving him careful at first.");
             else if (s.GetFlag("parentOptionB"))
@@ -246,16 +252,16 @@ namespace EveryoneBelongsHere.UI
                 sb.AppendLine("• I pinned a note reserving space for Yūma on Group 3's draft board.");
             sb.AppendLine();
 
-            sb.AppendLine("<b>Week 3 — The Office Table</b>");
+            sb.AppendLine("<b>Week 3: The Office Table</b>");
             if (s.GetFlag("yumaReadyForGroup"))
                 sb.AppendLine("• Together we unfolded his 1980 clipping & photo and bridged the Japanese/Chinese notes.");
             else
                 sb.AppendLine("• Yūma brought his family's 1980 People's Daily clipping and reunion photo.");
             sb.AppendLine();
 
-            sb.AppendLine("<b>Week 4 — Group 3's Poster</b>");
+            sb.AppendLine("<b>Week 4: Group 3's Poster</b>");
             if (s.GetFlag("posterSharedBelonging"))
-                sb.AppendLine("• Both stories sit side by side—connected by red thread—and Yūma signed beside Student B.");
+                sb.AppendLine("• Both stories sit side by side, connected by red thread, and Yūma signed beside Chen Haoran.");
             else if (s.GetFlag("posterTeacherCarried"))
                 sb.AppendLine("• The poster is accurate, though I presented it myself to shield Yūma from discomfort.");
             else

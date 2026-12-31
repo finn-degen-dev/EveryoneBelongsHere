@@ -9,8 +9,14 @@
       "text": "The next afternoon, a quiet knock sounds at the office door. Yūma steps inside.",
       "sfx": "knock",
       "effects": [
-        { "flag": "officeYumaPresent", "flagValue": true },
-        { "flag": "officeYumaWalkIn", "flagValue": true }
+        {
+          "flag": "officeYumaPresent",
+          "flagValue": true
+        },
+        {
+          "flag": "officeYumaWalkIn",
+          "flagValue": true
+        }
       ]
     },
     {
@@ -19,13 +25,22 @@
       "condition": "parentOptionA",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "...My parents told me you called. They barely speak enough Chinese to argue with the school, so they just asked if I did something wrong."
+      "sfx": "react_sigh",
+      "text": "...My parents told me you called. They barely speak enough Chinese to argue with the school."
+    },
+    {
+      "id": "off_a_1b",
+      "type": "dialogue",
+      "condition": "parentOptionA",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "So they just asked if I did something wrong."
     },
     {
       "id": "off_a_2",
       "type": "thought",
       "condition": "parentOptionA",
-      "text": "He knows adults are concerned, but keeps his arms crossed—guarded and reluctant to explain everything at first."
+      "text": "He knows adults are concerned, but keeps his arms crossed, guarded and reluctant to explain everything at first."
     },
     {
       "id": "off_b_1",
@@ -33,7 +48,8 @@
       "condition": "parentOptionB",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Teacher... my mom said you told them not to scold me and that you'd talk to me yourself."
+      "text": "Teacher... my mom said you told them not to scold me and that you'd talk to me yourself.",
+      "sfx": "react_sigh"
     },
     {
       "id": "off_b_2",
@@ -46,31 +62,37 @@
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Every time Group 3 meets for the 70th anniversary poster, they stop talking when I walk over. Nobody says it to my face, so it's easier just not to go."
+      "text": "Whenever Group 3 meets for the poster, they stop talking when I walk over. It's easier just not to go."
     },
     {
       "id": "off_4",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "You shouldn't have to sit outside your own education—or carry blame for history you weren't even born for. What if we prepare your materials together here first, so you can bring your voice into Group 3's board?"
+      "text": "You shouldn't carry blame for history before you were born. Let's read your materials together here first."
     },
     {
       "id": "off_5",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "...Okay. If you'll read them with me first, maybe I can walk back into Class 7-2. I brought a 1980 newspaper clipping and a reunion photo my mom kept—with her Japanese notes in the margin.",
+      "text": "...Okay. I brought a 1980 newspaper clipping and a reunion photo my mom kept, with Japanese notes in the margin.",
       "effects": [
-        { "stat": "yumaTrust", "delta": 1 },
-        { "flag": "yumaAbsent", "flagValue": false }
+        {
+          "stat": "yumaTrust",
+          "delta": 1
+        },
+        {
+          "flag": "yumaAbsent",
+          "flagValue": false
+        }
       ]
     },
     {
       "id": "off_end_card",
       "type": "title_card",
-      "text": "Week 3 — The Office Table",
-      "subtitle": "抗日战争70周年 Exhibition Project",
+      "text": "Week 3: The Office Table",
+      "subtitle": "抗日战争70周年 (70th Anniversary of the War of Resistance) Exhibition Project",
       "chapter": "Bridging the Language Together",
       "nextSequence": "chapter_3_start"
     }

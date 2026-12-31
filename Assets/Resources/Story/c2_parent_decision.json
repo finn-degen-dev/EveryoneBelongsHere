@@ -6,40 +6,68 @@
     {
       "id": "c2_pd_intro",
       "type": "thought",
-      "text": "In the office, I call Yūma's parents. Through hesitant, broken Mandarin—language barriers making every sentence slow—I realize they had no idea he was skipping history class.",
+      "text": "I call Yūma's parents from the office. Through hesitant Mandarin, I realize they had no idea he was skipping class.",
       "stopAmbience": true,
       "effects": [
-        { "flag": "teacherSittingInOffice", "flagValue": true }
+        {
+          "flag": "teacherSittingInOffice",
+          "flagValue": true
+        }
       ]
     },
     {
       "id": "c2_pd_choice",
       "type": "dialogue",
-      "speaker": "Teacher",
-      "portraitId": "teacher",
-      "text": "His mother pauses across the language barrier: \"すみません... すこしだけ、中国語...\" She sounds worried and apologetic, struggling to find the right words. What should I tell them?",
+      "speaker": "Yūma's Mother",
+      "portraitId": "yuma_mother",
+      "text": "すみません... すこしだけ、中国語... (\"I'm sorry... only a little Chinese...\") Did Yūma cause trouble in class? We didn't know he was missing history...",
       "choices": [
         {
           "text": "Ask the parents to talk to Yūma at home.",
           "effects": [
-            { "flag": "parentsContacted", "flagValue": true },
-            { "flag": "parentOptionA", "flagValue": true },
-            { "flag": "parentOptionB", "flagValue": false },
-            { "stat": "teacherCredibility", "delta": 1 }
+            {
+              "flag": "parentsContacted",
+              "flagValue": true
+            },
+            {
+              "flag": "parentOptionA",
+              "flagValue": true
+            },
+            {
+              "flag": "parentOptionB",
+              "flagValue": false
+            },
+            {
+              "stat": "teacherCredibility",
+              "delta": 1
+            }
           ],
           "nextStepId": "c2_pd_res_a"
         },
         {
-          "text": "Tell the parents not to worry—you will talk to Yūma yourself.",
+          "text": "Tell the parents not to worry. You will talk to Yūma yourself.",
           "effects": [
-            { "flag": "parentsContacted", "flagValue": true },
-            { "flag": "parentOptionB", "flagValue": true },
-            { "flag": "parentOptionA", "flagValue": false },
-            { "stat": "yumaTrust", "delta": 2 }
+            {
+              "flag": "parentsContacted",
+              "flagValue": true
+            },
+            {
+              "flag": "parentOptionB",
+              "flagValue": true
+            },
+            {
+              "flag": "parentOptionA",
+              "flagValue": false
+            },
+            {
+              "stat": "yumaTrust",
+              "delta": 2
+            }
           ],
           "nextStepId": "c2_pd_res_b"
         }
-      ]
+      ],
+      "sfx": "react_sigh"
     },
     {
       "id": "c2_pd_res_a",

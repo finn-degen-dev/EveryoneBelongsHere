@@ -5,7 +5,7 @@
     {
       "id": "c2_sa_1",
       "type": "dialogue",
-      "speaker": "Student A",
+      "speaker": "Li Zixin",
       "portraitId": "student_a",
       "text": "Teacher, during break some kids from Class 7-3 came by asking about our new transfer student.",
       "effects": [
@@ -16,7 +16,7 @@
       "id": "c2_sa_absent",
       "type": "dialogue",
       "condition": "yumaAbsent",
-      "speaker": "Student A",
+      "speaker": "Li Zixin",
       "portraitId": "student_a",
       "text": "Is Yūma sick today? He didn't even reply in the class chat last night."
     },
@@ -24,7 +24,7 @@
       "id": "c2_sa_safe",
       "type": "dialogue",
       "condition": "!yumaAbsent && classroomSafety > 0",
-      "speaker": "Student A",
+      "speaker": "Li Zixin",
       "portraitId": "student_a",
       "text": "I asked if he wanted to join our exhibition group, so he wouldn't have to sit alone."
     },

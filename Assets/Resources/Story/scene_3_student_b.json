@@ -5,9 +5,10 @@
     {
       "id": "sb_1",
       "type": "dialogue",
-      "speaker": "Student B",
+      "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "We didn't mean to start trouble, Teacher. It just felt weird seeing a Japanese name on the 70th anniversary."
+      "text": "We didn't mean to start trouble, Teacher. It just felt weird seeing a Japanese name on the 70th anniversary.",
+      "sfx": "react_hmm"
     },
     {
       "id": "sb_2",
@@ -16,7 +17,12 @@
       "portraitId": "teacher",
       "text": "Feeling conflicted is one thing. Hurting a classmate with slurs is another.",
       "effects": [
-        { "stat": "classroomSafety", "delta": 1, "flag": "spokeToStudentBAfterClass", "flagValue": true }
+        {
+          "stat": "classroomSafety",
+          "delta": 1,
+          "flag": "spokeToStudentBAfterClass",
+          "flagValue": true
+        }
       ]
     },
     {

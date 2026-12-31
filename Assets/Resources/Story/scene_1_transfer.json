@@ -1,16 +1,23 @@
 {
   "id": "scene_1_transfer",
   "sceneId": "scene_1_transfer",
+  "roomId": "classroom",
   "steps": [
     {
       "id": "s1_1",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Everyone, this is Hayashi Yūma. He was born and raised here in China, and he's joining Class 7-2 starting today.",
+      "text": "Everyone, this is Fujiwara Yūma. He was born and raised here in China, and he's joining Class 7-2 starting today.",
       "effects": [
-        { "flag": "yumaNameOnBoard", "flagValue": true },
-        { "flag": "yumaStandingAtFront", "flagValue": true }
+        {
+          "flag": "yumaNameOnBoard",
+          "flagValue": true
+        },
+        {
+          "flag": "yumaStandingAtFront",
+          "flagValue": true
+        }
       ]
     },
     {
@@ -18,16 +25,27 @@
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Hello. My name is Hayashi Yūma. Please take care of me."
+      "text": "Hello. My name is Fujiwara Yūma. Please take care of me."
     },
     {
       "id": "s1_3",
       "type": "thought",
-      "text": "He takes the empty seat near the window. Then I divide the class into groups of four for the exhibition project—randomly assigning Yūma to Group 3 alongside Li Zixin and two classmates.",
+      "text": "He takes the empty seat near the window.",
       "effects": [
-        { "flag": "yumaStandingAtFront", "flagValue": false },
-        { "flag": "yumaWalkingToSeat", "flagValue": true }
-      ],
+        {
+          "flag": "yumaStandingAtFront",
+          "flagValue": false
+        },
+        {
+          "flag": "yumaWalkingToSeat",
+          "flagValue": true
+        }
+      ]
+    },
+    {
+      "id": "s1_4",
+      "type": "thought",
+      "text": "I divide the class into groups of four for the exhibition. Yūma is assigned to Group 3 with Li Zixin and two classmates.",
       "nextSequence": "scene_2_incident"
     }
   ]

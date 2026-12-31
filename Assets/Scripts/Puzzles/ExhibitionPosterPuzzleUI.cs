@@ -55,6 +55,7 @@ namespace EveryoneBelongsHere.Puzzles
         public string portraitId;
         public bool isThought;
         public string text;
+        public string sfx;
     }
 
     [Serializable]
@@ -171,6 +172,8 @@ namespace EveryoneBelongsHere.Puzzles
         private bool _lastOverlapRejected;
         private bool _handVisible = true;
         private bool _openingSuppressed;
+        private Coroutine _unfoldRoutine;
+        private readonly Dictionary<RectTransform, Vector2> _unfoldTargets = new Dictionary<RectTransform, Vector2>();
 
         public bool IsOpen => _root != null && _root.activeSelf;
         public string CurrentBoardId => _config?.id ?? "";
@@ -334,7 +337,7 @@ namespace EveryoneBelongsHere.Puzzles
             stickyTxt.rectTransform.anchorMax = Vector2.one;
             stickyTxt.rectTransform.offsetMin = new Vector2(12f, 10f);
             stickyTxt.rectTransform.offsetMax = new Vector2(-12f, -10f);
-            stickyTxt.text = "Reserved for\nYūma's voice\n(为林悠马留空)";
+            stickyTxt.text = "Reserved for\nYūma's voice\n(为藤原悠真留空)";
             stickyTxt.raycastTarget = false;
             stickyGo.SetActive(false);
 
@@ -392,6 +395,7 @@ namespace EveryoneBelongsHere.Puzzles
             var fBtn = _foldedPileObj.AddComponent<Button>();
             fBtn.transition = Selectable.Transition.None;
             fBtn.onClick.AddListener(UnfoldYumaCards);
+            _foldedPileObj.AddComponent<FoldedPileFeedback>();
             _foldedPileObj.SetActive(false);
 
             // Teacher's hand shadow & extended green-striped sweater hand
@@ -519,8 +523,27 @@ namespace EveryoneBelongsHere.Puzzles
             AudioManager.Instance.PlaySfx("ui_click", 0.25f);
         }
 
+        private void CancelUnfoldAnimationAndSnap()
+        {
+            if (_unfoldRoutine != null)
+            {
+                StopCoroutine(_unfoldRoutine);
+                _unfoldRoutine = null;
+            }
+            foreach (var kv in _unfoldTargets)
+            {
+                if (kv.Key != null)
+                {
+                    kv.Key.anchoredPosition = kv.Value;
+                    kv.Key.localScale = Vector3.one;
+                }
+            }
+            _unfoldTargets.Clear();
+        }
+
         private void ResetRuntimeState()
         {
+            CancelUnfoldAnimationAndSnap();
             foreach (Transform c in _cardsLayer) Destroy(c.gameObject);
             foreach (Transform c in _slipsLayer) Destroy(c.gameObject);
             foreach (Transform c in _bridgesLayer) Destroy(c.gameObject);
@@ -640,7 +663,7 @@ namespace EveryoneBelongsHere.Puzzles
                 // Draggable yellow sticky note resting cleanly on the left desk margin (never under the hand!)
                 CreateDraggableSlip(
                     "sticky_reserve",
-                    "Reserved for\nYūma's voice\n(为林悠马留空)",
+                    "Reserved for\nYūma's voice\n(为藤原悠真留空)",
                     new Vector2(-735f, 40f),
                     new Vector2(225f, 128f),
                     StickyYellow,
@@ -715,17 +738,25 @@ namespace EveryoneBelongsHere.Puzzles
                 if (!_openingSuppressed && !string.IsNullOrEmpty(_config.openingLine))
                 {
                     StorySequenceRunner.Instance.ShowPuzzleDialogue(_config.openingSpeaker, "student_b",
-                        _config.openingLine + " (Click any card to read it, or drag the yellow note onto the poster to save space for Yūma.)");
+                        _config.openingLine + " (<b>Click any card</b> to read it, or drag the <b>yellow note</b> onto the poster to save space for Yūma.)");
                 }
             }
             else if (_config.mode == "week3_office")
             {
+                // Always start with Yūma's hand-drawn folded stack resting on the desk until unfolded
+                _cardsFolded = true;
+                foreach (var kv in _cards) kv.Value.gameObject.SetActive(false);
+                foreach (var kv in _slips) kv.Value.gameObject.SetActive(false);
+                if (_foldedPileObj != null)
+                {
+                    var fRt = _foldedPileObj.GetComponent<RectTransform>();
+                    if (fRt != null)
+                        fRt.anchoredPosition = hesitant ? new Vector2(439.5f, -46f) : new Vector2(140f, 20f);
+                    _foldedPileObj.SetActive(true);
+                }
+
                 if (hesitant)
                 {
-                    _cardsFolded = true;
-                    foreach (var kv in _cards) kv.Value.gameObject.SetActive(false);
-                    foreach (var kv in _slips) kv.Value.gameObject.SetActive(false);
-                    if (_foldedPileObj != null) _foldedPileObj.SetActive(true);
                     MemoryEchoToastUI.Instance.Show(_config.memoryEchoIfHesitant);
 
                     if (!_openingSuppressed)
@@ -736,7 +767,7 @@ namespace EveryoneBelongsHere.Puzzles
                             "...I brought them, Teacher. I'm just not sure Group 3 actually wants to read them.",
                             new List<StoryChoice>
                             {
-                                new StoryChoice { text = "Take your time, Yūma — show me when you're ready." }
+                                new StoryChoice { text = "Take your time, Yūma. Show me when you're ready." }
                             },
                             _ => UnfoldYumaCards());
                     }
@@ -747,7 +778,7 @@ namespace EveryoneBelongsHere.Puzzles
                     if (!_openingSuppressed && !string.IsNullOrEmpty(_config.openingLine))
                     {
                         StorySequenceRunner.Instance.ShowPuzzleDialogue("Yūma", "yuma",
-                            _config.openingLine + " (Drag each bilingual slip onto the matching item, and flip the photo to read the back.)");
+                            "My mom saved these from 1980 with Japanese notes beside the print. Click the <b>folded papers</b> on the table to spread them out together.");
                     }
                 }
             }
@@ -766,13 +797,13 @@ namespace EveryoneBelongsHere.Puzzles
                 if (!_openingSuppressed && !string.IsNullOrEmpty(_config.openingLine))
                 {
                     StorySequenceRunner.Instance.ShowPuzzleDialogue(_config.openingSpeaker, "student_b",
-                        _config.openingLine + " (Drag the clippings onto the white poster paper side by side.)");
+                        _config.openingLine + " (Drag the clippings onto the <b>white poster paper</b> side by side.)");
                 }
             }
         }
 
         private string PortraitForOwner(string owner) => owner == "student_b" ? "student_b" : "yuma";
-        private string SpeakerForOwner(string owner) => owner == "student_b" ? "Student B" : "Yūma";
+        private string SpeakerForOwner(string owner) => owner == "student_b" ? "Chen Haoran" : "Yūma";
 
         public void InspectCard(string cardId)
         {
@@ -822,6 +853,8 @@ namespace EveryoneBelongsHere.Puzzles
         {
             if (lines == null || idx >= lines.Count) return;
             var line = lines[idx];
+            if (!string.IsNullOrEmpty(line.sfx))
+                AudioManager.Instance.PlaySfx(line.sfx, 0.55f);
             bool hasNext = idx + 1 < lines.Count;
             Action onDone = hasNext ? () => ShowInspectLines(lines, idx + 1) : (Action)null;
             if (line.isThought)
@@ -842,18 +875,74 @@ namespace EveryoneBelongsHere.Puzzles
         {
             if (!_cardsFolded) return;
             _cardsFolded = false;
-            if (_foldedPileObj != null) _foldedPileObj.SetActive(false);
+
+            Vector2 origin = Vector2.zero;
+            if (_foldedPileObj != null)
+            {
+                var fRt = _foldedPileObj.GetComponent<RectTransform>();
+                if (fRt != null) origin = fRt.anchoredPosition;
+                _foldedPileObj.SetActive(false);
+            }
+
+            CancelUnfoldAnimationAndSnap();
+            _unfoldTargets.Clear();
+            var animOrder = new List<RectTransform>();
+
             foreach (var kv in _cards)
             {
                 kv.Value.gameObject.SetActive(true);
                 kv.Value.SetFoldedVisual(false);
+                _unfoldTargets[kv.Value.Rect] = kv.Value.Rect.anchoredPosition;
+                animOrder.Add(kv.Value.Rect);
             }
-            foreach (var kv in _slips) kv.Value.gameObject.SetActive(true);
-            AudioManager.Instance.PlaySfx("ui_advance", 0.25f);
+            foreach (var kv in _slips)
+            {
+                kv.Value.gameObject.SetActive(true);
+                _unfoldTargets[kv.Value.Rect] = kv.Value.Rect.anchoredPosition;
+                animOrder.Add(kv.Value.Rect);
+            }
+
+            AudioManager.Instance.PlaySfx("intro_paper_prep", 0.42f);
+            if (gameObject.activeInHierarchy && animOrder.Count > 0)
+                _unfoldRoutine = StartCoroutine(UnfoldFanOutRoutine(origin, animOrder));
+
             StorySequenceRunner.Instance.ShowPuzzleDialogue(
                 "Yūma",
                 "yuma",
-                "Thank you for asking... Drag each Japanese/Chinese slip onto the matching item, and flip the photo to read the back.");
+                "Drag each <b>bilingual slip</b> onto the matching keepsake, and click <b>Flip</b> on the reunion photo to read the back.");
+        }
+
+        private IEnumerator UnfoldFanOutRoutine(Vector2 origin, List<RectTransform> items)
+        {
+            const float stagger = 0.035f;
+            const float itemDur = 0.36f;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (items[i] == null) continue;
+                items[i].anchoredPosition = origin;
+                items[i].localScale = new Vector3(0.35f, 0.35f, 1f);
+            }
+
+            float totalDur = (items.Count - 1) * stagger + itemDur;
+            float elapsed = 0f;
+            while (elapsed < totalDur)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var rt = items[i];
+                    if (rt == null || !_unfoldTargets.TryGetValue(rt, out Vector2 target)) continue;
+                    float localT = Mathf.Clamp01((elapsed - i * stagger) / itemDur);
+                    float ease = 1f - Mathf.Pow(1f - localT, 3f);
+                    rt.anchoredPosition = Vector2.Lerp(origin, target, ease);
+                    float sc = Mathf.Lerp(0.35f, 1f, ease);
+                    rt.localScale = new Vector3(sc, sc, 1f);
+                }
+                yield return null;
+            }
+
+            CancelUnfoldAnimationAndSnap();
         }
 
         public void FlipCard(string cardId)
@@ -868,7 +957,7 @@ namespace EveryoneBelongsHere.Puzzles
                 StorySequenceRunner.Instance.ShowPuzzleDialogue(
                     "Yūma",
                     "yuma",
-                    "On the back my mom wrote: '1980.7 北京 — ありがとうを伝えに' (July 1980, Beijing — Returning to say thank you).",
+                    "On the back my mom wrote: '1980.7 北京: ありがとうを伝えに' (July 1980, Beijing: Returning to say thank you).",
                     onDismiss: CheckWeek3Complete);
             }
             else if (_config.mode == "week3_office")
@@ -889,9 +978,9 @@ namespace EveryoneBelongsHere.Puzzles
                     _week2ReserveValue = true;
                     AudioManager.Instance.PlaySfx("ui_advance", 0.25f);
                     StorySequenceRunner.Instance.ShowPuzzleChoices(
-                        "Li Zixin (Student A)",
+                        "Li Zixin",
                         "student_a",
-                        "Yes—let's save that space for Yūma so he sees we didn't leave him out.",
+                        "Yes, let's save that space for Yūma so he sees we didn't leave him out.",
                         new List<StoryChoice>
                         {
                             new StoryChoice { text = "Return to Class" },
@@ -938,7 +1027,7 @@ namespace EveryoneBelongsHere.Puzzles
                 StorySequenceRunner.Instance.ShowPuzzleDialogue(
                     "Yūma",
                     "yuma",
-                    $"Hmm, '{tab.jpText}' belongs on a different keepsake—try reading the photo or clipping notes closely.");
+                    $"Hmm, '{tab.jpText}' belongs on a different keepsake. Try reading the photo or clipping notes closely.");
             }
         }
 
@@ -968,7 +1057,7 @@ namespace EveryoneBelongsHere.Puzzles
                     StorySequenceRunner.Instance.ShowPuzzleDialogue(
                         "Yūma",
                         "yuma",
-                        "Oh—click 'Flip' on the reunion photo too! My mom wrote a little note in pencil on the back.");
+                        "Oh, click <b>Flip</b> on the reunion photo too! My mom wrote a little note in pencil on the back.");
                 }
                 return;
             }
@@ -1028,6 +1117,7 @@ namespace EveryoneBelongsHere.Puzzles
 
         public void MoveCardToPosition(string cardId, Vector2 anchoredPos)
         {
+            CancelUnfoldAnimationAndSnap();
             if (!_cards.TryGetValue(cardId, out var widget)) return;
             widget.Rect.anchoredPosition = anchoredPos;
             HandleCardDropped(widget);
@@ -1035,6 +1125,7 @@ namespace EveryoneBelongsHere.Puzzles
 
         public void ArrangeSharedBoardCleanly()
         {
+            CancelUnfoldAnimationAndSnap();
             foreach (var kv in _cards)
                 kv.Value.Rect.anchoredPosition = new Vector2(kv.Value.Data.idealX, kv.Value.Data.idealY);
             _lastOverlapRejected = false;
@@ -1043,12 +1134,14 @@ namespace EveryoneBelongsHere.Puzzles
 
         public void HandleDragBeginState(Transform target)
         {
+            CancelUnfoldAnimationAndSnap();
             _isDraggingAny = true;
             target.SetAsLastSibling();
         }
 
         public void HandleCardDragBegin(BoardCardWidget widget)
         {
+            CancelUnfoldAnimationAndSnap();
             _isDraggingAny = true;
             _selectedCard = widget;
             widget.transform.SetAsLastSibling();
@@ -1244,9 +1337,9 @@ namespace EveryoneBelongsHere.Puzzles
             if (!_openingSuppressed)
             {
                 StorySequenceRunner.Instance.ShowPuzzleDialogue(
-                    "Li Zixin (Student A)",
+                    "Li Zixin",
                     "student_a",
-                    "Both stories fit! Now drag a red thread between matching pushpins—linking 1940 Shanxi on the left with 1940-1980 on the right.");
+                    "Both stories fit! Now drag a <b>red thread between matching pushpins</b>, linking 1940 Shanxi on the left with 1940 to 1980 on the right.");
             }
         }
 
@@ -1418,9 +1511,9 @@ namespace EveryoneBelongsHere.Puzzles
 
             // Gentle hint if dropped on wrong card
             StorySequenceRunner.Instance.ShowPuzzleDialogue(
-                "Li Zixin (Student A)",
+                "Li Zixin",
                 "student_a",
-                "Try connecting the matching years and themes: 1940 Shanxi diary ↔ 1940 Mihoko note, Student B's caption ↔ 1980 clipping, or reflection ↔ reunion photo.");
+                "Try connecting the matching years and themes: 1940 Shanxi diary ↔ 1940 Mihoko note, Chen Haoran's caption ↔ 1980 clipping, or reflection ↔ reunion photo.");
         }
 
         public void ConnectBridge(string bridgeId)
@@ -1450,9 +1543,9 @@ namespace EveryoneBelongsHere.Puzzles
                     else if (!_openingSuppressed)
                     {
                         StorySequenceRunner.Instance.ShowPuzzleDialogue(
-                            "Li Zixin (Student A)",
+                            "Li Zixin",
                             "student_a",
-                            "Almost done—make sure every picture and note is sitting on the white poster paper!");
+                            "Almost done! Make sure every picture and note is sitting on the <b>white poster paper</b>.");
                     }
                 }
                 else if (!_openingSuppressed)
@@ -1470,7 +1563,7 @@ namespace EveryoneBelongsHere.Puzzles
                 _config.bridgeCompleteLine,
                 new List<StoryChoice>
                 {
-                    new StoryChoice { text = "Pass the marker to Yūma & Student B so everyone signs together" },
+                    new StoryChoice { text = "Pass the marker to Yūma & Chen Haoran so everyone signs together" },
                     new StoryChoice { text = "Sign and present the poster yourself to shield Yūma" }
                 },
                 idx => ChooseClosingAction(idx == 0 ? "pass_pen" : "teacher_shield"));
@@ -1496,7 +1589,7 @@ namespace EveryoneBelongsHere.Puzzles
             var lbrt = lblGo.AddComponent<RectTransform>();
             lbrt.anchorMin = new Vector2(0.5f, 0.5f);
             lbrt.anchorMax = new Vector2(0.5f, 0.5f);
-            lbrt.sizeDelta = new Vector2(174f, 32f);
+            lbrt.sizeDelta = new Vector2(224f, 34f);
             var lblBg = lblGo.AddComponent<Image>();
             if (_paperBoxSprite != null) { lblBg.sprite = _paperBoxSprite; lblBg.type = Image.Type.Sliced; }
             lblBg.color = new Color(1f, 0.96f, 0.86f, 0.96f);
@@ -1584,6 +1677,7 @@ namespace EveryoneBelongsHere.Puzzles
 
         public void PublishPoster()
         {
+            CancelUnfoldAnimationAndSnap();
             StorySequenceRunner.Instance.DismissPuzzleDialogue();
             var state = StoryState.Instance;
 
@@ -1642,6 +1736,19 @@ namespace EveryoneBelongsHere.Puzzles
             var cb = _onCompleted;
             _onCompleted = null;
             cb?.Invoke();
+        }
+
+        public void ForceClose()
+        {
+            CancelUnfoldAnimationAndSnap();
+            _activeThreadPin = null;
+            _isDraggingAny = false;
+            if (_dragThreadLineRt != null) _dragThreadLineRt.gameObject.SetActive(false);
+            if (StorySequenceRunner.HasInstance)
+                StorySequenceRunner.Instance.DismissPuzzleDialogue();
+            SetBackgroundBlur(false);
+            if (_root != null) _root.SetActive(false);
+            _onCompleted = null;
         }
 
         public void SetHandVisible(bool visible)
@@ -1919,6 +2026,37 @@ namespace EveryoneBelongsHere.Puzzles
         {
             if (_dragging || eventData.dragging || IsCompleted) return;
             _owner.HandlePinClicked(this);
+        }
+    }
+
+    public sealed class FoldedPileFeedback : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        private bool _hovered;
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            _hovered = true;
+            AudioManager.Instance.PlaySfx("blip", 0.12f);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _hovered = false;
+        }
+
+        private void OnDisable()
+        {
+            _hovered = false;
+            transform.localScale = Vector3.one;
+        }
+
+        private void Update()
+        {
+            float breathe = 1f + Mathf.Sin(Time.unscaledTime * 2.6f) * 0.025f;
+            float target = _hovered ? 1.06f : breathe;
+            float current = transform.localScale.x;
+            float next = Mathf.Lerp(current, target, Time.unscaledDeltaTime * 12f);
+            transform.localScale = new Vector3(next, next, 1f);
         }
     }
 }
