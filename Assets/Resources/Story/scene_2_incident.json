@@ -128,19 +128,44 @@
     {
       "id": "s2_resp_immediate",
       "type": "thought",
-      "text": "No one stands... Yūma looks up for a short bit before looking back down at his desk.",
+      "text": "No one stands... Yūma looks up for a short bit before looking back down at his desk."
+    },
+    {
+      "id": "s2_resp_immediate_thought_1",
+      "type": "thought",
+      "text": "<b>Zixuan </b>nudges <b>Shihan</b>, but <b>Shihan </b>didn't stand up.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_class",
       "type": "thought",
-      "text": "Several students look down, thinking it over. Yūma looks down at his desk; I couldn't quite tell what he's thinking.",
+      "text": "Several students look down, thinking it over. "
+    },
+    {
+      "id": "s2_resp_class_thought_1",
+      "type": "thought",
+      "text": "Yūma looks down at his desk. I couldn't quite tell what he's thinking."
+    },
+    {
+      "id": "s2_resp_class_thought_1_thou_1",
+      "type": "thought",
+      "text": "But shortly after, he looks up, giving me a quite awkward smile.",
       "nextSequence": "scene_3_after_class"
     },
     {
       "id": "s2_resp_ignore",
       "type": "thought",
-      "text": "I continue the lesson. A couple of students exchange smirks; Yūma keeps his head down for the rest of the hour.",
+      "text": "I continue the lesson. A couple of students exchange smirks..."
+    },
+    {
+      "id": "s2_resp_ignore_thought_1",
+      "type": "thought",
+      "text": "Yūma keeps his head down for the rest of the hour."
+    },
+    {
+      "id": "s2_resp_ignore_thought_1_tho_1",
+      "type": "thought",
+      "text": "I can tell he's not paying attention.",
       "nextSequence": "scene_3_after_class"
     }
   ]
