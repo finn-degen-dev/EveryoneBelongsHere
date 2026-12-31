@@ -57,7 +57,7 @@
     {
       "id": "p0_4",
       "type": "intertitle",
-      "text": "Today, a transfer student named Fujiwara Yūma is joining Class 7-2.",
+      "text": "Today, a transfer student, Fujiwara Yūma, is joining Class 7-2.",
       "bgImage": "intro_4",
       "sfx": "intro_door_open"
     },
@@ -67,27 +67,27 @@
       "speaker": "Li Zixin",
       "portraitId": "student_a",
       "ambience": "classroom_ambience",
-      "ambienceFade": 1.0,
-      "ambienceVolume": 0.10,
-      "text": "Teacher! Are we really doing a school-wide historical exhibition for the 70th anniversary?"
+      "ambienceFade": 1,
+      "ambienceVolume": 0.1,
+      "text": "Teacher! I heard we are doing a school-wide historical exhibition for the 70th anniversary?"
     },
     {
       "id": "p0_6",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Yes. Each class will form groups of four to create posters and historical reports."
+      "text": "That's right. Each class will form groups of four and create posters."
     },
     {
       "id": "p0_7",
       "type": "thought",
-      "text": "Before I can finish explaining, a knock comes from the classroom door.",
+      "text": "...a knock comes from the classroom door.",
       "sfx": "knock"
     },
     {
       "id": "p0_8",
       "type": "thought",
-      "text": "Our new 7th-grade transfer student, Fujiwara Yūma, has arrived.",
+      "text": "Our new transfer student has arrived.",
       "nextSequence": "scene_1_transfer"
     }
   ]
