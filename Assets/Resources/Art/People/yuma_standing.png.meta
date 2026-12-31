@@ -139,7 +139,7 @@ TextureImporter:
     physicsShape: []
     bones:
     - name: Hip
-      guid: f615a0fd5f01050619d7b518d9051807
+      guid: 57ebbc1288811a40aaf5e34c84b8cca6
       position: {x: 0, y: 82.399994, z: 0}
       rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
       length: 23.039999
@@ -148,7 +148,7 @@ TextureImporter:
         serializedVersion: 2
         rgba: 0
     - name: Torso
-      guid: bc6fd8df7368abd14a1c1574be47e2d3
+      guid: 278a886137791ea1a8e521c2b460a822
       position: {x: 0, y: 9.6, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       length: 48
@@ -157,7 +157,7 @@ TextureImporter:
         serializedVersion: 2
         rgba: 0
     - name: Head
-      guid: b26e78fa2d645c66f83f45fa2e34391e
+      guid: 051f2117e0aae5761a84009d495bacba
       position: {x: 49.92, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       length: 34.56
@@ -166,7 +166,7 @@ TextureImporter:
         serializedVersion: 2
         rgba: 0
     - name: LegL
-      guid: 54755b1777c7a0d329a38c53a93ef3e4
+      guid: cc944bd4ea4982fdaaa86b40db9fe2af
       position: {x: 0, y: 23.039999, z: 0}
       rotation: {x: 0, y: 0, z: 1, w: -0.00000004371139}
       length: 72.96
@@ -175,7 +175,7 @@ TextureImporter:
         serializedVersion: 2
         rgba: 0
     - name: LegR
-      guid: 76a9be59965ac6bfcbc040f857d069e3
+      guid: d153b3510fe5d2e85867e7e36238013b
       position: {x: 0, y: -23.039999, z: 0}
       rotation: {x: 0, y: 0, z: 1, w: -0.00000004371139}
       length: 72.96

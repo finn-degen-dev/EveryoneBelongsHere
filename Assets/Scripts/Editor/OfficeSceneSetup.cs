@@ -159,7 +159,7 @@ namespace EveryoneBelongsHere.Editor
                     "ClassroomYumaStanding",
                     classroom.transform,
                     YumaStandingResourcePath,
-                    new Vector3(2.300f, -0.070f, 0f),
+                    new Vector3(1.320f, -0.460f, 0f),
                     sortingOrder: 0,
                     litMaterial);
                 TeacherRigSetup.AttachSpriteSkinRig(yumaFront, yumaBones);

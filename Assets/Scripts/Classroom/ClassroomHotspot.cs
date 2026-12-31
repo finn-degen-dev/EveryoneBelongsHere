@@ -22,6 +22,7 @@ namespace EveryoneBelongsHere.Classroom
         private MaterialPropertyBlock _mpb;
         private Color _baseColor = Color.white;
         private bool _hovered;
+        private float _idlePulse;
 
         public string HotspotId => hotspotId;
         public string DisplayName => displayName;
@@ -48,27 +49,56 @@ namespace EveryoneBelongsHere.Classroom
         {
             if (_hovered == hovered) return;
             _hovered = hovered;
+            ApplyVisualState();
+        }
 
-            if (_renderer == null)
+        public void SetIdleHintPulse(float intensity01)
+        {
+            float clamped = Mathf.Clamp01(intensity01);
+            if (Mathf.Approximately(_idlePulse, clamped)) return;
+            _idlePulse = clamped;
+            ApplyVisualState();
+        }
+
+        private void ApplyVisualState()
+        {
+            bool showOutline = _hovered && _renderer == null || _idlePulse > 0.01f;
+            if (showOutline)
             {
                 EnsureColliderOutline();
                 if (_colliderOutline != null)
-                    _colliderOutline.enabled = hovered;
-                return;
+                {
+                    float alpha = _hovered ? 0.92f : (0.92f * _idlePulse);
+                    var col = new Color(1f, 0.90f, 0.50f, alpha);
+                    _colliderOutline.startColor = col;
+                    _colliderOutline.endColor = col;
+                    _colliderOutline.widthMultiplier = _hovered ? 0.035f : Mathf.Lerp(0.030f, 0.050f, _idlePulse);
+                    _colliderOutline.enabled = true;
+                }
+            }
+            else if (_colliderOutline != null)
+            {
+                _colliderOutline.enabled = false;
             }
 
+            if (_renderer == null) return;
+
+            float boost = _hovered ? 1f : Mathf.Lerp(0f, 0.85f, _idlePulse);
             if (_renderer.sharedMaterial != null && _renderer.sharedMaterial.HasProperty(HighlightProp))
             {
                 _mpb ??= new MaterialPropertyBlock();
                 _renderer.GetPropertyBlock(_mpb);
-                _mpb.SetFloat(HighlightProp, hovered ? 1f : 0f);
+                _mpb.SetFloat(HighlightProp, boost);
                 _renderer.SetPropertyBlock(_mpb);
             }
             else
             {
-                _renderer.color = hovered
-                    ? new Color(Mathf.Min(1f, _baseColor.r + 0.18f), Mathf.Min(1f, _baseColor.g + 0.18f), Mathf.Min(1f, _baseColor.b + 0.18f), _baseColor.a)
-                    : _baseColor;
+                float add = 0.22f * boost;
+                _renderer.color = new Color(
+                    Mathf.Min(1f, _baseColor.r + add),
+                    Mathf.Min(1f, _baseColor.g + add * 0.92f),
+                    Mathf.Min(1f, _baseColor.b + add * 0.65f),
+                    _baseColor.a);
             }
         }
 

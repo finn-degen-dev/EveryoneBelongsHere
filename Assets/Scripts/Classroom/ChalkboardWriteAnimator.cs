@@ -15,9 +15,9 @@ namespace EveryoneBelongsHere.Classroom
         // Isometric chalkboard slope in Unity bottom-up UV space (dy/dx = -0.603 -> down = -(y + 0.603 * x))
         private const float IsometricSlope = 0.603f;
 
-        [SerializeField] private float charWriteDuration = 0.42f;
-        [SerializeField] private float charPauseDuration = 0.13f;
-        [SerializeField] private float strokeSoftness = 0.055f;
+        [SerializeField] private float charWriteDuration = 0.95f;
+        [SerializeField] private float charPauseDuration = 0.30f;
+        [SerializeField] private float strokeSoftness = 0.09f;
         [SerializeField] private bool playChalkAudio = true;
 
         private SpriteRenderer _sr;

@@ -39,7 +39,7 @@ namespace EveryoneBelongsHere.Classroom
 
         private string _currentRoom = ClassroomId;
         private Vector3 _classroomTeacherPos = new Vector3(0.39f, -0.56f, 0f);
-        private Vector3 _officeTeacherPos = new Vector3(-1.60f, -1.80f, 0f);
+        private Vector3 _officeTeacherPos = new Vector3(2.34f, -1.80f, 0f);
         private bool _bound;
 
         public string CurrentRoom => _currentRoom;
@@ -174,6 +174,25 @@ namespace EveryoneBelongsHere.Classroom
 
         public void SyncOfficeCharacters() => SyncRoomProps();
 
+        public void ResetForNewGame()
+        {
+            EnsureBound();
+            _wasNameOnBoard = false;
+            _wasOfficeYumaPresent = false;
+            _wasYumaAtFront = false;
+            _wasYumaWalkingToSeat = false;
+            _classroomTeacherPos = new Vector3(0.39f, -0.56f, 0f);
+            _officeTeacherPos = new Vector3(2.34f, -1.80f, 0f);
+            _currentRoom = ClassroomId;
+            if (_teacher != null)
+            {
+                _teacher.transform.position = _classroomTeacherPos;
+                if (_teacherRb != null)
+                    _teacherRb.linearVelocity = Vector2.zero;
+            }
+            EnterRoom(ClassroomId);
+        }
+
         public void SyncRoomProps()
         {
             EnsureBound();
@@ -194,16 +213,16 @@ namespace EveryoneBelongsHere.Classroom
                         _officeYumaAnim.WalkPath(
                             new[]
                             {
-                                new Vector3(-1.95f, -1.75f, 0f),
-                                new Vector3(-0.70f, -2.55f, 0f),
-                                new Vector3(0.58f, -2.28f, 0f)
+                                new Vector3(2.69f, -1.75f, 0f),
+                                new Vector3(1.44f, -2.55f, 0f),
+                                new Vector3(0.16f, -2.28f, 0f)
                             },
                             speed: 2.0f,
-                            finalFacingX: -1f);
+                            finalFacingX: 1f);
                     }
                     else if (_officeYumaAnim != null)
                     {
-                        _officeYumaAnim.SnapIdleAt(new Vector3(0.58f, -2.28f, 0f), -1f);
+                        _officeYumaAnim.SnapIdleAt(new Vector3(0.16f, -2.28f, 0f), 1f);
                     }
                 }
                 else if (!showOfficeYuma)
@@ -254,10 +273,10 @@ namespace EveryoneBelongsHere.Classroom
                     _classroomYumaAnim?.WalkPath(
                         new[]
                         {
-                            new Vector3(2.65f, -1.25f, 0f),
-                            new Vector3(2.30f, -0.07f, 0f)
+                            new Vector3(2.45f, -0.92f, 0f),
+                            new Vector3(1.32f, -0.46f, 0f)
                         },
-                        speed: 2.0f,
+                        speed: 1.9f,
                         finalFacingX: 1f);
                 }
                 else if (showWalkSeat && !_wasYumaWalkingToSeat)
@@ -265,12 +284,12 @@ namespace EveryoneBelongsHere.Classroom
                     _classroomYumaStanding.SetActive(true);
                     Vector3 startPos = _wasYumaAtFront
                         ? _classroomYumaStanding.transform.position
-                        : new Vector3(2.30f, -0.07f, 0f);
+                        : new Vector3(1.32f, -0.46f, 0f);
                     _classroomYumaAnim?.WalkPath(
                         new[]
                         {
                             startPos,
-                            new Vector3(0.90f, -0.15f, 0f),
+                            new Vector3(0.85f, -0.30f, 0f),
                             new Vector3(-1.29f, -0.85f, 0f)
                         },
                         speed: 2.1f,
