@@ -8,8 +8,22 @@
       "condition": "posterSharedBelonging",
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "My grandfather read his diary beside General Nie and Mihoko. He said we remember so no child lives through 1940 again.",
+      "text": "My grandfather read his diary beside General Nie and Mihoko. ",
       "sfx": "react_hmm"
+    },
+    {
+      "id": "c5_sb_shared_thought_1",
+      "type": "dialogue",
+      "text": "He was actually impressed, you know? By Yuma's perspective.",
+      "speaker": "Teacher",
+      "portraitId": "student_b"
+    },
+    {
+      "id": "c5_sb_shared_edit_1",
+      "type": "dialogue",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "He said we remember so no child lives through 1940 again."
     },
     {
       "id": "c5_sb_other",
@@ -17,7 +31,14 @@
       "condition": "!posterSharedBelonging",
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "Thanks for keeping my grandfather's diary on the board. I still think about what Yūma brought from 1980."
+      "text": "Thanks for keeping my grandfather's diary on the board. "
+    },
+    {
+      "id": "c5_sb_other_edit_1",
+      "type": "dialogue",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "I still think about what Yūma brought from 1980."
     },
     {
       "id": "c5_sb_end",
