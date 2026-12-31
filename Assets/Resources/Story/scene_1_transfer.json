@@ -8,7 +8,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Everyone, this is Fujiwara Yūma. He was born and raised here in China, and he's joining Class 7-2 starting today.",
+      "text": "Everyone, this is Fujiwara Yūma. ",
       "effects": [
         {
           "flag": "yumaNameOnBoard",
@@ -21,11 +21,32 @@
       ]
     },
     {
+      "id": "s1_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Come on, Yuma, introduce your self a little to your classmates."
+    },
+    {
       "id": "s1_2",
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Hello. My name is Fujiwara Yūma. Please take care of me."
+      "text": "Hello. My name is Fujiwara Yūma. "
+    },
+    {
+      "id": "s1_2_edit_1",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "Me and my family just moved from Qingdao to Beijing. I was born in Japan and raised here in China. I like to play soccer and play piano."
+    },
+    {
+      "id": "s1_2_edit_2",
+      "type": "dialogue",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "请多多关照！(please take care of me!)"
     },
     {
       "id": "s1_3",
@@ -45,7 +66,7 @@
     {
       "id": "s1_4",
       "type": "thought",
-      "text": "I divide the class into groups of four for the exhibition. Yūma is assigned to Group 3 with Li Zixin and two classmates.",
+      "text": "I divide the class into groups of four for the exhibition. Yūma is assigned to Group 3 with Li Zixin and two other classmates.",
       "nextSequence": "scene_2_incident"
     }
   ]
