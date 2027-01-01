@@ -8,17 +8,41 @@
       "condition": "posterSharedBelonging",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "My parents stood by our board for ten minutes. Chen Haoran explained the diary to them. I feel like I belong here.",
+      "text": "My parents stood by our board for ten minutes.",
       "sfx": "react_ha"
+    },
+    {
+      "id": "c5_y_shared_edit_1",
+      "type": "dialogue",
+      "text": "And Chen Haoran explained the diary to them.",
+      "speaker": "Teacher",
+      "portraitId": "yuma"
+    },
+    {
+      "id": "c5_y_shared_edit_1_thought_1",
+      "type": "thought",
+      "text": "That awkward smile appears on his face again."
     },
     {
       "id": "c5_y_shield",
       "type": "dialogue",
       "condition": "posterTeacherCarried",
-      "speaker": "Yūma",
-      "portraitId": "yuma",
-      "text": "Thank you for presenting it so everyone listened. I just wish I'd been brave enough to stand up there myself.",
-      "sfx": "react_sigh"
+      "text": "Thank you for presenting it so everyone listened. ",
+      "sfx": "react_sigh",
+      "speaker": "Teacher",
+      "portraitId": "yuma"
+    },
+    {
+      "id": "c5_y_shield_thought_1",
+      "type": "thought",
+      "text": "He places his hand at the back of the head, as if the word \"thank you\" carries something more than just two words."
+    },
+    {
+      "id": "c5_y_shield_thought_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "teacher",
+      "text": "Thank <b>you</b>, for trying. It's you who saw the story from a different perspective. Well done!"
     },
     {
       "id": "c5_y_imbalanced",
@@ -26,12 +50,31 @@
       "condition": "posterImbalanced",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "Maybe next term we'll have time to fit everything side by side. I still want them to read my mom's notes."
+      "text": "Maybe next term we'll have time to fit everything side by side...? I still want them to read my mom's notes."
     },
     {
       "id": "c5_y_parents",
       "type": "thought",
-      "text": "Across the room, Yūma's mother rests a hand on his shoulder and bows softly toward Class 7-2: \"本当にありがとう。\" (\"Thank you so much.\")"
+      "text": "Across the room, Yūma's mother rests a hand on his shoulder and bows softly toward Class 7-2."
+    },
+    {
+      "id": "c5_y_parents_edit_1",
+      "type": "dialogue",
+      "speaker": "Teacher",
+      "portraitId": "yuma_mother",
+      "text": "And thank you, all of you. "
+    },
+    {
+      "id": "c5_y_parents_edit_1_thought_1",
+      "type": "thought",
+      "text": "And then she tilts her head towards you, a warm smile across her face."
+    },
+    {
+      "id": "c5_y_parents_edit_1_thought__1",
+      "type": "dialogue",
+      "text": "Everyone belongs here.",
+      "speaker": "Teacher",
+      "portraitId": "teacher"
     },
     {
       "id": "c5_y_end",
