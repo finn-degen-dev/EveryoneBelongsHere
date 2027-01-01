@@ -8,13 +8,27 @@
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
       "sfx": "react_hmm",
-      "text": "My grandfather lived through August 1940 in Shanxi, Teacher. He was twelve, just like us. I brought his diary page for our poster.",
+      "text": "My grandfather lived through August 1940 in Shanxi, Teacher. ",
       "effects": [
         {
           "flag": "investigated_student_b",
           "flagValue": true
         }
       ]
+    },
+    {
+      "id": "c2_sb_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "He was twelve, just like us. "
+    },
+    {
+      "id": "c2_sb_1_edit_1_edit_1",
+      "type": "dialogue",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "I brought his diary page for our poster, not the actual one though, a copy"
     },
     {
       "id": "c2_sb_1b",
@@ -28,7 +42,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Remembering what your grandfather endured is important. Treating a classmate born here unfairly isn't the same thing.",
+      "text": "Remembering what your grandfather endured is important. Treating a classmate unfairly isn't the same thing.",
       "choices": [
         {
           "text": "Acknowledge his family's history while holding the boundary.",
@@ -61,7 +75,7 @@
       "type": "dialogue",
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "...I guess. I didn't think he'd actually hear it."
+      "text": "...I guess. I didn't think he'd actually care."
     },
     {
       "id": "c2_sb_resp1_end",
