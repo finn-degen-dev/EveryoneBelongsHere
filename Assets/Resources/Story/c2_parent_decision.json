@@ -18,7 +18,7 @@
     {
       "id": "c2_pd_intro_thought_1",
       "type": "thought",
-      "text": "Phew... I realize they had no idea he was skipping class."
+      "text": "puh...I realize they had no idea he was skipping class."
     },
     {
       "id": "c2_pd_mother_ask",
@@ -38,14 +38,14 @@
     {
       "id": "c2_pd_choice_edit_1_edit_1_e_1",
       "type": "thought",
-      "text": "I try to speak as clearly as possible."
+      "text": "I try to speak as clear as possible."
     },
     {
       "id": "c2_pd_choice_edit_1_edit_1_e_2",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "He wasn't coming to history class the last few days. I just want to know if anything's wrong."
+      "text": "He wasn't coming to history class the last few days. I just wanna know if anything's wrong."
     },
     {
       "id": "c2_pd_choice",

@@ -22,7 +22,7 @@
     {
       "id": "s2_1b",
       "type": "thought",
-      "text": "When I was writing down the instructions for the posters, I heard the students chattering under their breath..."
+      "text": "When I was writing the instruction for the posters down, I heard the students chattering under their breath..."
     },
     {
       "id": "s2_2",
@@ -133,7 +133,7 @@
     {
       "id": "s2_resp_immediate_thought_1",
       "type": "thought",
-      "text": "<b>Zixin</b> nudges <b>Haoran</b>, but <b>Haoran</b> doesn't stand up.",
+      "text": "<b>Zixin</b> nudges <b>Haoran</b>, but <b>Haoran</b> didn't stand up.",
       "nextSequence": "scene_3_after_class"
     },
     {
@@ -149,7 +149,7 @@
     {
       "id": "s2_resp_class_thought_1_thou_1",
       "type": "thought",
-      "text": "But shortly after, he looks up, giving me an awkward smile.",
+      "text": "But shortly after, he looks up, giving me a quite awkward smile.",
       "nextSequence": "scene_3_after_class"
     },
     {

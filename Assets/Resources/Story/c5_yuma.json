@@ -38,7 +38,7 @@
       "id": "c5_y_shield_thought_1",
       "type": "thought",
       "condition": "posterTeacherCarried",
-      "text": "He places his hand at the back of his head, as if the word \"thank you\" carries something more than just two words."
+      "text": "He places his hand at the back of the head, as if the word \"thank you\" carries something more than just two words."
     },
     {
       "id": "c5_y_shield_thought_1_edit_1",
@@ -71,7 +71,7 @@
     {
       "id": "c5_y_parents_edit_1_thought_1",
       "type": "thought",
-      "text": "And then she tilts her head toward me, a warm smile across her face."
+      "text": "And then she tilts her head towards you, a warm smile across her face."
     },
     {
       "id": "c5_y_parents_edit_1_thought__1",

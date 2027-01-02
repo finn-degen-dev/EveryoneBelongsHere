@@ -22,7 +22,7 @@
       "id": "c5_sa_1_edit_1_thought_1",
       "type": "thought",
       "condition": "posterSharedBelonging",
-      "text": "Zixin's finger hovers over the red threads on the poster."
+      "text": "Zixin's finger hovering over those red threads on the poster."
     },
     {
       "id": "c5_sa_other",
@@ -36,7 +36,7 @@
       "id": "c5_sa_other_thought_1",
       "type": "thought",
       "condition": "!posterSharedBelonging",
-      "text": "She smiles at me, almost like a promise."
+      "text": "And then she smiled, to you, like a promise."
     },
     {
       "id": "c5_sa_end",
