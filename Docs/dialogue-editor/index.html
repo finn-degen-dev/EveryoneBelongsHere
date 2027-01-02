@@ -1768,16 +1768,24 @@
           "bridgeCompleteSpeaker", "bridgeCompleteLine",
         ].filter((k) => Object.prototype.hasOwnProperty.call(data, k));
 
+        const boldToolsHtml = (key, text) => `
+          <div class="text-tools">
+            <button class="btn small" type="button" data-bold-key="${escapeHtml(key)}" title="Wrap selection in <b>…</b>"><b>B</b> Bold</button>
+            <span data-count-key="${escapeHtml(key)}">${(text || "").length} chars</span>
+          </div>
+          <div class="preview-strip ${state.showPreview ? "" : "hidden"}" data-preview data-preview-key="${escapeHtml(key)}">${formatGamePreview(text || "")}</div>`;
+
         let html = `<div class="steps-wrap">`;
         html += `<div class="section-heading">Board Header &amp; Prompts</div><div class="board-card-box">`;
         for (const k of topFields) {
           if (!matchesQuery(query, k, data[k])) continue;
           const isLong = String(data[k]).length > 40 || k.endsWith("Line") || k === "subtitle" || k.startsWith("memoryEcho");
+          const bKey = `top:${k}`;
           html += `<label class="field">${escapeHtml(k)}
             ${isLong
-              ? `<textarea class="game-font" data-board-top="${escapeHtml(k)}">${escapeHtml(data[k] || "")}</textarea>`
+              ? `<textarea class="game-font" data-board-top="${escapeHtml(k)}" data-ta-key="${escapeHtml(bKey)}">${escapeHtml(data[k] || "")}</textarea>`
               : `<input type="text" data-board-top="${escapeHtml(k)}" value="${escapeHtml(data[k] || "")}" />`}
-          </label>`;
+          </label>${isLong ? boldToolsHtml(bKey, data[k]) : ""}`;
         }
         html += `</div>`;
 
@@ -1797,6 +1805,7 @@
               <input type="text" data-card-label="${ci}" value="${escapeHtml(card.label || "")}" />
             </label>`;
           (card.inspectLines || []).forEach((line, li) => {
+            const bKey = `cl:${ci}:${li}`;
             html += `<div class="step-card ${line.isThought ? "thought" : ""}" style="box-shadow:none;">
               <div class="avatar-box ${line.isThought ? "" : "clickable"}" data-card-avatar="${ci}-${li}" ${line.isThought ? "" : `title="Click to pick portrait"`}>
                 ${line.isThought ? '<span class="placeholder">thought</span>' : avatarHtml(line.portraitId)}
@@ -1812,8 +1821,8 @@
                   </label>
                 </div>`}
                 <label class="field">Text
-                  <textarea class="game-font" data-cl-bind="text" data-ci="${ci}" data-li="${li}">${escapeHtml(line.text || "")}</textarea>
-                </label>
+                  <textarea class="game-font" data-cl-bind="text" data-ci="${ci}" data-li="${li}" data-ta-key="${escapeHtml(bKey)}">${escapeHtml(line.text || "")}</textarea>
+                </label>${boldToolsHtml(bKey, line.text)}
               </div>
             </div>`;
           });
@@ -1824,6 +1833,7 @@
           html += `<div class="section-heading">Bilingual Kanji / Hanzi Tabs</div>`;
           data.bilingualTabs.forEach((tab, ti) => {
             if (!matchesQuery(query, tab.id, tab.jpText, tab.cnText, tab.yumaBubble)) return;
+            const bKey = `tab:${ti}`;
             html += `<div class="board-card-box">
               <div class="meta-row"><span class="badge type">Tab</span><span class="badge">${escapeHtml(tab.id)}</span></div>
               <div class="row-2">
@@ -1835,8 +1845,8 @@
                 </label>
               </div>
               <label class="field">Yūma's line (yumaBubble)
-                <textarea class="game-font" data-tab-bind="yumaBubble" data-ti="${ti}">${escapeHtml(tab.yumaBubble || "")}</textarea>
-              </label>
+                <textarea class="game-font" data-tab-bind="yumaBubble" data-ti="${ti}" data-ta-key="${escapeHtml(bKey)}">${escapeHtml(tab.yumaBubble || "")}</textarea>
+              </label>${boldToolsHtml(bKey, tab.yumaBubble)}
             </div>`;
           });
         }
@@ -1845,19 +1855,41 @@
           html += `<div class="section-heading">Red-Thread Bridges</div>`;
           data.bridges.forEach((br, bi) => {
             if (!matchesQuery(query, br.id, br.label, br.reaction)) return;
+            const bKey = `br:${bi}`;
             html += `<div class="board-card-box">
               <div class="meta-row"><span class="badge type">Bridge</span><span class="badge">${escapeHtml(br.id)}</span><span class="badge logic">${escapeHtml(br.fromCardId)} ↔ ${escapeHtml(br.toCardId)}</span></div>
               <label class="field">Label
                 <input type="text" data-br-bind="label" data-bi="${bi}" value="${escapeHtml(br.label || "")}" />
               </label>
               <label class="field">Reaction line
-                <textarea class="game-font" data-br-bind="reaction" data-bi="${bi}">${escapeHtml(br.reaction || "")}</textarea>
-              </label>
+                <textarea class="game-font" data-br-bind="reaction" data-bi="${bi}" data-ta-key="${escapeHtml(bKey)}">${escapeHtml(br.reaction || "")}</textarea>
+              </label>${boldToolsHtml(bKey, br.reaction)}
             </div>`;
           });
         }
         html += `</div>`;
         root.innerHTML = html;
+
+        const updateBoardPreview = (key, val) => {
+          if (!key) return;
+          const cnt = root.querySelector(`[data-count-key="${CSS.escape(key)}"]`);
+          if (cnt) cnt.textContent = `${val.length} chars`;
+          const prev = root.querySelector(`[data-preview-key="${CSS.escape(key)}"]`);
+          if (prev) prev.innerHTML = formatGamePreview(val);
+        };
+
+        root.querySelectorAll("[data-bold-key]").forEach((btn) => {
+          btn.onclick = () => {
+            const key = btn.dataset.boldKey;
+            const ta = root.querySelector(`textarea[data-ta-key="${CSS.escape(key)}"]`);
+            if (!ta) return;
+            const start = ta.selectionStart, end = ta.selectionEnd, val = ta.value;
+            const sel = val.slice(start, end) || "text";
+            ta.value = val.slice(0, start) + `<b>${sel}</b>` + val.slice(end);
+            ta.dispatchEvent(new Event("input"));
+            ta.focus();
+          };
+        });
 
         root.querySelectorAll("[data-card-avatar].clickable").forEach((box) => {
           box.onclick = () => {
@@ -1870,7 +1902,11 @@
           };
         });
         root.querySelectorAll("[data-board-top]").forEach((inp) => {
-          inp.addEventListener("input", () => { data[inp.dataset.boardTop] = inp.value; markDirty(); });
+          inp.addEventListener("input", () => {
+            data[inp.dataset.boardTop] = inp.value;
+            updateBoardPreview(inp.dataset.taKey, inp.value);
+            markDirty();
+          });
         });
         root.querySelectorAll("[data-card-label]").forEach((inp) => {
           inp.addEventListener("input", () => { data.cards[Number(inp.dataset.cardLabel)].label = inp.value; markDirty(); });
@@ -1886,15 +1922,24 @@
               if (spkInp) spkInp.value = data.cards[ci].inspectLines[li].speaker || "";
             } else {
               data.cards[ci].inspectLines[li][key] = inp.value;
+              if (key === "text") updateBoardPreview(inp.dataset.taKey, inp.value);
             }
             markDirty();
           });
         });
         root.querySelectorAll("[data-tab-bind]").forEach((inp) => {
-          inp.addEventListener("input", () => { data.bilingualTabs[Number(inp.dataset.ti)][inp.dataset.tabBind] = inp.value; markDirty(); });
+          inp.addEventListener("input", () => {
+            data.bilingualTabs[Number(inp.dataset.ti)][inp.dataset.tabBind] = inp.value;
+            updateBoardPreview(inp.dataset.taKey, inp.value);
+            markDirty();
+          });
         });
         root.querySelectorAll("[data-br-bind]").forEach((inp) => {
-          inp.addEventListener("input", () => { data.bridges[Number(inp.dataset.bi)][inp.dataset.brBind] = inp.value; markDirty(); });
+          inp.addEventListener("input", () => {
+            data.bridges[Number(inp.dataset.bi)][inp.dataset.brBind] = inp.value;
+            updateBoardPreview(inp.dataset.taKey, inp.value);
+            markDirty();
+          });
         });
       }
 
