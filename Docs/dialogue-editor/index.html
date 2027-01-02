@@ -1181,8 +1181,35 @@
         return { incoming, stepIdToIdx, branchChain };
       }
 
+      function findNearestDialogueSpeaker(steps, fromIdx) {
+        for (let k = fromIdx; k >= 0; k--) {
+          const st = steps[k];
+          const stType = (st.type || "dialogue").toLowerCase();
+          if (stType === "free_roam" || stType === "puzzle" || stType === "intertitle" || stType === "title_card") break;
+          if (stType === "dialogue" && (st.speaker || st.portraitId)) {
+            return {
+              speaker: st.speaker || "Teacher",
+              portraitId: st.portraitId || "teacher",
+            };
+          }
+        }
+        return { speaker: "Teacher", portraitId: "teacher" };
+      }
+
+      function applyPortraitChange(target, val) {
+        target.portraitId = val;
+        const opt = PORTRAIT_OPTIONS.find((o) => o.value === val);
+        if (opt && opt.defaultSpeaker && (!target.speaker || PORTRAIT_OPTIONS.some((o) => o.defaultSpeaker === target.speaker))) {
+          target.speaker = opt.defaultSpeaker;
+        }
+      }
+
       function insertStepAfter(steps, idx, newStep) {
         const ref = steps[idx];
+        // Keep new lines inside the same conditional branch!
+        if (ref.condition && !newStep.condition) {
+          newStep.condition = ref.condition;
+        }
         // Move branch exit link forward so the game plays the new line before exiting/rejoining!
         if (ref.nextSequence) {
           newStep.nextSequence = ref.nextSequence;
@@ -1546,11 +1573,7 @@
           box.onclick = () => {
             const idx = Number(box.dataset.avatar);
             openPortraitPicker(steps[idx].portraitId, (val) => {
-              steps[idx].portraitId = val;
-              const opt = PORTRAIT_OPTIONS.find((o) => o.value === val);
-              if (opt && opt.defaultSpeaker && (!steps[idx].speaker || PORTRAIT_OPTIONS.some((o) => o.defaultSpeaker === steps[idx].speaker))) {
-                steps[idx].speaker = opt.defaultSpeaker;
-              }
+              applyPortraitChange(steps[idx], val);
               markDirty();
               renderWorkspace();
             });
@@ -1567,10 +1590,14 @@
           const idx = Number(inp.dataset.idx);
           const key = inp.dataset.bind;
           inp.addEventListener("input", () => {
-            steps[idx][key] = inp.value;
             if (key === "portraitId") {
+              applyPortraitChange(steps[idx], inp.value);
               const box = root.querySelector(`[data-avatar="${idx}"]`);
               if (box) box.innerHTML = avatarHtml(inp.value);
+              const spkInp = root.querySelector(`input[data-bind="speaker"][data-idx="${idx}"]`);
+              if (spkInp) spkInp.value = steps[idx].speaker || "";
+            } else {
+              steps[idx][key] = inp.value;
             }
             if (key === "text") {
               const cnt = root.querySelector(`[data-count="${idx}"]`);
@@ -1650,8 +1677,9 @@
             const s = steps[idx];
             if (s.type === "thought") {
               s.type = "dialogue";
-              if (!s.speaker) s.speaker = "Teacher";
-              if (!s.portraitId) s.portraitId = "teacher";
+              const fallback = findNearestDialogueSpeaker(steps, idx - 1);
+              if (!s.speaker) s.speaker = fallback.speaker;
+              if (!s.portraitId) s.portraitId = fallback.portraitId;
             } else {
               s.type = "thought";
               delete s.speaker;
@@ -1680,11 +1708,12 @@
             const idx = Number(btn.dataset.insertDialogue);
             const ref = steps[idx];
             const newId = uniqueStepId(steps, `${ref.id || "line"}_edit`);
+            const inherited = findNearestDialogueSpeaker(steps, idx);
             insertStepAfter(steps, idx, {
               id: newId,
               type: "dialogue",
-              speaker: ref.speaker || "Teacher",
-              portraitId: ref.portraitId || "teacher",
+              speaker: inherited.speaker,
+              portraitId: inherited.portraitId,
               text: ""
             });
             markDirty();
@@ -1833,9 +1862,7 @@
           box.onclick = () => {
             const [ci, li] = box.dataset.cardAvatar.split("-").map(Number);
             openPortraitPicker(data.cards[ci].inspectLines[li].portraitId, (val) => {
-              data.cards[ci].inspectLines[li].portraitId = val;
-              const opt = PORTRAIT_OPTIONS.find((o) => o.value === val);
-              if (opt && opt.defaultSpeaker) data.cards[ci].inspectLines[li].speaker = opt.defaultSpeaker;
+              applyPortraitChange(data.cards[ci].inspectLines[li], val);
               markDirty();
               renderWorkspace();
             });
@@ -1850,10 +1877,14 @@
         root.querySelectorAll("[data-cl-bind]").forEach((inp) => {
           const ci = Number(inp.dataset.ci), li = Number(inp.dataset.li), key = inp.dataset.clBind;
           inp.addEventListener("input", () => {
-            data.cards[ci].inspectLines[li][key] = inp.value;
             if (key === "portraitId") {
+              applyPortraitChange(data.cards[ci].inspectLines[li], inp.value);
               const box = root.querySelector(`[data-card-avatar="${ci}-${li}"]`);
               if (box) box.innerHTML = avatarHtml(inp.value);
+              const spkInp = root.querySelector(`input[data-cl-bind="speaker"][data-ci="${ci}"][data-li="${li}"]`);
+              if (spkInp) spkInp.value = data.cards[ci].inspectLines[li].speaker || "";
+            } else {
+              data.cards[ci].inspectLines[li][key] = inp.value;
             }
             markDirty();
           });
