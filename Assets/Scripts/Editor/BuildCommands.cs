@@ -10,6 +10,14 @@ namespace EveryoneBelongsHere.Editor
 {
     public static class BuildCommands
     {
+        public static void BuildWebGL()
+        {
+            string res = BuildPlayer("webgl");
+            Debug.Log("[BuildCommands] " + res);
+            if (!res.Contains("result=Succeeded"))
+                EditorApplication.Exit(1);
+        }
+
         [CliCommand("build", "player", "Build player for linux|windows|macos|webgl into Builds/<target>", MainThreadRequired = true)]
         public static string BuildPlayer(string target = "webgl")
         {
