@@ -3,6 +3,20 @@
   "sceneId": "chapter_2",
   "steps": [
     {
+      "id": "c2_sb_repeat",
+      "type": "dialogue",
+      "condition": "investigated_student_b",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "I'm just going to focus on my grandfather's diary page for now, Teacher.",
+      "nextStepId": "c2_sb_repeat_end"
+    },
+    {
+      "id": "c2_sb_repeat_end",
+      "type": "free_roam",
+      "condition": "investigated_student_b"
+    },
+    {
       "id": "c2_sb_1",
       "type": "dialogue",
       "speaker": "Chen Haoran",

@@ -135,8 +135,11 @@ namespace EveryoneBelongsHere.Classroom
             _colliderOutline.positionCount = pts.Length;
             _colliderOutline.SetPositions(pts);
             _colliderOutline.widthMultiplier = 0.035f;
-            _colliderOutline.sortingOrder = 25;
-            _colliderOutline.sharedMaterial = new Material(Shader.Find("Sprites/Default"));
+            _colliderOutline.sortingOrder = 200;
+            Shader outlineShader = Shader.Find("Sprites/Default")
+                ?? Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (outlineShader != null)
+                _colliderOutline.sharedMaterial = new Material(outlineShader);
             var col = new Color(1f, 0.90f, 0.58f, 0.9f);
             _colliderOutline.startColor = col;
             _colliderOutline.endColor = col;

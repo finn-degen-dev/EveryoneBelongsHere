@@ -3,6 +3,20 @@
   "sceneId": "chapter_2",
   "steps": [
     {
+      "id": "c2_sa_repeat",
+      "type": "dialogue",
+      "condition": "investigated_student_a",
+      "speaker": "Li Zixin",
+      "portraitId": "student_a",
+      "text": "I'll let you know if the kids from Class 7-3 come back around, Teacher.",
+      "nextStepId": "c2_sa_repeat_end"
+    },
+    {
+      "id": "c2_sa_repeat_end",
+      "type": "free_roam",
+      "condition": "investigated_student_a"
+    },
+    {
       "id": "c2_sa_1",
       "type": "dialogue",
       "speaker": "Li Zixin",

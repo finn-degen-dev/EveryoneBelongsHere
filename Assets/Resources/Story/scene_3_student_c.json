@@ -3,6 +3,20 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
+      "id": "sc_repeat",
+      "type": "dialogue",
+      "condition": "confrontedWhisperer",
+      "speaker": "Wang Xinyi",
+      "portraitId": "student_c",
+      "text": "...Sorry again, Teacher. I won't say that anymore.",
+      "nextStepId": "sc_repeat_end"
+    },
+    {
+      "id": "sc_repeat_end",
+      "type": "free_roam",
+      "condition": "confrontedWhisperer"
+    },
+    {
       "id": "sc_1",
       "type": "dialogue",
       "speaker": "Wang Xinyi",

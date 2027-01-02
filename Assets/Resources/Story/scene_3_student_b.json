@@ -3,6 +3,20 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
+      "id": "sb_repeat",
+      "type": "dialogue",
+      "condition": "spokeToStudentBAfterClass",
+      "speaker": "Chen Haoran",
+      "portraitId": "student_b",
+      "text": "I heard you, Teacher. We'll focus on the exhibition.",
+      "nextStepId": "sb_repeat_end"
+    },
+    {
+      "id": "sb_repeat_end",
+      "type": "free_roam",
+      "condition": "spokeToStudentBAfterClass"
+    },
+    {
       "id": "sb_1",
       "type": "dialogue",
       "speaker": "Chen Haoran",

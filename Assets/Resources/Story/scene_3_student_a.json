@@ -3,6 +3,20 @@
   "sceneId": "scene_3_after_class",
   "steps": [
     {
+      "id": "sa_repeat",
+      "type": "dialogue",
+      "condition": "spokeToStudentAAfterClass",
+      "speaker": "Li Zixin",
+      "portraitId": "student_a",
+      "text": "I'll try to talk with the others about the poster before next period, Teacher.",
+      "nextStepId": "sa_repeat_end"
+    },
+    {
+      "id": "sa_repeat_end",
+      "type": "free_roam",
+      "condition": "spokeToStudentAAfterClass"
+    },
+    {
       "id": "sa_1",
       "type": "dialogue",
       "speaker": "Li Zixin",

@@ -3,6 +3,20 @@
   "sceneId": "chapter_2",
   "steps": [
     {
+      "id": "c2_sc_repeat",
+      "type": "dialogue",
+      "condition": "investigated_student_c",
+      "speaker": "Wang Xinyi",
+      "portraitId": "student_c",
+      "text": "I don't have anything else to share right now, Teacher.",
+      "nextStepId": "c2_sc_repeat_end"
+    },
+    {
+      "id": "c2_sc_repeat_end",
+      "type": "free_roam",
+      "condition": "investigated_student_c"
+    },
+    {
       "id": "c2_sc_safe",
       "type": "dialogue",
       "condition": "classroomSafety >= 0",
@@ -11,6 +25,7 @@
       "text": "Teacher... it wasn't just our class. Someone wrote something on a scrap of paper near the bike racks too.",
       "effects": [
         { "flag": "bullyingInvestigated", "flagValue": true },
+        { "flag": "investigated_student_c", "flagValue": true },
         { "stat": "peerUnderstanding", "delta": 1 }
       ]
     },

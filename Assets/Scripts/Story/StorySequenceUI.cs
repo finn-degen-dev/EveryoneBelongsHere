@@ -44,8 +44,11 @@ namespace EveryoneBelongsHere.Story
         private Image _intertitleBgImage;
         private Image _intertitleScrim;
         private TextMeshProUGUI _intertitleText;
+        private GameObject _titleCardGroup;
         private TextMeshProUGUI _titleHeaderText;
         private TextMeshProUGUI _titleSubText;
+        private GameObject _titleDivider;
+        private TextMeshProUGUI _titleTaglineText;
         private TextMeshProUGUI _titleChapterText;
         private TextMeshProUGUI _continueHintText;
 
@@ -135,9 +138,7 @@ namespace EveryoneBelongsHere.Story
         {
             HideAll();
             _intertitlePanel.SetActive(true);
-            _titleHeaderText.gameObject.SetActive(false);
-            _titleSubText.gameObject.SetActive(false);
-            _titleChapterText.gameObject.SetActive(false);
+            _titleCardGroup.SetActive(false);
 
             Sprite bg = !string.IsNullOrEmpty(bgImage) ? Resources.Load<Sprite>($"Art/Intro/{bgImage}") : null;
             _intertitleBgImage.gameObject.SetActive(bg != null);
@@ -157,20 +158,30 @@ namespace EveryoneBelongsHere.Story
             _intertitlePanel.SetActive(true);
             _intertitleBgImage.gameObject.SetActive(false);
             _intertitleScrim.color = new Color(0.04f, 0.04f, 0.06f, 0.96f);
+            _intertitleText.gameObject.SetActive(false);
+            _titleCardGroup.SetActive(true);
 
-            _titleHeaderText.gameObject.SetActive(!string.IsNullOrEmpty(title));
+            bool hasTitle = !string.IsNullOrEmpty(title);
+            bool hasSubtitle = !string.IsNullOrEmpty(subtitle);
+            bool hasTagline = !string.IsNullOrEmpty(tagline);
+            bool hasChapter = !string.IsNullOrEmpty(chapter);
+
+            _titleHeaderText.gameObject.SetActive(hasTitle);
             SetTextWithSmartFont(_titleHeaderText, title);
 
-            _titleSubText.gameObject.SetActive(!string.IsNullOrEmpty(subtitle));
+            _titleSubText.gameObject.SetActive(hasSubtitle);
             SetTextWithSmartFont(_titleSubText, subtitle);
 
-            _intertitleText.gameObject.SetActive(!string.IsNullOrEmpty(tagline));
-            SetTextWithSmartFont(_intertitleText, tagline);
+            _titleDivider.SetActive((hasTitle || hasSubtitle) && (hasTagline || hasChapter));
 
-            _titleChapterText.gameObject.SetActive(!string.IsNullOrEmpty(chapter));
+            _titleTaglineText.gameObject.SetActive(hasTagline);
+            SetTextWithSmartFont(_titleTaglineText, tagline);
+
+            _titleChapterText.gameObject.SetActive(hasChapter);
             SetTextWithSmartFont(_titleChapterText, chapter);
 
             _continueHintText.gameObject.SetActive(false);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_titleCardGroup.GetComponent<RectTransform>());
         }
 
         public void ShowDialogue(string speaker, string portraitId)
@@ -407,14 +418,6 @@ namespace EveryoneBelongsHere.Story
             bgBtn.transition = Selectable.Transition.None;
             bgBtn.onClick.AddListener(() => _onBackgroundClick?.Invoke());
 
-            _titleHeaderText = CreateText("TitleHeader", _intertitlePanel.transform, 54, FontStyle.Normal, TextAnchor.MiddleCenter, Color.white);
-            if (TmpUiHelper.IntroFont != null) _titleHeaderText.font = TmpUiHelper.IntroFont;
-            SetAnchored(_titleHeaderText.rectTransform, new Vector2(0.1f, 0.58f), new Vector2(0.9f, 0.72f));
-
-            _titleSubText = CreateText("TitleSubtitle", _intertitlePanel.transform, 30, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.88f, 0.89f, 0.92f, 1f));
-            if (TmpUiHelper.IntroFont != null) _titleSubText.font = TmpUiHelper.IntroFont;
-            SetAnchored(_titleSubText.rectTransform, new Vector2(0.15f, 0.49f), new Vector2(0.85f, 0.58f));
-
             _intertitleText = CreateText("IntertitleBody", _intertitlePanel.transform, 40, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.98f, 0.97f, 0.95f, 1f));
             if (TmpUiHelper.IntroFont != null) _intertitleText.font = TmpUiHelper.IntroFont;
             var shadow = _intertitleText.gameObject.AddComponent<Shadow>();
@@ -423,9 +426,58 @@ namespace EveryoneBelongsHere.Story
             _intertitleText.raycastTarget = false;
             SetAnchored(_intertitleText.rectTransform, new Vector2(0.12f, 0.30f), new Vector2(0.88f, 0.70f));
 
-            _titleChapterText = CreateText("TitleChapter", _intertitlePanel.transform, 27, FontStyle.Italic, TextAnchor.MiddleCenter, new Color(0.80f, 0.84f, 0.90f, 1f));
+            // Dedicated non-overlapping VerticalLayoutGroup for title cards
+            _titleCardGroup = new GameObject("TitleCardGroup");
+            _titleCardGroup.transform.SetParent(_intertitlePanel.transform, false);
+            var groupRect = _titleCardGroup.AddComponent<RectTransform>();
+            SetAnchored(groupRect, new Vector2(0.10f, 0.14f), new Vector2(0.90f, 0.86f));
+            var vlg = _titleCardGroup.AddComponent<VerticalLayoutGroup>();
+            vlg.childAlignment = TextAnchor.MiddleCenter;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+            vlg.spacing = 22f;
+            vlg.padding = new RectOffset(0, 0, 24, 24);
+
+            _titleHeaderText = CreateText("TitleHeader", _titleCardGroup.transform, 56, FontStyle.Normal, TextAnchor.MiddleCenter, Color.white);
+            if (TmpUiHelper.IntroFont != null) _titleHeaderText.font = TmpUiHelper.IntroFont;
+            _titleHeaderText.raycastTarget = false;
+            _titleHeaderText.lineSpacing = 8f;
+
+            _titleSubText = CreateText("TitleSubtitle", _titleCardGroup.transform, 28, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.88f, 0.89f, 0.92f, 1f));
+            if (TmpUiHelper.IntroFont != null) _titleSubText.font = TmpUiHelper.IntroFont;
+            _titleSubText.raycastTarget = false;
+            _titleSubText.lineSpacing = 10f;
+
+            var divWrap = new GameObject("TitleDivider");
+            divWrap.transform.SetParent(_titleCardGroup.transform, false);
+            divWrap.AddComponent<RectTransform>();
+            var divLe = divWrap.AddComponent<LayoutElement>();
+            divLe.minHeight = 20f;
+            divLe.preferredHeight = 20f;
+            var divLine = CreatePanel("Line", divWrap.transform, new Color(0.88f, 0.85f, 0.78f, 0.35f));
+            divLine.GetComponent<Image>().raycastTarget = false;
+            var lineRect = divLine.GetComponent<RectTransform>();
+            lineRect.anchorMin = new Vector2(0.38f, 0.5f);
+            lineRect.anchorMax = new Vector2(0.62f, 0.5f);
+            lineRect.pivot = new Vector2(0.5f, 0.5f);
+            lineRect.sizeDelta = new Vector2(0f, 1.5f);
+            _titleDivider = divWrap;
+
+            _titleTaglineText = CreateText("TitleTagline", _titleCardGroup.transform, 30, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.96f, 0.94f, 0.90f, 1f));
+            if (TmpUiHelper.IntroFont != null) _titleTaglineText.font = TmpUiHelper.IntroFont;
+            var tagShadow = _titleTaglineText.gameObject.AddComponent<Shadow>();
+            tagShadow.effectColor = new Color(0f, 0f, 0f, 0.65f);
+            tagShadow.effectDistance = new Vector2(1.5f, -1.5f);
+            _titleTaglineText.raycastTarget = false;
+            _titleTaglineText.lineSpacing = 10f;
+
+            _titleChapterText = CreateText("TitleChapter", _titleCardGroup.transform, 24, FontStyle.Italic, TextAnchor.MiddleCenter, new Color(0.80f, 0.84f, 0.90f, 1f));
             if (TmpUiHelper.IntroFont != null) _titleChapterText.font = TmpUiHelper.IntroFont;
-            SetAnchored(_titleChapterText.rectTransform, new Vector2(0.15f, 0.22f), new Vector2(0.85f, 0.32f));
+            _titleChapterText.raycastTarget = false;
+            _titleChapterText.lineSpacing = 6f;
+            _titleCardGroup.SetActive(false);
 
             _continueHintText = CreateText("ContinueHint", _intertitlePanel.transform, 21, FontStyle.Normal, TextAnchor.MiddleCenter, new Color(0.82f, 0.82f, 0.84f, 1f));
             if (TmpUiHelper.IntroFont != null) _continueHintText.font = TmpUiHelper.IntroFont;

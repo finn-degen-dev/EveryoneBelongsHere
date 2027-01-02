@@ -6,11 +6,11 @@ namespace EveryoneBelongsHere.Classroom
 {
     /// <summary>
     /// Polls mouse hover/click on ClassroomHotspots only while free-roam is active,
-    /// and blinks all available hotspots gently after 30 seconds of player inactivity.
+    /// and blinks all available hotspots gently after 10 seconds without interaction.
     /// </summary>
     public sealed class ClassroomFreeRoamController : MonoBehaviour
     {
-        [SerializeField] private float idleHintDelay = 30f;
+        [SerializeField] private float idleHintDelay = 10f;
         [SerializeField] private float idleHintDuration = 4.2f;
 
         private bool _freeRoamActive;
@@ -18,8 +18,6 @@ namespace EveryoneBelongsHere.Classroom
         private float _idleTimer;
         private bool _blinking;
         private float _blinkElapsed;
-        private Vector2 _lastMousePos;
-        private bool _hasLastMousePos;
         private ClassroomHotspot[] _activeHotspots = System.Array.Empty<ClassroomHotspot>();
 
         public bool IsFreeRoamActive => _freeRoamActive;
@@ -34,7 +32,6 @@ namespace EveryoneBelongsHere.Classroom
         {
             _freeRoamActive = active;
             _idleTimer = 0f;
-            _hasLastMousePos = false;
             ClearIdleHints();
 
             if (!active && _currentHover != null)
@@ -99,13 +96,10 @@ namespace EveryoneBelongsHere.Classroom
             if (mouse == null || cam == null) return;
 
             Vector2 screenPos = mouse.position.ReadValue();
-            bool moved = _hasLastMousePos && (screenPos - _lastMousePos).sqrMagnitude > 4f;
-            bool keyPressed = kb != null && kb.anyKey.isPressed;
+            bool keyPressed = kb != null && kb.anyKey.wasPressedThisFrame;
             bool clicked = mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame;
-            _lastMousePos = screenPos;
-            _hasLastMousePos = true;
 
-            if (moved || keyPressed || clicked)
+            if (keyPressed || clicked)
             {
                 _idleTimer = 0f;
                 if (_blinking) ClearIdleHints();
