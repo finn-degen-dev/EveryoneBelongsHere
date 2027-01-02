@@ -967,6 +967,7 @@
         branch: "main",
         folder: "Assets/Resources/Story",
         token: "",
+        loadedBaseSha: null,
         files: {}, // filename -> { path, sha, originalText, data, dirty }
         activeFile: null,
         showPreview: true,
@@ -1996,17 +1997,20 @@
         btn.disabled = true;
         btn.textContent = "Loading…";
         try {
-          const entries = await ghFetch(`/repos/${state.repo}/contents/${state.folder}?ref=${encodeURIComponent(state.branch)}`);
+          const ref = await ghFetch(`/repos/${state.repo}/git/ref/heads/${encodeURIComponent(state.branch)}`);
+          const loadedBaseSha = ref.object.sha;
+          const entries = await ghFetch(`/repos/${state.repo}/contents/${state.folder}?ref=${encodeURIComponent(loadedBaseSha)}`);
           const jsonEntries = entries.filter((e) => e.type === "file" && e.name.endsWith(".json"));
           const loaded = {};
           for (let i = 0; i < jsonEntries.length; i += 8) {
             const batch = jsonEntries.slice(i, i + 8);
             await Promise.all(batch.map(async (entry) => {
-              const fileObj = await ghFetch(`/repos/${state.repo}/contents/${entry.path}?ref=${encodeURIComponent(state.branch)}`);
+              const fileObj = await ghFetch(`/repos/${state.repo}/contents/${entry.path}?ref=${encodeURIComponent(loadedBaseSha)}`);
               const text = b64DecodeUtf8(fileObj.content);
               loaded[entry.name] = { path: entry.path, sha: fileObj.sha, originalText: text, data: JSON.parse(text), dirty: false };
             }));
           }
+          state.loadedBaseSha = loadedBaseSha;
           state.files = loaded;
           state.mode = "github";
           state.activeFile = loaded["scene_0_prologue.json"] ? "scene_0_prologue.json" : Object.keys(loaded).sort()[0] || null;
@@ -2041,8 +2045,11 @@
         try {
           let targetBranch = state.branch;
           if (saveMode === "pr") {
-            const ref = await ghFetch(`/repos/${state.repo}/git/ref/heads/${encodeURIComponent(state.branch)}`);
-            const baseSha = ref.object.sha;
+            let baseSha = state.loadedBaseSha;
+            if (!baseSha) {
+              const ref = await ghFetch(`/repos/${state.repo}/git/ref/heads/${encodeURIComponent(state.branch)}`);
+              baseSha = ref.object.sha;
+            }
             const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
             targetBranch = `dialogue/edit-${stamp}`;
             await ghFetch(`/repos/${state.repo}/git/refs`, {
