@@ -8,7 +8,7 @@
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
       "sfx": "react_hmm",
-      "text": "My grandfather lived through August 1940 in Shanxi, Teacher. ",
+      "text": "My grandfather lived through August 1940 in Shanxi, Teacher.",
       "effects": [
         {
           "flag": "investigated_student_b",
@@ -21,14 +21,14 @@
       "type": "dialogue",
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "He was twelve, just like us. "
+      "text": "He was twelve, just like us."
     },
     {
       "id": "c2_sb_1_edit_1_edit_1",
       "type": "dialogue",
       "speaker": "Chen Haoran",
       "portraitId": "student_b",
-      "text": "I brought his diary page for our poster, not the actual one though, a copy"
+      "text": "I brought his diary page for our poster, not the actual one though, a copy."
     },
     {
       "id": "c2_sb_1b",

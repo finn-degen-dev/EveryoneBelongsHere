@@ -14,32 +14,36 @@
     {
       "id": "c5_y_shared_edit_1",
       "type": "dialogue",
-      "text": "And Chen Haoran explained the diary to them.",
-      "speaker": "Teacher",
-      "portraitId": "yuma"
+      "condition": "posterSharedBelonging",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
+      "text": "And Chen Haoran explained the diary to them."
     },
     {
       "id": "c5_y_shared_edit_1_thought_1",
       "type": "thought",
+      "condition": "posterSharedBelonging",
       "text": "That awkward smile appears on his face again."
     },
     {
       "id": "c5_y_shield",
       "type": "dialogue",
       "condition": "posterTeacherCarried",
-      "text": "Thank you for presenting it so everyone listened. ",
+      "speaker": "Yūma",
+      "portraitId": "yuma",
       "sfx": "react_sigh",
-      "speaker": "Teacher",
-      "portraitId": "yuma"
+      "text": "Thank you for presenting it so everyone listened."
     },
     {
       "id": "c5_y_shield_thought_1",
       "type": "thought",
-      "text": "He places his hand at the back of the head, as if the word \"thank you\" carries something more than just two words."
+      "condition": "posterTeacherCarried",
+      "text": "He places his hand at the back of his head, as if the word \"thank you\" carries something more than just two words."
     },
     {
       "id": "c5_y_shield_thought_1_edit_1",
       "type": "dialogue",
+      "condition": "posterTeacherCarried",
       "speaker": "Teacher",
       "portraitId": "teacher",
       "text": "Thank <b>you</b>, for trying. It's you who saw the story from a different perspective. Well done!"
@@ -60,14 +64,14 @@
     {
       "id": "c5_y_parents_edit_1",
       "type": "dialogue",
-      "speaker": "Teacher",
+      "speaker": "Yūma's Mother",
       "portraitId": "yuma_mother",
-      "text": "And thank you, all of you. "
+      "text": "And thank you, all of you."
     },
     {
       "id": "c5_y_parents_edit_1_thought_1",
       "type": "thought",
-      "text": "And then she tilts her head towards you, a warm smile across her face."
+      "text": "And then she tilts her head toward me, a warm smile across her face."
     },
     {
       "id": "c5_y_parents_edit_1_thought__1",
