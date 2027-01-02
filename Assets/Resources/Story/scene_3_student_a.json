@@ -21,7 +21,7 @@
       "type": "dialogue",
       "speaker": "Li Zixin",
       "portraitId": "student_a",
-      "text": "Teacher, are we really working with Fujiwara Yūma on the poster? Some kids are already talking.",
+      "text": "Teacher, are we really working with Fujiwara Yūma on the poster? Some classmates are already talking.",
       "sfx": "react_huh"
     },
     {
@@ -29,7 +29,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Yūma is your classmate. Our exhibition is about understanding history honestly, not blaming a 13-year-old for it.",
+      "text": "Yūma is also your classmate. Our exhibition is about understanding history honestly, not blaming him for it.",
       "effects": [
         {
           "stat": "peerUnderstanding",

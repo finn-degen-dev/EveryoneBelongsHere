@@ -42,7 +42,7 @@
       "condition": "parentOptionA",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "I don't think they understood what happened,"
+      "text": "I don't think they understood what happened."
     },
     {
       "id": "off_a_1b",
@@ -56,7 +56,7 @@
       "id": "off_a_2",
       "type": "thought",
       "condition": "parentOptionA",
-      "text": "He knows adults are concerned, but keeps his arms crossed, guarded and reluctant to explain everything at first."
+      "text": "He knows adults are concerned."
     },
     {
       "id": "off_b_1",
@@ -90,7 +90,7 @@
     {
       "id": "off_3_edit_1_edit_1",
       "type": "thought",
-      "text": "He shrugged his shoulders."
+      "text": "He shrugs his shoulders."
     },
     {
       "id": "off_4",
@@ -140,14 +140,14 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "Listen, this is important. What your classmates did, that name they called you, it is absolutely not permitted in my class. I am not suggesting that everyone should forget the suffering, but I want you to know, you shouldn't carry blame for history that happened before you were born."
+      "text": "Listen, this is important. What your classmates did, that name they called you, is absolutely not permitted in my class. I am not suggesting that everyone should forget the suffering, but you shouldn't carry blame for history that happened before you were born."
     },
     {
       "id": "off_4_opt1b",
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "How about you start researching, and bring me what you've got before next class? And we can go over it together and bring it to your classmates? Try come to history class though, it is not a must if you don't feel comfortable yet. But just note that you can't have too many absences on your sheet, ok?",
+      "text": "How about you start researching, and bring me what you've got before next class? We can go over it together before bringing it to your classmates. Try to come to history class though, it isn't a must if you don't feel comfortable yet, but you can't have too many absences on your sheet, ok?",
       "nextStepId": "off_5"
     },
     {
@@ -155,7 +155,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "I don't care what happened. Important is, that you start attending my classes and finish the poster on time. Otherwise you will get in trouble, and you wouldn't want that.",
+      "text": "I don't care what happened. What's important is that you start attending my classes and finish the poster on time. Otherwise you will get in trouble, and you wouldn't want that.",
       "nextStepId": "off_5"
     },
     {
@@ -163,7 +163,7 @@
       "type": "dialogue",
       "speaker": "Teacher",
       "portraitId": "teacher",
-      "text": "I know it must've been hard for you. But missing classes is not ok, you can start today and bring it to me first before presenting them to your classmates. Sounds good?",
+      "text": "I know it must've been hard for you. But missing classes is not okay. You can start today and bring it to me first before presenting it to your classmates. Sounds good?",
       "nextStepId": "off_5"
     },
     {
@@ -187,7 +187,7 @@
       "id": "off_end_card",
       "type": "title_card",
       "text": "Week 3: The Office Table",
-      "subtitle": "抗日战争70周年 (70th Anniversary of the War of Resistance) Exhibition Project",
+      "subtitle": "抗日战争70周年 (70th Anniversary of the Second Sino-Japanese War) Exhibition Project",
       "chapter": "Bridging the Language Together",
       "nextSequence": "chapter_3_start"
     }
