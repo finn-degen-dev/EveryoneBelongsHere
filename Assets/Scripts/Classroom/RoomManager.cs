@@ -29,6 +29,7 @@ namespace EveryoneBelongsHere.Classroom
         private bool _wasOfficeYumaPresent;
         private bool _wasYumaAtFront;
         private bool _wasYumaWalkingToSeat;
+        private bool _wasYumaWalkingOut;
         private GameObject _officeRoot;
         private GameObject _officeYuma;
         private YumaWalkAnimator _officeYumaAnim;
@@ -181,6 +182,7 @@ namespace EveryoneBelongsHere.Classroom
             _wasOfficeYumaPresent = false;
             _wasYumaAtFront = false;
             _wasYumaWalkingToSeat = false;
+            _wasYumaWalkingOut = false;
             _classroomTeacherPos = new Vector3(0.39f, -0.56f, 0f);
             _officeTeacherPos = new Vector3(2.34f, -1.80f, 0f);
             _currentRoom = ClassroomId;
@@ -263,8 +265,10 @@ namespace EveryoneBelongsHere.Classroom
 
             bool atFrontFlag = state.GetFlag("yumaStandingAtFront");
             bool walkSeatFlag = state.GetFlag("yumaWalkingToSeat");
+            bool walkOutFlag = state.GetFlag("yumaWalkingOut");
             bool showAtFront = !inOffice && atFrontFlag;
             bool showWalkSeat = !inOffice && !atFrontFlag && walkSeatFlag;
+            bool showWalkOut = !inOffice && !atFrontFlag && !walkSeatFlag && walkOutFlag;
             if (_classroomYumaStanding != null)
             {
                 if (showAtFront && !_wasYumaAtFront)
@@ -304,7 +308,28 @@ namespace EveryoneBelongsHere.Classroom
                             FindAnyObjectByType<ClassroomSeatingManager>()?.ApplySeating();
                         });
                 }
-                else if (!showAtFront && !showWalkSeat)
+                else if (showWalkOut && !_wasYumaWalkingOut)
+                {
+                    FindAnyObjectByType<ClassroomSeatingManager>()?.ApplySeating();
+                    _classroomYumaStanding.SetActive(true);
+                    _classroomYumaAnim?.WalkPath(
+                        new[]
+                        {
+                            new Vector3(-1.29f, -0.85f, 0f),
+                            new Vector3(0.85f, -0.30f, 0f),
+                            new Vector3(2.45f, -0.92f, 0f)
+                        },
+                        speed: 2.1f,
+                        finalFacingX: 1f,
+                        onArrived: () =>
+                        {
+                            state.SetFlag("yumaWalkingOut", false);
+                            _wasYumaWalkingOut = false;
+                            if (_classroomYumaStanding != null)
+                                _classroomYumaStanding.SetActive(false);
+                        });
+                }
+                else if (!showAtFront && !showWalkSeat && !showWalkOut)
                 {
                     _classroomYumaAnim?.StopWalk();
                     _classroomYumaStanding.SetActive(false);
@@ -314,6 +339,7 @@ namespace EveryoneBelongsHere.Classroom
             }
             _wasYumaAtFront = showAtFront;
             _wasYumaWalkingToSeat = showWalkSeat;
+            _wasYumaWalkingOut = showWalkOut;
         }
 
         private static GameObject FindRootInActiveScene(string name)

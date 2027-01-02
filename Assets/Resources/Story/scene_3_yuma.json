@@ -44,7 +44,17 @@
       "type": "thought",
       "text": "He shoulders his bag and leaves. I hope his group includes him, but the whispers haven't stopped.",
       "sfx": "footsteps",
-      "stopAmbience": true
+      "stopAmbience": true,
+      "effects": [
+        {
+          "flag": "yumaAbsent",
+          "flagValue": true
+        },
+        {
+          "flag": "yumaWalkingOut",
+          "flagValue": true
+        }
+      ]
     },
     {
       "id": "y6_title",

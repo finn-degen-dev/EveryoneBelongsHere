@@ -21,6 +21,10 @@
         {
           "flag": "yumaStandingAtFront",
           "flagValue": false
+        },
+        {
+          "flag": "yumaWalkingOut",
+          "flagValue": false
         }
       ]
     },
