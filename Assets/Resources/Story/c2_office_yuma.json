@@ -171,7 +171,7 @@
       "type": "dialogue",
       "speaker": "Yūma",
       "portraitId": "yuma",
-      "text": "...Okay. I brought a 1980 newspaper clipping and a reunion photo my mom kept, with Japanese notes in the margin.",
+      "text": "...Okay. I brought a 1980 newspaper clipping and a reunion photo my mom kept, with Japanese notes in the margin.\n#TODO\nhere he does not have it and he will bring it next time",
       "effects": [
         {
           "stat": "yumaTrust",
