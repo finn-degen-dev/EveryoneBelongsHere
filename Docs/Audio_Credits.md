@@ -6,7 +6,7 @@ All audio assets in `Assets/Resources/Audio/` are **CC0 1.0**, **Public Domain**
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `blip.wav` | `tick_001.wav` | Kenney Interface Sounds (via `Calinou/kenney-interface-sounds`) | Kenney.nl | Unmodified | CC0 1.0 |
 | `bell.wav` | `bong_001.wav` | Kenney Interface Sounds (via `Calinou/kenney-interface-sounds`) | Kenney.nl | Unmodified | CC0 1.0 |
-| `knock.ogg` | `chop.ogg` | Kenney RPG Audio (via `Boyquotes/kenney-rpg-audio-for-godot`) | Kenney.nl | Unmodified | CC0 1.0 |
+| `knock.ogg` | `Knocking_on_wood_or_door.ogg` (PDSounds #198) | PDSounds / Wikimedia Commons | stephan — https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg | Trimmed to version 1 (`0.18s–1.08s`), `+1.5 dB`, `0.02s` fade-in / `0.10s` fade-out | Public Domain |
 | `footsteps.ogg` | `footstep_0.ogg` | Kenney RPG Audio (via `Boyquotes/kenney-rpg-audio-for-godot`) | Kenney.nl | Unmodified | CC0 1.0 |
 | `ui_click.wav` | `click_002.wav` | Kenney Interface Sounds (via `Calinou/kenney-interface-sounds`) | Kenney.nl | Unmodified | CC0 1.0 |
 | `ui_hover.wav` | `scroll_001.wav` | Kenney Interface Sounds (via `Calinou/kenney-interface-sounds`) | Kenney.nl | Unmodified | CC0 1.0 |

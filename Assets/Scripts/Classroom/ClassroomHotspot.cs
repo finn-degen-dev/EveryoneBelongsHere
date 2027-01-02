@@ -16,6 +16,9 @@ namespace EveryoneBelongsHere.Classroom
         [SerializeField] private string sequenceId;
 
         private static readonly int HighlightProp = Shader.PropertyToID("_Highlight");
+        private static readonly int HighlightColorProp = Shader.PropertyToID("_HighlightColor");
+        private static readonly Color HoverOutlineColor = new Color(1f, 0.92f, 0.65f, 1f);
+        private static readonly Color HintOutlineColor = new Color(0.45f, 0.80f, 1f, 1f);
 
         private SpriteRenderer _renderer;
         private LineRenderer _colliderOutline;
@@ -62,14 +65,21 @@ namespace EveryoneBelongsHere.Classroom
 
         private void ApplyVisualState()
         {
-            bool showOutline = _hovered && _renderer == null || _idlePulse > 0.01f;
-            if (showOutline)
+            bool hasShaderOutline = _renderer != null &&
+                                    _renderer.sharedMaterial != null &&
+                                    _renderer.sharedMaterial.HasProperty(HighlightProp);
+
+            // Use the sprite's silhouette shader outline whenever available;
+            // only fall back to the collider LineRenderer for invisible hotspots (e.g. door/boards).
+            bool showBoxOutline = !hasShaderOutline && (_hovered || _idlePulse > 0.01f);
+            if (showBoxOutline)
             {
                 EnsureColliderOutline();
                 if (_colliderOutline != null)
                 {
                     float alpha = _hovered ? 0.92f : (0.92f * _idlePulse);
-                    var col = new Color(1f, 0.90f, 0.50f, alpha);
+                    Color tint = _hovered ? HoverOutlineColor : HintOutlineColor;
+                    var col = new Color(tint.r, tint.g, tint.b, alpha);
                     _colliderOutline.startColor = col;
                     _colliderOutline.endColor = col;
                     _colliderOutline.widthMultiplier = _hovered ? 0.035f : Mathf.Lerp(0.030f, 0.050f, _idlePulse);
@@ -83,21 +93,23 @@ namespace EveryoneBelongsHere.Classroom
 
             if (_renderer == null) return;
 
-            float boost = _hovered ? 1f : Mathf.Lerp(0f, 0.85f, _idlePulse);
-            if (_renderer.sharedMaterial != null && _renderer.sharedMaterial.HasProperty(HighlightProp))
+            float boost = _hovered ? 1f : Mathf.Clamp01(_idlePulse);
+            if (hasShaderOutline)
             {
                 _mpb ??= new MaterialPropertyBlock();
                 _renderer.GetPropertyBlock(_mpb);
                 _mpb.SetFloat(HighlightProp, boost);
+                _mpb.SetColor(HighlightColorProp, _hovered ? HoverOutlineColor : HintOutlineColor);
                 _renderer.SetPropertyBlock(_mpb);
             }
             else
             {
+                Color tint = _hovered ? HoverOutlineColor : HintOutlineColor;
                 float add = 0.22f * boost;
                 _renderer.color = new Color(
-                    Mathf.Min(1f, _baseColor.r + add),
-                    Mathf.Min(1f, _baseColor.g + add * 0.92f),
-                    Mathf.Min(1f, _baseColor.b + add * 0.65f),
+                    Mathf.Min(1f, _baseColor.r + add * tint.r),
+                    Mathf.Min(1f, _baseColor.g + add * tint.g),
+                    Mathf.Min(1f, _baseColor.b + add * tint.b),
                     _baseColor.a);
             }
         }

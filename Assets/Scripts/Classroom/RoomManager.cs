@@ -293,8 +293,9 @@ namespace EveryoneBelongsHere.Classroom
                         new[]
                         {
                             startPos,
-                            new Vector3(0.85f, -0.30f, 0f),
-                            new Vector3(-1.29f, -0.85f, 0f)
+                            new Vector3(0.35f, -0.45f, 0f),
+                            new Vector3(-0.45f, -1.02f, 0f),
+                            new Vector3(-1.20f, -1.10f, 0f)
                         },
                         speed: 2.1f,
                         finalFacingX: 1f,
@@ -315,9 +316,9 @@ namespace EveryoneBelongsHere.Classroom
                     _classroomYumaAnim?.WalkPath(
                         new[]
                         {
-                            new Vector3(-1.29f, -0.85f, 0f),
-                            new Vector3(0.85f, -0.30f, 0f),
-                            new Vector3(2.45f, -0.92f, 0f)
+                            new Vector3(-1.20f, -1.10f, 0f),
+                            new Vector3(1.45f, -2.86f, 0f),
+                            new Vector3(2.80f, -1.75f, 0f)
                         },
                         speed: 2.1f,
                         finalFacingX: 1f,
